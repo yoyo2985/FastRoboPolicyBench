@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "split_seed": 42,
+  "validation_ratio": 0.1,
+  "horizon": 20,
+  "n_obs_steps": 2,
+  "n_action_steps": 8,
+  "noise_steps": 100,
+  "buffer_init": "zero",
+  "down_dims": [64, 128, 256],
+  "diffusion_step_embed_dim": 256,
+  "batch_size": 128,
+  "learning_rate": 0.0001,
+  "warmup_steps": 500,
+  "epochs": 50,
+  "min_epochs": 30,
+  "patience": 12
+}

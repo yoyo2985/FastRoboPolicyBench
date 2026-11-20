@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "split_seed": 42,
+  "validation_ratio": 0.1,
+  "sequence_length": 10,
+  "batch_size": 8,
+  "max_batches": 1,
+  "learning_rate": 0.0001,
+  "hidden_dim": 400,
+  "num_layers": 2
+}
