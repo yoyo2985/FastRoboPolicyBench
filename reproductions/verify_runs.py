@@ -10,6 +10,12 @@ from reproductions.datasets.cps_tasks import TASKS
 from reproductions.evaluation.rollout import episode_score
 
 
+# Lengths of the locked low-dimensional inference schedules used by the
+# archived RTI loader. Each new rollout still begins with 100 denoising calls.
+RTI_STEADY_NFE = {"pusht": 3, "blockpush": 3, "lift": 11, "can": 15,
+                  "square": 16, "tool_hang": 17, "transport": 19}
+
+
 def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -47,11 +53,15 @@ def verify_quality(directory, summary):
         raise ValueError(f"Actions were dropped or duplicated in {directory}")
     allowed = {
         "bc-rnn": {0}, "bc-rnn-c2": {0}, "act": {0}, "dp": {100},
-        "rti": {3, 100}, "old10": {0, 100}, "new12": {1, 100}, "sdp": {50}, "sdp-c2": {11, 12},
+        "rti": {RTI_STEADY_NFE[task], 100}, "old10": {0, 100}, "new12": {1, 100},
+        "sdp": {50}, "sdp-c2": {11, 12},
     }[method]
     nfe = [int(c["nfe"]) for c in calls]
     if not set(nfe) <= allowed or sum(nfe) != summary["nfe"]:
         raise ValueError(f"Unexpected denoising count in {directory}")
+    if method == "rti" and any(count != (100 if int(call["call"]) == 1 else RTI_STEADY_NFE[task])
+                               for call, count in zip(calls, nfe, strict=True)):
+        raise ValueError(f"RTI denoising used the wrong initialization or steady schedule in {directory}")
     if sum(int(c["model_forward_calls"]) for c in calls) != summary["forward_calls"]:
         raise ValueError(f"Forward counts disagree in {directory}")
     trace = directory / "model_trace.json"
@@ -63,6 +73,9 @@ def verify_quality(directory, summary):
         if any(not math.isfinite(item["ms"]) or item["ms"] < 0 or item["nfe"] not in allowed
                for item in events):
             raise ValueError(f"Invalid synchronized timing or denoising count in {directory}")
+        if method == "rti" and (events[0]["nfe"] != 100 or any(
+                item["nfe"] != RTI_STEADY_NFE[task] for item in events[1:])):
+            raise ValueError(f"RTI model trace used the wrong initialization or steady schedule in {directory}")
         if not math.isclose(record["ms_per_control"], sum(item["ms"] for item in events) /
                             record["control_steps"], abs_tol=1e-12):
             raise ValueError(f"Amortized model latency disagrees in {directory}")

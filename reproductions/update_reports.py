@@ -139,6 +139,7 @@ def main():
             paired[task, split, summary.get("rollout_batch", 1)][method] = {
                 row["seed"]: row["success"] for row in data
             }
+    independent_flips = {}
     with (args.reports / "paired_flips.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(["task", "cohort", "rollout_batch", "from_method", "to_method",
@@ -148,8 +149,35 @@ def main():
                 common = methods[a].keys() & methods[b].keys()
                 if len(common) == 50:
                     flags = [(methods[a][seed], methods[b][seed]) for seed in common]
-                    writer.writerow([task, split, batch, a, b, len(flags), flags.count((False, True)),
-                                     flags.count((True, False)), flags.count((True, True)), flags.count((False, False))])
+                    gain, loss = flags.count((False, True)), flags.count((True, False))
+                    writer.writerow([task, split, batch, a, b, len(flags), gain, loss,
+                                     flags.count((True, True)), flags.count((False, False))])
+                    if split == "holdout" and a == "dp":
+                        independent_flips[task, b] = gain, loss
+                    elif split == "holdout" and b == "dp":
+                        independent_flips[task, a] = loss, gain
+
+    comparisons = ["# 方法对照", "", "## 本机独立场景相对 DP-100 的变化", "",
+                   "每格是同场景由失败变为成功、由成功变为失败的回合数。独立种子为 13100000–13100049。",
+                   "横线表示尚无该方法的同批量完整 50 回合对照。见 [逐任务成功数与计时](current_matrix.md)。", ""]
+    contenders = ("bc-rnn", "act", "sdp", "rti", "new12")
+    comparisons += ["| 任务 | BC-RNN | ACT | SDP C=8 | RTI | 新12 |",
+                    "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    for task in TASKS:
+        cells = []
+        for method in contenders:
+            change = independent_flips.get((task, method))
+            cells.append(f"+{change[0]} / −{change[1]}" if change is not None else "—")
+        comparisons.append(f"| {task} | " + " | ".join(cells) + " |")
+    comparisons += ["", "比较来自本机重跑及相同种子，配对明细见 [paired_flips.csv](paired_flips.csv)。", "",
+                    "## 归档开发验证", "", "开发场景使用 13000000–13000049。表中每项为单个公开 train0 权重的成功次数。",
+                    "| 任务 | DP-100 | 原始 RTI | 旧10 | 最终新12 |", "| --- | ---: | ---: | ---: | ---: |"]
+    archived = json.loads(Path("records/final-results.json").read_text(encoding="utf-8"))
+    for row in archived:
+        cells = [f"{row[f'{method}_successes']}/50" for method in ("dp", "rti", "reuse10", "new12")]
+        comparisons.append(f"| {row['task']} | " + " | ".join(cells) + " |")
+    comparisons += ["", "归档数据来自 `records/final-results.json`。各组计时的硬件与口径见 [timing.csv](timing.csv)。", ""]
+    (args.reports / "method_comparison.md").write_text("\n".join(comparisons), encoding="utf-8")
 
     lines = ["# 本机复跑进度", "", "## 完整训练", "",
              "| 任务 | BC-RNN 轮数 | ACT 轮数 | SDP 轮数 |", "| --- | ---: | ---: | ---: |"]
