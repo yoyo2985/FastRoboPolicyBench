@@ -1,0 +1,317 @@
+{
+  "checks": [
+    {
+      "task": "pusht",
+      "method": "dp",
+      "n": 50,
+      "successes": 30,
+      "score": 0.9463590158809577,
+      "passed": true
+    },
+    {
+      "task": "pusht",
+      "method": "rti",
+      "n": 50,
+      "successes": 10,
+      "score": 0.9288810397831141,
+      "passed": true
+    },
+    {
+      "task": "pusht",
+      "method": "reuse10",
+      "n": 50,
+      "successes": 30,
+      "score": 0.9645082345128793,
+      "passed": true
+    },
+    {
+      "task": "pusht",
+      "method": "old12",
+      "n": 50,
+      "successes": 31,
+      "score": 0.9664056426080527,
+      "passed": true
+    },
+    {
+      "task": "pusht",
+      "method": "new12",
+      "n": 50,
+      "successes": 35,
+      "score": 0.9727032944601298,
+      "passed": true
+    },
+    {
+      "task": "blockpush",
+      "method": "dp",
+      "n": 50,
+      "successes": 9,
+      "score": 0.2878,
+      "passed": true
+    },
+    {
+      "task": "blockpush",
+      "method": "rti",
+      "n": 50,
+      "successes": 7,
+      "score": 0.2968,
+      "passed": true
+    },
+    {
+      "task": "blockpush",
+      "method": "reuse10",
+      "n": 50,
+      "successes": 7,
+      "score": 0.287,
+      "passed": true
+    },
+    {
+      "task": "blockpush",
+      "method": "old12",
+      "n": 50,
+      "successes": 1,
+      "score": 0.15719999999999998,
+      "passed": true
+    },
+    {
+      "task": "blockpush",
+      "method": "new12",
+      "n": 50,
+      "successes": 15,
+      "score": 0.447,
+      "passed": true
+    },
+    {
+      "task": "lift",
+      "method": "dp",
+      "n": 50,
+      "successes": 50,
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "task": "lift",
+      "method": "rti",
+      "n": 50,
+      "successes": 50,
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "task": "lift",
+      "method": "reuse10",
+      "n": 50,
+      "successes": 50,
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "task": "lift",
+      "method": "old12",
+      "n": 50,
+      "successes": 50,
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "task": "lift",
+      "method": "new12",
+      "n": 50,
+      "successes": 50,
+      "score": 1.0,
+      "passed": true
+    },
+    {
+      "task": "can",
+      "method": "dp",
+      "n": 50,
+      "successes": 49,
+      "score": 0.98,
+      "passed": true
+    },
+    {
+      "task": "can",
+      "method": "rti",
+      "n": 50,
+      "successes": 49,
+      "score": 0.98,
+      "passed": true
+    },
+    {
+      "task": "can",
+      "method": "reuse10",
+      "n": 50,
+      "successes": 49,
+      "score": 0.98,
+      "passed": true
+    },
+    {
+      "task": "can",
+      "method": "old12",
+      "n": 50,
+      "successes": 49,
+      "score": 0.98,
+      "passed": true
+    },
+    {
+      "task": "can",
+      "method": "new12",
+      "n": 50,
+      "successes": 49,
+      "score": 0.98,
+      "passed": true
+    },
+    {
+      "task": "square",
+      "method": "dp",
+      "n": 50,
+      "successes": 46,
+      "score": 0.92,
+      "passed": true
+    },
+    {
+      "task": "square",
+      "method": "rti",
+      "n": 50,
+      "successes": 43,
+      "score": 0.86,
+      "passed": true
+    },
+    {
+      "task": "square",
+      "method": "reuse10",
+      "n": 50,
+      "successes": 46,
+      "score": 0.92,
+      "passed": true
+    },
+    {
+      "task": "square",
+      "method": "old12",
+      "n": 50,
+      "successes": 43,
+      "score": 0.86,
+      "passed": true
+    },
+    {
+      "task": "square",
+      "method": "new12",
+      "n": 50,
+      "successes": 47,
+      "score": 0.94,
+      "passed": true
+    },
+    {
+      "task": "tool_hang",
+      "method": "dp",
+      "n": 50,
+      "successes": 32,
+      "score": 0.64,
+      "passed": true
+    },
+    {
+      "task": "tool_hang",
+      "method": "rti",
+      "n": 50,
+      "successes": 21,
+      "score": 0.42,
+      "passed": true
+    },
+    {
+      "task": "tool_hang",
+      "method": "reuse10",
+      "n": 50,
+      "successes": 34,
+      "score": 0.68,
+      "passed": true
+    },
+    {
+      "task": "tool_hang",
+      "method": "old12",
+      "n": 50,
+      "successes": 34,
+      "score": 0.68,
+      "passed": true
+    },
+    {
+      "task": "tool_hang",
+      "method": "new12",
+      "n": 50,
+      "successes": 32,
+      "score": 0.64,
+      "passed": true
+    },
+    {
+      "task": "transport",
+      "method": "dp",
+      "n": 50,
+      "successes": 46,
+      "score": 0.92,
+      "passed": true
+    },
+    {
+      "task": "transport",
+      "method": "rti",
+      "n": 50,
+      "successes": 31,
+      "score": 0.62,
+      "passed": true
+    },
+    {
+      "task": "transport",
+      "method": "reuse10",
+      "n": 50,
+      "successes": 45,
+      "score": 0.9,
+      "passed": true
+    },
+    {
+      "task": "transport",
+      "method": "old12",
+      "n": 50,
+      "successes": 42,
+      "score": 0.84,
+      "passed": true
+    },
+    {
+      "task": "transport",
+      "method": "new12",
+      "n": 50,
+      "successes": 43,
+      "score": 0.86,
+      "passed": true
+    },
+    {
+      "task": "pusht_chunking",
+      "method": "dp",
+      "n": 150,
+      "successes": 100,
+      "passed": true
+    },
+    {
+      "task": "pusht_chunking",
+      "method": "rti_clip",
+      "n": 150,
+      "successes": 71,
+      "passed": true
+    },
+    {
+      "task": "pusht_chunking",
+      "method": "rti_chunk4",
+      "n": 150,
+      "successes": 49,
+      "passed": true
+    },
+    {
+      "task": "pusht_chunking",
+      "method": "rti_chunk8",
+      "n": 150,
+      "successes": 3,
+      "passed": true
+    }
+  ],
+  "quality_groups": 35,
+  "chunk_groups": 4,
+  "selected_models_sha256_passed": 7,
+  "docx_render_pages": 17,
+  "experiment_reruns_in_this_delivery": 0
+}

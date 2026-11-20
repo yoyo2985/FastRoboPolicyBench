@@ -1,0 +1,33 @@
+{
+  "score_sources": {
+    "blockpush": "/mnt/d/CPS-runtime/runs/horizon_gated_adapter12_20261111/blockpush/new12",
+    "pusht": "/mnt/d/CPS-runtime/runs/onpolicy_score_adapter12_20261111/pusht/new12",
+    "square": "/mnt/d/CPS-runtime/runs/onpolicy_score_adapter12_20261111/square/new12",
+    "transport": "/mnt/d/CPS-runtime/runs/onpolicy_score_adapter12_20261111/transport/new12",
+    "tool_hang": "/mnt/d/CPS-runtime/runs/onpolicy_score_adapter12_20261111/tool_hang/new12",
+    "lift": "/mnt/d/CPS-runtime/runs/onpolicy_score_adapter12_20261111/lift/new12",
+    "can": "/mnt/d/CPS-runtime/runs/onpolicy_score_adapter12_20261111/can/new12"
+  },
+  "model_sha256": {
+    "blockpush": "190320fb0704e0d7524028d0f63078c520e40f81f19b650a0848c0b338b15a9a",
+    "pusht": "9bd69edf15aab14fa9497c6f90c488afc56d82c091bef504359de73f277ae489",
+    "square": "c1a9b9a28c47aa2f022a6759a34af82907b7633cd47f473b8b4109e9607e919e",
+    "transport": "6c04c10dc95b9bd3ca15321eb8b30d47214889990738cf6f400869e57e31b42b",
+    "tool_hang": "916fe93856e7eddfa95fe0fade585f0751ff56d6820e39cf8558ad8cf1aa59dd",
+    "lift": "b3f8ce201cc9922585085ff212ea6e6055d26cc3e860b63d7bc73700fbd8ef31",
+    "can": "a46ef4894889049e8f187ee26f4779d8ccf1b8098267e801397bf81544e46a97"
+  },
+  "source_sha256": {
+    "horizon_gated_adapter12_20261111.py": "68a96db0a70afc708f5ae382cb13b50211aaef00b4126fc696d1a1f2f17502e3",
+    "score_residual_adapter12_20261111.py": "f89eb68c61b1af90527d7021915eb8b6593bedbf7d303355796a0230fe8c8b3b",
+    "onpolicy_score_adapter12_20261111.py": "7e0ffaa5d61f80be92b1d5fb06ea1a7a95f71280140f226ab43e79fdd8d77454",
+    "measure_horizon_safe12_20261111.py": "563b09236182fdf21b0033541461081c884db2d0a27d04c7fda42ef5bfce9390",
+    "plan_transfer_state_20261110.py": "4f69deaffbd8559916985fd664b90bf7c2cee5979e93f979c3e0888f88d15485",
+    "completion_timing_instrument_20261111.py": "e7fa93aea589648714e4af0c9a7309085fa54a5ecd59b61902bfdca6132ad920"
+  },
+  "dispatch": "future prediction horizon H<12: temporal learned field gate; H>=12: unchanged previously evaluated vector adapter class",
+  "evidence": "Long-horizon score files are explicitly reused from identical model/controller runs, not claimed as new rollouts.",
+  "quality_cohort": "weight0;50 scenes per state task; initial seeds13000000..13000049",
+  "timing": "fresh batch10 full-horizon evaluation forDP100,RTI,new12,old10; separatebatch1 latency; serial GPU jobs",
+  "short_branch_parameters": "legacy anchor only usesgain.25/limit.05; gate may use the larger frozen-field correction; new residual bounded.00625"
+}
