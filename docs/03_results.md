@@ -6,10 +6,17 @@
 | --- | --- | --- |
 | 七任务三种新模型 | DONE | 21 个训练权重和 1,050 个配对独立仿真回合，见 `reports/current_matrix.md` |
 | 七任务 DP-100 对照 | DONE | 7 组各 50 个独立场景，扩展日志 `runs/cps_repro/suite_extension_baseline_20261120_a/dp_*_holdout.txt` |
-| 七任务 RTI 与新12对照 | RUNNING | Push-T 已完成。扩展使用同一独立种子及相同任务 batch，逐组更新配对矩阵 |
+| 七任务 RTI 对照 | DONE | 七任务各 50 个独立场景。首轮与稳态 NFE 已按原任务配置核对 |
+| 七任务新12对照 | DONE | 七任务各 50 个独立场景。Transport 为 42/50，周期去噪数逐次核对 |
 | Push-T 八个配置的独立计时与视频 | DONE | 独立计时标签 `isolated_timing_20261120_a`，同场景视频见 `runs/cps_repro/pusht_video_20261120_a` |
 | SDP 两步执行附加实验 | DONE | 50 轮，开发组 12/50，独立组 16/50，标签 `sdp_c2_20261120_a` |
-| 其余任务的独立计时 | NOT_STARTED | 等最后一个基线独立组结束，再独占本机运行 |
+| 其余任务的独立计时 | RUNNING | 七任务质量评估结束后开始，标签 `extension_timing_20261120_a` |
+
+七任务旧基线的扩展批次使用以下实际命令。各方法逐任务日志写入 `runs/cps_repro/suite_extension_baseline_20261120_a/`。
+
+```powershell
+./reproductions/run_suite.ps1 -Task square,lift,can,blockpush,tool_hang,transport -Method dp,rti,new12 -Tag extension_baseline_20261120_a -Evaluate -DevelopmentEpisodes 0
+```
 
 ## 完整训练和本机评估
 
@@ -54,6 +61,8 @@ Push-T 八条方法配置均完成独立计时。对应命令使用 `run_suite.p
 SDP 在独立目录做了 C=2 适配冒烟。用未训练初始化和对应 C=2 调度训练一个真实批次，损失 1.06158757、梯度 L2 15.86731，输出形状 2×2，前两次决策各 11 次去噪。噪声补入和重置已通过回溯，实际两次缓冲见 `runs/cps_repro/sdp_pusht_c2_smoke_20261120_a/summary.json`。七任务正式质量使用原生 C=8 版本。
 
 C=2 权重另训练 50 轮，并在第 45 轮保存最优 EMA，验证噪声 MSE 为 0.038547702，训练循环 507.27 秒。开发组均分 0.925334，成功 12/50，独立组均分 0.897667，成功 16/50。每组 750 次批策略决策，其中 670 次执行 11 次去噪、80 次执行 12 次。训练保存于 `runs/cps_repro/sdp_c2_pusht_full_sdp_c2_20261120_a/`，仿真保存于 `runs/cps_repro/sdp-c2_pusht_dev50_sdp_c2_20261120_a/` 和 `runs/cps_repro/sdp-c2_pusht_holdout50_sdp_c2_20261120_a/`。
+
+SDP 两步独立计时实际使用 `run_suite.ps1 -Task pusht -Method sdp-c2 -Tag sdp_c2_timing_20261120_a -CheckpointTag sdp_c2_20261120_a -Evaluate -DevelopmentEpisodes 0 -HoldoutEpisodes 10 -Batch10`。首轮 22.252 ms，单决策 P95 23.237 ms，每控制步摊销 10.784 ms，十个场景整批仿真 5.123 秒。其它任务同口径记录见 [计时矩阵](../reports/current_matrix.md)。
 
 SDP 隔离环境下，共享适配器与原生缓冲区的 8 个测试通过。新测试使用官方 TEDi 调度器和固定噪声预测，检查未来动作在两次决策之间保留、最高噪声尾槽补入、NFE 以及重置后动作逐元素复现。ACT 隔离环境中独立运行原生 BlockPush 状态映射测试。各环境命令见 [复跑说明](04_reproduce_commands.md)。
 
