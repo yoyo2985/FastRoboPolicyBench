@@ -8,15 +8,26 @@
 | 七任务 DP-100 对照 | DONE | 7 组各 50 个独立场景，扩展日志 `runs/cps_repro/suite_extension_baseline_20261120_a/dp_*_holdout.txt` |
 | 七任务 RTI 对照 | DONE | 七任务各 50 个独立场景。首轮与稳态 NFE 已按原任务配置核对 |
 | 七任务新12对照 | DONE | 七任务各 50 个独立场景。Transport 为 42/50，周期去噪数逐次核对 |
-| Push-T 八个配置的独立计时与视频 | DONE | 独立计时标签 `isolated_timing_20261120_a`，同场景视频见 `runs/cps_repro/pusht_video_20261120_a` |
+| Push-T 九个配置的独立计时与视频 | DONE | 主计时标签 `isolated_timing_20261120_a`，两步 SDP 计时标签 `sdp_c2_timing_20261120_a`，同场景视频标签 `pusht_video_20261120_a` |
 | SDP 两步执行附加实验 | DONE | 50 轮，开发组 12/50，独立组 16/50，标签 `sdp_c2_20261120_a` |
-| 其余任务的独立计时 | RUNNING | 七任务质量评估结束后开始，标签 `extension_timing_20261120_a` |
+| 六个扩展任务的独立计时 | DONE | 36 组均完成固定观察单环境推理与十场景整批仿真，标签 `extension_timing_20261120_a` |
 
 七任务旧基线的扩展批次使用以下实际命令。各方法逐任务日志写入 `runs/cps_repro/suite_extension_baseline_20261120_a/`。
 
 ```powershell
 ./reproductions/run_suite.ps1 -Task square,lift,can,blockpush,tool_hang,transport -Method dp,rti,new12 -Tag extension_baseline_20261120_a -Evaluate -DevelopmentEpisodes 0
 ```
+
+质量对照结束后运行下列实际计时批次。ToolHang 与 Transport 的质量对照按任务统一使用 batch2，独占计时阶段均成功另行测得 batch10。每组保留 `summary.json`、`model_trace.json`、`batch10.json`、逐场景及逐决策记录。
+
+```powershell
+$extensionTasks = 'square','lift','can','blockpush','tool_hang','transport'
+./reproductions/run_suite.ps1 -Task $extensionTasks -Method bc-rnn,sdp,dp,rti,new12 -Tag extension_timing_20261120_a -CheckpointTag extension_20261120_a -Evaluate -DevelopmentEpisodes 0 -HoldoutEpisodes 10 -Batch10
+./reproductions/run_suite.ps1 -Task square,lift,can -Method act -Tag extension_timing_20261120_a -CheckpointTag extension_20261120_a -Evaluate -DevelopmentEpisodes 0 -HoldoutEpisodes 10 -Batch10
+./reproductions/run_suite.ps1 -Task blockpush,tool_hang,transport -Method act -Tag extension_timing_20261120_a -CheckpointTag extension_20261120_b -Evaluate -DevelopmentEpisodes 0 -HoldoutEpisodes 10 -Batch10
+```
+
+最终复核覆盖 120 组运行、3,769 个回合、266,817 条决策记录、28 个训练或冒烟权重及 7 套共享回合划分。正式质量矩阵覆盖 42 个配置共 2,100 回合，45 个计时配置均存在实际单环境记录和十场景整批记录。视频复核为 768×288、10 fps、300 帧。结果入口见 [课程报告](05_course_report.md)。
 
 ## 完整训练和本机评估
 
