@@ -188,6 +188,8 @@ def evaluate(env, policy, args, device):
             last_forward, last_nfe = forwards, nfe
         for row in group:
             print(f"seed={row['seed']} score={row['score']:.6f} steps={row['steps']} success={row['success']}", flush=True)
+        if len(rows) % 10 == 0 and len(rows) < args.episodes:
+            write_json(args.output / "partial_episodes.json", rows)
     wall = perf_counter() - started
     wins = sum(row["success"] for row in rows)
     summary = {

@@ -61,7 +61,9 @@ def main():
     parser.add_argument("--reports", type=Path, default=Path("reports"))
     args = parser.parse_args()
     metrics, episodes, times = [], [], []
+    trained = {}
     for base, summary in training_rows(args.runs):
+        trained[base["task"], base["method"]] = summary["epochs"]
         metrics.append({
             **base, "epochs": summary["epochs"], "best_epoch": summary["best_epoch"],
             "validation_metric": next(key.removeprefix("best_validation_") for key in summary
@@ -137,10 +139,15 @@ def main():
                     writer.writerow([task, split, batch, a, b, len(flags), flags.count((False, True)),
                                      flags.count((True, False)), flags.count((True, True)), flags.count((False, False))])
 
-    lines = ["# 本机复跑进度", "", "每格为成功回合数。破折号表示当前没有该方法的完整 50 回合结果。",
+    lines = ["# 本机复跑进度", "", "## 完整训练", "",
+             "| 任务 | BC-RNN 轮数 | ACT 轮数 | SDP 轮数 |", "| --- | ---: | ---: | ---: |"]
+    for task in TASKS:
+        cells = [str(trained.get((task, method), "—")) for method in ("bc-rnn", "act", "sdp")]
+        lines.append(f"| {task} | " + " | ".join(cells) + " |")
+    lines += ["", "## 仿真质量", "", "每格为成功回合数。破折号表示当前没有该方法的完整 50 回合结果。",
              "历史开发种子和固定独立种子分列。独立结果不用于选权重。", ""]
     for split, label in (("development", "历史开发种子 13000000–13000049"), ("holdout", "独立种子 13100000–13100049")):
-        lines += [f"## {label}", "", "| 任务 | " + " | ".join(METHODS) + " |",
+        lines += [f"### {label}", "", "| 任务 | " + " | ".join(METHODS) + " |",
                   "| --- | " + " | ".join("---:" for _ in METHODS) + " |"]
         for task in TASKS:
             cells = []

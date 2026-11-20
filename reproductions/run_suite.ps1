@@ -8,9 +8,9 @@ param(
     [switch]$Train,
     [switch]$Evaluate,
     [switch]$Batch10,
-    [int]$QualityBatch = 10,
-    [int]$DevelopmentEpisodes = 50,
-    [int]$HoldoutEpisodes = 50
+    [ValidateRange(0,50)][int]$QualityBatch = 0,
+    [ValidateRange(-1,50)][int]$DevelopmentEpisodes = -1,
+    [ValidateRange(0,50)][int]$HoldoutEpisodes = 50
 )
 
 $ErrorActionPreference = 'Stop'
@@ -46,6 +46,8 @@ try {
             $config = 'reproductions/configs/sdp/pusht.json'
         }
         foreach ($t in $Task) {
+            $taskBatch = if ($QualityBatch -gt 0) { $QualityBatch } elseif ($t -in @('tool_hang','transport')) { 2 } else { 10 }
+            $devCount = if ($DevelopmentEpisodes -ge 0) { $DevelopmentEpisodes } elseif ($t -eq 'pusht') { 50 } else { 0 }
             $dataset = switch ($t) {
                 'pusht' { 'datasets/cps_repro/pusht-official.zip' }
                 'blockpush' { 'datasets/cps_repro/block-pushing-official.zip' }
@@ -73,14 +75,14 @@ try {
             }
             if ($Evaluate) {
                 if (!(Test-Path $checkpoint)) { throw "Missing checkpoint $checkpoint" }
-                foreach ($cohort in @(@('dev',$DevelopmentEpisodes,13000000),@('holdout',$HoldoutEpisodes,13100000))) {
+                foreach ($cohort in @(@('dev',$devCount,13000000),@('holdout',$HoldoutEpisodes,13100000))) {
                     if ($cohort[1] -eq 0) { continue }
                     $output = "runs/cps_repro/${m}_${t}_$($cohort[0])$($cohort[1])_$Tag"
                     if (Test-Path "$output/summary.json") { continue }
                     if (Test-Path $output) { throw "Prior incomplete run $output, use a fresh tag" }
                     $caseArgs = @('-m','reproductions.evaluation.pusht','--method',$m,'--task',$t,
                                   '--checkpoint',$checkpoint,'--dataset',$dataset,'--output',$output,
-                                  '--episodes',$cohort[1],'--seed-start',$cohort[2],'--rollout-batch',$QualityBatch)
+                                  '--episodes',$cohort[1],'--seed-start',$cohort[2],'--rollout-batch',$taskBatch)
                     if ($Batch10 -and $cohort[0] -eq 'holdout') { $caseArgs += @('--batch10','--model-trace') }
                     if ($original) { $caseArgs += '--baseline-cuda-graph' }
                     if ($m -eq 'sdp') { $caseArgs += '--sdp-cuda-graph' }
