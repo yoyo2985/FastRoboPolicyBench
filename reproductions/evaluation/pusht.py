@@ -336,7 +336,7 @@ def model_trace(policy, args, device):
         chunk = raw_policy.policy.config.n_action_steps
         def forward(i):
             return raw_policy.policy.predict_action_chunk(act_inputs(states[i:i+1], raw_policy.policy))[:, :chunk]
-    elif args.method == "sdp":
+    elif args.method in {"sdp", "sdp-c2"}:
         chunk = raw_policy.policy.n_action_steps
         def forward(i):
             return raw_policy.policy.predict_action({"obs": two_frames[i]})["action"]
@@ -380,7 +380,7 @@ def model_trace(policy, args, device):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     loaders = {"bc-rnn": load_bc, "bc-rnn-c2": lambda ck, dev, task: load_bc(ck, dev, task, 2),
-               "act": load_act, "sdp": load_sdp}
+               "act": load_act, "sdp": load_sdp, "sdp-c2": load_sdp}
     parser.add_argument("--method", choices=[*loaders, "dp", "rti", "old10", "new12"], required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -407,7 +407,11 @@ def main():
     device = torch.device(args.device)
     if args.method in loaders:
         model = loaders[args.method](args.checkpoint, device, args.task)
-        if args.method == "sdp" and args.sdp_cuda_graph and device.type == "cuda":
+        if args.method in {"sdp", "sdp-c2"}:
+            expected = 2 if args.method == "sdp-c2" else 8
+            if model.policy.n_action_steps != expected:
+                raise ValueError("SDP checkpoint and requested action chunk do not match")
+        if args.method in {"sdp", "sdp-c2"} and args.sdp_cuda_graph and device.type == "cuda":
             from reproductions.adapters.sdp import verify_graph
 
             inputs = torch.zeros((args.rollout_batch, model.policy.n_obs_steps, TASKS[args.task].obs_dim), device=device)
@@ -429,7 +433,19 @@ def main():
         if args.video_seed is not None:
             write_video(envs[0], policy, args)
     if args.batch10 and not (args.output / "batch10.json").exists():
-        batch10_benchmark(policy, args, device)
+        try:
+            batch10_benchmark(policy, args, device)
+        except (MemoryError, ValueError, RuntimeError) as error:
+            message = str(error)
+            if not isinstance(error, MemoryError) and not any(
+                signal in message.lower() for signal in ("allocate memory", "out of memory")
+            ):
+                raise
+            write_json(args.output / "batch10_error.json", {
+                "status": "BLOCKED", "task": args.task, "method": args.method,
+                "reason": message, "seed_start": args.seed_start,
+            })
+            print(f"Batch10 BLOCKED: {message}", flush=True)
     if args.model_trace:
         model_trace(policy, args, device)
 

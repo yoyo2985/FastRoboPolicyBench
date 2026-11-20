@@ -6,7 +6,7 @@
 
 - Windows、Python 3.12.7、RTX 5060 Laptop GPU（8151 MiB），NVIDIA 驱动 596.13。PyTorch 2.11.0+cu128，CUDA runtime 12.8，支持设备计算能力 12.0，实际 GPU 张量平方求和输出 140。E 盘可用约 37 GiB。
 - `wsl -l -v` 查无发行版，`Test-Path D:\CPS-runtime` 返回 False。交接检查工具确认 Push-T 原运行布局存在七项缺件。Windows 新建的 `.venv/cps-bc-rnn` 复用本机已验证的 PyTorch/torchvision，只在该环境补充训练依赖。
-- 当前没有五个 Robomimic 任务的 `low_dim_abs.hdf5` 和旧版仿真环境。原 GPU 计时环境是 WSL2、RTX 4060、PyTorch 2.1.2+cu121。当前 Windows 的训练批次与历史推理计时采用不同测量口径。
+- 初次盘点缺少五个 Robomimic 任务的 `low_dim_abs.hdf5` 和旧版仿真环境。原 GPU 计时环境是 WSL2、RTX 4060、PyTorch 2.1.2+cu121。当前 Windows 的训练批次与历史推理计时采用不同测量口径。恢复结果见本文末节。
 
 ## 七任务接口
 
@@ -22,7 +22,7 @@
 | ToolHang | 53 / 10 | 15 / 700 | 同 Lift |
 | Transport | 59 / 20 | 15 / 700 | 双臂绝对位姿与两个夹爪，二值最大奖励为成功 |
 
-机械臂观察按 `object`、`robot0_eef_pos`、`robot0_eef_quat`、`robot0_gripper_qpos` 拼接，Transport 后接第二只手臂的三项。模型每臂动作编码为位置 3、旋转 6D、夹爪 1，零基夹爪索引是 9（双臂另有 19）。旧 runner 把旋转还原为轴角后再步进环境。BlockPush 与五个机械臂任务的环境动作范围、仿真 reset/step 行为和原始完整演示均待恢复后验证，禁止根据夹爪位置把整条动作按同一范围裁剪。
+机械臂观察按 `object`、`robot0_eef_pos`、`robot0_eef_quat`、`robot0_gripper_qpos` 拼接，Transport 后接第二只手臂的三项。模型每臂动作编码为位置 3、旋转 6D、夹爪 1，零基夹爪索引是 9（双臂另有 19）。旧 runner 把旋转还原为轴角后再步进环境。BlockPush 与五个机械臂任务的动作范围与数据核验见 [数据来源与划分](02_dataset_provenance.md)。
 
 历史 runner 传入两帧并按任务裁出有效观测，按配对 seed 初始化，运行至所有环境结束。Push-T 源环境 `done` 使用覆盖率严格大于 0.95，而历史汇总使用最大得分达到 1，二者分别保留。原 DP-100 每次执行 8 步，原 RTI 1 步，最终新12每次 2 步且间隔 12 控制步完整刷新。七任务历史质量每项 train0 权重、50 个开发验证场景（13000000–13000049），推理种子 42。更早的 Push-T RTI 分块是 3×50，采用另一组场景。
 

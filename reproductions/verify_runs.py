@@ -47,13 +47,25 @@ def verify_quality(directory, summary):
         raise ValueError(f"Actions were dropped or duplicated in {directory}")
     allowed = {
         "bc-rnn": {0}, "bc-rnn-c2": {0}, "act": {0}, "dp": {100},
-        "rti": {3, 100}, "old10": {0, 100}, "new12": {1, 100}, "sdp": {50},
+        "rti": {3, 100}, "old10": {0, 100}, "new12": {1, 100}, "sdp": {50}, "sdp-c2": {11, 12},
     }[method]
     nfe = [int(c["nfe"]) for c in calls]
     if not set(nfe) <= allowed or sum(nfe) != summary["nfe"]:
         raise ValueError(f"Unexpected denoising count in {directory}")
     if sum(int(c["model_forward_calls"]) for c in calls) != summary["forward_calls"]:
         raise ValueError(f"Forward counts disagree in {directory}")
+    trace = directory / "model_trace.json"
+    if trace.is_file():
+        record = json.loads(trace.read_bytes())
+        events = record["calls"]
+        if [item["control_step"] for item in events] != list(range(0, record["control_steps"], record["chunk"])):
+            raise ValueError(f"Model trace used unexpected control indices in {directory}")
+        if any(not math.isfinite(item["ms"]) or item["ms"] < 0 or item["nfe"] not in allowed
+               for item in events):
+            raise ValueError(f"Invalid synchronized timing or denoising count in {directory}")
+        if not math.isclose(record["ms_per_control"], sum(item["ms"] for item in events) /
+                            record["control_steps"], abs_tol=1e-12):
+            raise ValueError(f"Amortized model latency disagrees in {directory}")
     return len(episodes), len(calls)
 
 
@@ -62,6 +74,7 @@ def main():
     parser.add_argument("--runs", type=Path, default=Path("runs/cps_repro"))
     args = parser.parse_args()
     checkpoints = episode_count = call_count = eval_count = 0
+    splits = {}
     for path in sorted(args.runs.glob("*/summary.json")):
         result = json.loads(path.read_bytes())
         if result.get("status") != "DONE":
@@ -78,8 +91,22 @@ def main():
             if digest(checkpoint) != result["checkpoint_sha256"]:
                 raise ValueError(f"Training checkpoint mismatch in {path.parent}")
             checkpoints += 1
+            if "epochs" in result:
+                name = path.parent.name.split("_full_", 1)[0]
+                task = result.get("task") or next((t for t in TASKS if name.endswith("_" + t)), None)
+                if task not in TASKS:
+                    raise ValueError(f"Unknown training task in {path}")
+                data = json.loads(path.with_name("data.json").read_bytes())
+                train_ids = tuple(data["train_ids"])
+                eval_ids = tuple(data["validation_ids"])
+                if (len(set(train_ids)) != len(train_ids) or len(set(eval_ids)) != len(eval_ids)
+                        or set(train_ids) & set(eval_ids)):
+                    raise ValueError(f"Training and validation episode IDs overlap or repeat in {path}")
+                fingerprint = (data["sha256"], train_ids, eval_ids)
+                if splits.setdefault(task, fingerprint) != fingerprint:
+                    raise ValueError(f"Demonstration payload or episode split differs across methods for {task}")
     print(f"Verified {eval_count} evaluations, {episode_count} episodes, "
-          f"{call_count} decision records and {checkpoints} training checkpoints.")
+          f"{call_count} decision records, {checkpoints} training checkpoints and {len(splits)} shared task splits.")
 
 
 if __name__ == "__main__":

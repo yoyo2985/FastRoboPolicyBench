@@ -1,5 +1,16 @@
 # 实验记录
 
+## 当前阶段
+
+| 阶段 | 状态 | 运行记录 |
+| --- | --- | --- |
+| 七任务三种新模型 | DONE | 21 个训练权重和 1,050 个配对独立仿真回合，见 `reports/current_matrix.md` |
+| 七任务 DP-100 对照 | DONE | 7 组各 50 个独立场景，扩展日志 `runs/cps_repro/suite_extension_baseline_20261120_a/dp_*_holdout.txt` |
+| 七任务 RTI 与新12对照 | RUNNING | Push-T 已完成。扩展使用同一独立种子及相同任务 batch，逐组更新配对矩阵 |
+| Push-T 八个配置的独立计时与视频 | DONE | 独立计时标签 `isolated_timing_20261120_a`，同场景视频见 `runs/cps_repro/pusht_video_20261120_a` |
+| SDP 两步执行附加实验 | DONE | 50 轮，开发组 12/50，独立组 16/50，标签 `sdp_c2_20261120_a` |
+| 其余任务的独立计时 | NOT_STARTED | 等最后一个基线独立组结束，再独占本机运行 |
+
 ## 完整训练和本机评估
 
 Push-T 的 BC-RNN、ACT、SDP 已完成完整训练和权重选择。详细逐回合质量、运行中的七任务覆盖情况和计时路径见 `reports/current_matrix.md`、`reports/metrics.csv` 和各次 `runs/cps_repro`。初始阶段的日志保留下方，作为单批验证证据。
@@ -19,6 +30,18 @@ SDP 单环境第一个开发组为 1/5。五十回合已在统一 batch10 流程
 Push-T 的四个历史对照均在本机完成两组 50 回合。采用归档 CUDA Graph 优化前验证完整政策动作和随机数消耗相等。SDP 也验证了可选的原 U-Net CUDA Graph 回放，两个连续决策的动作、动作缓冲、噪声缓冲与随机数完全一致；同 10 个实跑场景的成功判定和结束步完全一致，逐步奖励最大差约 5.6e-16。复核输出见 `runs/cps_repro/sdp_pusht_graph_parity_20261120_a`。
 
 七任务的公开 EMA 都已恢复，记录见 `reports/public_baseline_receipts_20261120.json`。每项各 162 个张量并核对到公开原档 CRC 和本地 SHA-256，原模型状态维度、动作维度与总预测长度全部匹配。
+
+Push-T 八条方法配置均完成独立计时。对应命令使用 `run_suite.ps1`、`-Tag isolated_timing_20261120_a -CheckpointTag 20261120_a -Evaluate -DevelopmentEpisodes 0 -HoldoutEpisodes 10 -Batch10`。记录入 `model_trace.json` 和 `batch10.json`。完成 ToolHang BC-RNN 独立组后，优先单独运行本指标，并将 Can 的额外 ACT 开发组和 Transport 的额外 BC-RNN 开发组留作中断记录。正式独立组随后继续，输出仍采用原固定 seed。
+
+三个新算法已训练及评估七任务。每任务三个模型各有 50 条独立评估记录，共 1,050 回合。早期开发、复跑和计时也保留独立输出。模型训练共用同一个原数据哈希和完整回合划分，校验程序重新计算所有得分、成功数、首次成功步、实际动作数与去噪计数。
+
+SDP 在独立目录做了 C=2 适配冒烟。用未训练初始化和对应 C=2 调度训练一个真实批次，损失 1.06158757、梯度 L2 15.86731，输出形状 2×2，前两次决策各 11 次去噪。噪声补入和重置已通过回溯，实际两次缓冲见 `runs/cps_repro/sdp_pusht_c2_smoke_20261120_a/summary.json`。七任务正式质量使用原生 C=8 版本。
+
+C=2 权重另训练 50 轮，并在第 45 轮保存最优 EMA，验证噪声 MSE 为 0.038547702，训练循环 507.27 秒。开发组均分 0.925334，成功 12/50，独立组均分 0.897667，成功 16/50。每组 750 次批策略决策，其中 670 次执行 11 次去噪、80 次执行 12 次。训练保存于 `runs/cps_repro/sdp_c2_pusht_full_sdp_c2_20261120_a/`，仿真保存于 `runs/cps_repro/sdp-c2_pusht_dev50_sdp_c2_20261120_a/` 和 `runs/cps_repro/sdp-c2_pusht_holdout50_sdp_c2_20261120_a/`。
+
+SDP 隔离环境下，共享适配器与原生缓冲区的 8 个测试通过。新测试使用官方 TEDi 调度器和固定噪声预测，检查未来动作在两次决策之间保留、最高噪声尾槽补入、NFE 以及重置后动作逐元素复现。ACT 隔离环境中独立运行原生 BlockPush 状态映射测试。各环境命令见 [复跑说明](04_reproduce_commands.md)。
+
+BlockPush 新12短预测分支额外用实际仿真跑四步，两次决策的 NFE 为 100、1，确认 H=11 时缓存刷新和局部修正走短分支。记录保存在 `runs/cps_repro/new12_blockpush_short_smoke_20261120_a/validation.json`。
 
 ## 首批阶段记录
 

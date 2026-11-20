@@ -2,7 +2,7 @@
 
 ## BC-RNN · adapted reproduction
 
-实际运行使用 [robomimic v0.3.0](https://github.com/ARISE-Initiative/robomimic/tree/40e427a695a9f085d3fc0f70ffb0d687a10802c8) 的 `BC_RNN`、损失计算、反传与优化入口。CPS 代码负责从 Zarr 读取示范、按回合拆分、归一化和对接状态接口。参考官方示例的 2 层 LSTM、400 隐维、长度 10、无额外 MLP 和学习率 1e-4，选用同库原生的确定性单动作头与 MSE，替代示例启用的 GMM 头。首批次 batch 8、训练和 split 随机种子均为 42。每个控制步读取一次真实观察并预测下一动作，C=1。沿用官方 `reset()` 和每 10 次调用重新初始化隐藏态的推理行为。C=2 版本待以后验证。
+实际运行使用 [robomimic v0.3.0](https://github.com/ARISE-Initiative/robomimic/tree/40e427a695a9f085d3fc0f70ffb0d687a10802c8) 的 `BC_RNN`、损失计算、反传与优化入口。CPS 代码负责从 Zarr 读取示范、按回合拆分、归一化和对接状态接口。参考官方示例的 2 层 LSTM、400 隐维、长度 10、无额外 MLP 和学习率 1e-4，选用同库原生的确定性单动作头与 MSE。首批次 batch 8、训练和 split 随机种子均为 42。每个控制步读取一次真实观察并预测下一动作，C=1。沿用官方 `reset()` 和每 10 次调用重新初始化隐藏态的推理行为。Push-T 另测了执行两步的接口。
 
 ## ACT · adapted reproduction
 
@@ -11,6 +11,8 @@
 ## SDP · adapted reproduction
 
 锁定 [官方 SDP](https://github.com/Streaming-Diffusion-Policy/streaming_diffusion_policy/tree/c4e78d6401a7972eddaf3ea89c36a6ff0cdeba29) 与[论文](https://arxiv.org/abs/2406.04806)。官方公开 [Push-T 检查点配置](https://huggingface.co/sigmundhh/streaming_diffusion_policy/blob/main/PushT/config.yaml) 使用图像和二维 agent 位置，本项目从低维示范重新训练。调用官方 `TEDiUnetLowdimPolicy`、`DDPMTEDiScheduler`、官方窗口索引和 EMA。执行 C=8、序列总长 20、连续两帧观察、100 个噪声级，0.2 constant 和 0.8 chunk-wise。首次缓冲区按 zero 配置初始化，每一轮去噪直到最前一段动作干净，再移出已执行块并将最大噪声补到末端。实际首轮和第二轮各 50 次 U-Net，移位后余下两个噪声级 49 与 99。最小测试保留官方 256/512/1024 宽度，课程完整训练设 64/128/256 以控制成本；推理时复用训练权重与原生 SDP 逻辑。
+
+Push-T 另设 C=2，独立训练对应噪声调度的权重。总预测长度、历史长度、噪声级、模型宽度和训练预算与 Push-T 的 C=8 配置一致。执行器在两步内仍保存每一步的实际观察，下一轮输入最近两帧。
 
 ## 共同评估
 

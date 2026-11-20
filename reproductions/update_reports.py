@@ -9,7 +9,7 @@ from pathlib import Path
 from reproductions.datasets.cps_tasks import TASKS
 
 
-METHODS = ("bc-rnn", "bc-rnn-c2", "act", "sdp", "dp", "rti", "old10", "new12")
+METHODS = ("bc-rnn", "bc-rnn-c2", "act", "sdp", "sdp-c2", "dp", "rti", "old10", "new12")
 
 
 def merge_csv(path, new_rows):
@@ -45,7 +45,8 @@ def training_rows(root):
             run = path.parent.name
             task = row.get("task") or run.split("_full_", 1)[0].removeprefix("act_").removeprefix("sdp_")
             method = ("bc-rnn" if "BC_RNN" in row["algorithm"] else
-                      "act" if "ACT" in row["algorithm"] else "sdp")
+                      "act" if "ACT" in row["algorithm"] else
+                      "sdp-c2" if run.startswith("sdp_c2_") else "sdp")
             if task not in TASKS and method == "bc-rnn" and "pusht" in run:
                 task = "pusht"
             if task not in TASKS:
@@ -75,8 +76,11 @@ def main():
                       "training_peak_cuda_allocated_bytes": summary["peak_cuda_allocated_bytes"]})
     runs = actual_runs(args.runs)
     best = {}
+    isolated_timings = []
     for path, summary, base in runs:
-        split = "holdout" if summary["seed_start"] == 13100000 else "development"
+        trace_path = path.with_name("model_trace.json")
+        split = ("timing" if trace_path.exists() and summary["episodes"] == 10 else
+                 "holdout" if summary["seed_start"] == 13100000 else "development")
         key = (summary["task"], summary["method"], split)
         metrics.append({
             **base, "split": split, "episodes": summary["episodes"], "success_count": summary["success_count"],
@@ -95,8 +99,11 @@ def main():
                          "success": int(row["success"]), "wall_seconds": row["wall_seconds"]} for row in data)
         path_batch = path.with_name("batch10.json")
         batch = json.loads(path_batch.read_text(encoding="utf-8")) if path_batch.exists() else {}
-        path_trace = path.with_name("model_trace.json")
-        trace = json.loads(path_trace.read_text(encoding="utf-8")) if path_trace.exists() else {}
+        trace = json.loads(trace_path.read_text(encoding="utf-8")) if trace_path.exists() else {}
+        batch_error_path = path.with_name("batch10_error.json")
+        batch_error = json.loads(batch_error_path.read_text(encoding="utf-8")) if batch_error_path.exists() else {}
+        if split == "timing":
+            isolated_timings.append((path, summary, trace, batch, batch_error))
         solo = summary.get("rollout_batch", 1) == 1
         regular = summary["prediction_ms_excluding_first_6_calls_per_episode"] or {}
         times.append({
@@ -112,9 +119,14 @@ def main():
             "batch1_predict_mean_ms": trace.get("decision_ms", {}).get("mean"),
             "batch1_predict_median_ms": trace.get("decision_ms", {}).get("median"),
             "batch1_predict_p95_ms": trace.get("decision_ms", {}).get("p95"),
+            "batch1_first_decision_ms": trace.get("first_ms"),
+            "batch1_first_decision_nfe": trace.get("first_nfe"),
+            "batch1_subsequent_decision_nfe_min": min((c["nfe"] for c in trace.get("calls", [])[1:]), default=None),
+            "batch1_subsequent_decision_nfe_max": max((c["nfe"] for c in trace.get("calls", [])[1:]), default=None),
             "batch1_amortized_control_ms": trace.get("ms_per_control"),
             "model_trace_scope": trace.get("scope"),
             "batch10_rollout_seconds": batch.get("wall_seconds"), "batch10_scope": batch.get("scope"),
+            "batch10_blocked_reason": batch_error.get("reason"),
             "nfe": summary["nfe"], "model_forward_calls": summary["forward_calls"],
         })
     for path, rows in (("metrics", metrics), ("episode_details", episodes), ("timing", times)):
@@ -158,6 +170,23 @@ def main():
         lines.append("")
     lines += ["逐回合与置信区间见 episode_details.csv 和 metrics.csv。配对翻转只纳入同任务同一套种子上的本机复跑。",
               "timing.csv 保留全部口径和来源。历史 RTX 4060 的计时和本机批处理计时应各自引用。", ""]
+    lines += ["## 本机分开计时", "",
+              "每个任务的单环境模型测试使用相同的预载状态序列，首决策包含策略缓冲初始化。",
+              "十场景墙钟采用独立种子 13100000–13100009。仅内存不足导致的实测中断标为内存不足。", "",
+              "| 任务 | 方法 | C | 首次 ms | 均值 ms | 中位数 ms | P95 ms | 每控制步 ms | 首次 NFE | 后续 NFE | 十场景秒 |",
+              "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for path, row, trace, batch, batch_error in sorted(
+            isolated_timings, key=lambda run: (tuple(TASKS).index(run[1]["task"]), METHODS.index(run[1]["method"]),
+                                              run[0].parent.name)):
+        ms = trace["decision_ms"]
+        counts = sorted({c["nfe"] for c in trace["calls"][1:]})
+        subsequent = ", ".join(map(str, counts)) or "—"
+        wall = f"{batch['wall_seconds']:.3f}" if batch else ("内存不足" if batch_error else "—")
+        label = f"[{row['method']}](../{path.with_name('model_trace.json').as_posix()})"
+        lines.append(f"| {row['task']} | {label} | {trace['chunk']} | {trace['first_ms']:.3f} | {ms['mean']:.3f} | "
+                     f"{ms['median']:.3f} | {ms['p95']:.3f} | {trace['ms_per_control']:.3f} | "
+                     f"{trace['first_nfe']} | {subsequent} | {wall} |")
+    lines.append("")
     (args.reports / "current_matrix.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"Recorded {len(runs)} completed evaluations and {len(episodes)} actual episodes.")
 

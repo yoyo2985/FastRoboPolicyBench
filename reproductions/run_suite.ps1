@@ -1,7 +1,7 @@
 param(
     [ValidateSet('pusht','blockpush','lift','can','square','tool_hang','transport')]
     [string[]]$Task = @('square','transport','blockpush','tool_hang','lift','can'),
-    [ValidateSet('bc-rnn','bc-rnn-c2','act','sdp','dp','rti','old10','new12')]
+    [ValidateSet('bc-rnn','bc-rnn-c2','act','sdp','sdp-c2','dp','rti','old10','new12')]
     [string[]]$Method = @('bc-rnn','act','sdp'),
     [Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Tag,
     [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$CheckpointTag,
@@ -41,9 +41,9 @@ try {
             $config = 'reproductions/configs/act/pusht.json'
         } else {
             $python = '.venv/cps-sdp/Scripts/python.exe'
-            $env:PYTHONPATH = if ($m -eq 'sdp') { "$sdp;$rti;$rb;$bullet;$shared" } else { "$rti;$rb;$bullet;$shared" }
+            $env:PYTHONPATH = if ($m -in @('sdp','sdp-c2')) { "$sdp;$rti;$rb;$bullet;$shared" } else { "$rti;$rb;$bullet;$shared" }
             $module = 'reproductions.train.sdp_pusht'
-            $config = 'reproductions/configs/sdp/pusht.json'
+            $config = if ($m -eq 'sdp-c2') { 'reproductions/configs/sdp/pusht_c2.json' } else { 'reproductions/configs/sdp/pusht.json' }
         }
         foreach ($t in $Task) {
             $taskBatch = if ($QualityBatch -gt 0) { $QualityBatch } elseif ($t -in @('tool_hang','transport')) { 2 } else { 10 }
@@ -85,7 +85,7 @@ try {
                                   '--episodes',$cohort[1],'--seed-start',$cohort[2],'--rollout-batch',$taskBatch)
                     if ($Batch10 -and $cohort[0] -eq 'holdout') { $caseArgs += @('--batch10','--model-trace') }
                     if ($original) { $caseArgs += '--baseline-cuda-graph' }
-                    if ($m -eq 'sdp') { $caseArgs += '--sdp-cuda-graph' }
+                    if ($m -in @('sdp','sdp-c2')) { $caseArgs += '--sdp-cuda-graph' }
                     Write-Output "$python $($caseArgs -join ' ')"
                     & $python @caseArgs 2>&1 | Tee-Object -FilePath "$logDir/${m}_${t}_$($cohort[0]).txt"
                     if ($LASTEXITCODE -ne 0) { throw "Evaluation failed for $m on $t" }

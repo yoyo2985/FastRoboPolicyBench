@@ -58,14 +58,16 @@ def smoke(policy, optim, train, device, settings):
     first_nfe = adapter.forward_calls
     if len(schedule) != settings["horizon"] or len(set(schedule)) <= 1 or not np.isfinite(first_actions).all():
         raise RuntimeError("Unexpected TEDi buffer schedule")
-    next_state = train.obs[1].cpu().numpy()
-    adapter.observe(next_state)
+    for index in range(1, settings["n_action_steps"] + 1):
+        next_state = train.obs[index].cpu().numpy()
+        adapter.observe(next_state)
     second_actions = adapter.predict(next_state)
     second_nfe = adapter.forward_calls - first_nfe
     if not np.isfinite(second_actions).all() or min(first_nfe, second_nfe) < 1:
         raise RuntimeError("TEDi did not produce subsequent actions")
     steady_buffer = policy.buffer_diff_steps.cpu().tolist()[0]
-    if steady_buffer != schedule:
+    complete_chunks = (settings["horizon"] - settings["n_obs_steps"] + 1) // settings["n_action_steps"]
+    if settings["noise_steps"] % complete_chunks == 0 and steady_buffer != schedule:
         raise RuntimeError("The scheduler did not restore the steady chunk-wise noise levels")
     adapter.reset(1, settings["seed"])
     if policy.action_buffer is not None or policy.buffer_diff_steps is not None:
@@ -73,7 +75,8 @@ def smoke(policy, optim, train, device, settings):
     seed_inference(settings["seed"])
     np.testing.assert_array_equal(first_actions, adapter.predict(state))
     return {"loss": loss.item(), "gradient_l2": grad_l2, "initial_nfe": first_nfe,
-            "second_nfe": second_nfe, "buffer_diff_steps_after_first_call": schedule}
+            "second_nfe": second_nfe, "action_shape": list(first_actions.shape),
+            "buffer_diff_steps_after_first_call": schedule, "buffer_diff_steps_after_second_call": steady_buffer}
 
 
 def main():
@@ -83,6 +86,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cuda")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--compact-smoke", action="store_true",
+                        help="Use the configured widths during smoke testing.")
     parser.add_argument("--task", choices=TASKS, default="pusht")
     parser.add_argument("--course-extension", action="store_true")
     args = parser.parse_args()
@@ -91,7 +96,7 @@ def main():
     settings["task"] = args.task
     if args.course_extension:
         settings.update(epochs=25, min_epochs=18, patience=7, max_train_batches=100)
-    if args.smoke:
+    if args.smoke and not args.compact_smoke:
         settings["down_dims"] = [256, 512, 1024]
     seed_inference(settings["seed"])
     device = torch.device(args.device)
