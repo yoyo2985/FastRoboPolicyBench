@@ -19,7 +19,7 @@ def main():
     clips = [item.split("=", 1) for item in options.clips]
     options.output.parent.mkdir(parents=True, exist_ok=True)
     with ExitStack() as stack:
-        readers = [stack.enter_context(imageio.get_reader(path)) for _, path in clips]
+        readers = [stack.enter_context(imageio.get_reader(path, format="FFMPEG")) for _, path in clips]
         if any(not np.isclose(reader.get_meta_data()["fps"], 10) for reader in readers):
             raise ValueError("Expected common CPS Push-T 10 fps recordings")
         streams = [iter(reader) for reader in readers]

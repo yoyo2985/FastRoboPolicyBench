@@ -45,7 +45,7 @@ git log -1 --oneline
 & $py -m reproductions.optimization.run --phase dev50 --tasks transport --configs A0 B0 A3 A5 --tag dev50_20261121b
 ```
 
-四个候选的含义：A0 = DP-100/C8 严格基线；B0 = 新 12 步复用控制器；A3 = DDIM-20/C8；A5 = DDIM-20/C4。选择依据见 [DDIM 与动作执行长度](01_ddim_chunk_analysis.md)：十场景筛选中 A3 与 A5 都成功 9/10，A5 反馈更频繁，A3 更省时。
+四个候选的含义：A0 = DP-100/C8 严格基线；B0 = 新 12 步复用控制器；A3 = DDIM-20/C8；A5 = DDIM-20/C4。选择依据见 [DDIM 与动作执行长度](01_ddim_chunk_analysis.md)：十场景筛选中 A3 成功 8/10，A5 成功 9/10，A5 反馈更频繁，A3 更省时。
 
 完成后检查：
 
@@ -115,6 +115,8 @@ git push origin opt/few-step-dp
 ```
 
 ## 7. 预注册判据（看结果前先确认）
+
+本节保留执行前的工程筛选规则。后验核查发现，这里把原 Prompt 的“整组减少至少 30%”放宽成“明显低于 A0”。因此最终目标达成情况须同时报告原始阈值。Wilson 区间重叠只属于此处的描述性筛选规则，不能据此证明非劣或等效。实际 50 场景的配对差异、不确定性和原始速度目标见 [最终结论](04_final_conclusion.md)。
 
 质量以同任务、同 50 场景的配对比率为准，速度以 batch10 整组墙钟和 `model_ms_per_control` 为准。
 

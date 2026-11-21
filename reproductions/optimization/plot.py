@@ -14,7 +14,7 @@ from reproductions.optimization.run import ROOT, cases
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import FixedLocator, FuncFormatter, MaxNLocator, PercentFormatter
+from matplotlib.ticker import FixedLocator, FuncFormatter, MaxNLocator, NullLocator, PercentFormatter
 
 
 TASK_LABEL = {"pusht": "Push-T", "blockpush": "BlockPush", "lift": "Lift", "can": "Can",
@@ -118,6 +118,7 @@ def render(panels, phase, output, alignment_auditor=None):
             ticks = [v * 10**power for power in range(-2, 4) for v in (1, 2, 5)]
             ax.xaxis.set_major_locator(FixedLocator([x for x in ticks if lower / 1.35 <= x <= upper * 1.35]))
             ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:g}"))
+            ax.xaxis.set_minor_locator(NullLocator())
             ax.tick_params(axis="x", which="minor", bottom=False)
             ax.set_xlim(lower / 1.32, upper * 1.26)
         else:
@@ -158,6 +159,9 @@ def render(panels, phase, output, alignment_auditor=None):
     output.parent.mkdir(parents=True, exist_ok=True)
     check_alignment(fig, axes[:panel_count], output, alignment_auditor)
     fig.savefig(f"{output}.svg")
+    svg_path = Path(f"{output}.svg")
+    svg_path.write_text("\n".join(line.rstrip() for line in svg_path.read_text(encoding="utf-8").splitlines()) + "\n",
+                        encoding="utf-8")
     fig.savefig(f"{output}.pdf")
     fig.savefig(f"{output}.png", dpi=600)
     plt.close(fig)

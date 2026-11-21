@@ -1,0 +1,36 @@
+{
+  "status": "VERIFIED",
+  "output": "runs/optimization/video_review_20261121a/comparison_seed13200000.mp4",
+  "sha256": "93c4f6a1183f989db3c285411030bc841f3d5407015f453fee3b8b19fe6f2d03",
+  "frames": 300,
+  "fps": 10,
+  "shape": [
+    288,
+    768,
+    3
+  ],
+  "episodes": {
+    "A0": {
+      "seed": 13200000,
+      "success": false,
+      "score": 0.006786638417034278,
+      "steps": 300,
+      "first_success_step": null
+    },
+    "A3": {
+      "seed": 13200000,
+      "success": false,
+      "score": 0.0,
+      "steps": 300,
+      "first_success_step": null
+    },
+    "B0": {
+      "seed": 13200000,
+      "success": false,
+      "score": 0.000185349706864289,
+      "steps": 300,
+      "first_success_step": null
+    }
+  },
+  "scope": "Supplementary batch1 failure visualization, no configuration adjustment after formal results."
+}
