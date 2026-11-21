@@ -21,6 +21,12 @@ INITIAL_TASKS = ("pusht", "blockpush", "transport")
 DEVELOPMENT_SEED = 13_000_000
 FIRST_NEW_SEED = 13_200_000
 PHASES = {"smoke": 1, "screen": 10, "dev50": 50, "timing": 10, "independent": None}
+EVALUATION_SOURCES = (
+    "reproductions/adapters/fast_diffusion.py", "reproductions/adapters/baselines.py",
+    "reproductions/evaluation/pusht.py", "reproductions/evaluation/rollout.py",
+    "reproductions/evaluation/task_envs.py", "reproductions/datasets/cps_tasks.py",
+    "scripts/archive/cuda_graph_execution.py", "scripts/archive/dp_rollout_execution.py",
+)
 
 
 @dataclass(frozen=True)
@@ -62,6 +68,13 @@ def asset_index():
     return ({item["task"]: item for item in weights}, {item["task"]: item for item in datasets})
 
 
+def frozen_evaluation(tasks):
+    weights, datasets = asset_index()
+    return {"sources": {path: sha256(ROOT / path) for path in EVALUATION_SOURCES},
+            "assets": {task: {"checkpoint_sha256": weights[task]["sha256"],
+                              "dataset_sha256": datasets[task]["sha256"]} for task in tasks}}
+
+
 def lock_selection(path, tasks, ids, available, seed, episodes, reason):
     if seed < FIRST_NEW_SEED or not 1 <= episodes <= 200:
         raise ValueError("Use a previously unused seed range from 13200000, with 1–200 episodes.")
@@ -72,7 +85,7 @@ def lock_selection(path, tasks, ids, available, seed, episodes, reason):
     selection = {
         "frozen_at_utc": datetime.now(timezone.utc).isoformat(), "seed_start": seed,
         "episodes": episodes, "reason": reason, "candidates": {task: ids for task in tasks},
-        "configs": {name: vars(available[name]) for name in ids},
+        "configs": {name: vars(available[name]) for name in ids}, "evaluation": frozen_evaluation(tasks),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("x", encoding="utf-8") as stream:
@@ -99,6 +112,10 @@ def selected_cases(args, available):
         raise ValueError("Incomplete independent selection or missing A0 comparator.")
     if any(lock["configs"].get(name) != vars(available[name]) for ids in frozen.values() for name in ids):
         raise ValueError("A selected method changed since the independent selection was frozen.")
+    if lock.get("evaluation") != frozen_evaluation(frozen):
+        raise ValueError("Evaluation sources or assets changed since the independent selection was frozen.")
+    if args.phase == "timing" and lock["episodes"] < PHASES["timing"]:
+        raise ValueError("The frozen interval must include all 10 timing scenes.")
     tasks = args.tasks or list(frozen)
     if any(task not in frozen for task in tasks) or (args.configs and any(
             name not in frozen[task] for task in tasks for name in args.configs)):

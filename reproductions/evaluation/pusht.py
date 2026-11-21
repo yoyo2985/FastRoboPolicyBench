@@ -304,6 +304,8 @@ def batch10_benchmark(policy, args, device):
             env = make_task_env(args)
             stack.callback(env.close)
             envs.append(env)
+        if device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(device)
         seed_inference(args.inference_seed)
         details, counts, elapsed = batched_rollout(envs, policy, args.task, args.seed_start, args.inference_seed)
         write_batch10(args, policy, details, counts, elapsed)
@@ -313,6 +315,8 @@ def write_batch10(args, policy, details, counts, elapsed):
     result = {"task": args.task, "method": args.method, "batch_size": 10, "seed_start": args.seed_start,
               "steps_per_episode": [row["steps"] for row in details], "decisions": len(counts),
               "wall_seconds": elapsed, "policy_counters": policy.get_stats(),
+              "peak_cuda_allocated_bytes": torch.cuda.max_memory_allocated(policy.device)
+              if policy.device.type == "cuda" else None,
               "scope": "batched policy, serial in-process simulator, reset through completion/horizon; no init/close/render"}
     write_json(args.output / "batch10.json", result)
     print(f"Batch10 rollout seconds: {elapsed:.6f}", flush=True)
@@ -360,6 +364,9 @@ def model_trace(policy, args, device):
         forward(min(i * chunk, count-1))
     raw_policy.reset(1, args.inference_seed)
     seed_inference(args.inference_seed)
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+        torch.cuda.reset_peak_memory_stats(device)
     rows = []
     for i in range(0, count, chunk):
         previous_nfe = raw_policy.get_stats()["nfe"]
@@ -378,6 +385,7 @@ def model_trace(policy, args, device):
               "warmup_decisions": 6, "model_device": str(device), "control_steps": count,
               "chunk": chunk, "first_ms": rows[0]["ms"], "first_nfe": rows[0]["nfe"],
               "decision_ms": statistics([r["ms"] for r in rows]),
+              "peak_cuda_allocated_bytes": torch.cuda.max_memory_allocated(device) if device.type == "cuda" else None,
               "ms_per_control": sum(r["ms"] for r in rows) / count, "calls": rows}
     write_json(args.output / "model_trace.json", report)
 

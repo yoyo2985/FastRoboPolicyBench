@@ -76,8 +76,9 @@ def main():
         raise ValueError("Input assets differ from the recorded reference")
     ref_rows = {row["seed"]: row for row in json_from(args.reference / "episodes.json")}
     batch = expected["rollout_batch"]
+    if not 2 <= batch <= 25:
+        raise ValueError("Signal probe requires at least two complete development rollout batches")
     earliest_feature_complete = PREFIX_DECISIONS * spec.chunk
-    seed_inference(expected["inference_seed"])
     adapter = load_fast_diffusion(weight, torch.device("cuda"), args.task, spec.nfe, spec.chunk,
                                   rollout_batch=batch, use_graph=True)
     probe = SignalPolicy(adapter)
@@ -88,9 +89,13 @@ def main():
             env = make_task_env(args)
             stack.callback(env.close)
             envs.append(env)
+        seed_inference(expected["inference_seed"])
         for seed in range(expected["seed_start"], expected["seed_end"] + 1, batch):
-            group, _, _ = batched_rollout(envs, probe, args.task, seed, expected["inference_seed"])
+            size = min(batch, expected["seed_end"] - seed + 1)
+            group, _, _ = batched_rollout(envs[:size], probe, args.task, seed, expected["inference_seed"])
             features = np.stack(probe.features)
+            if not np.isfinite(features).all():
+                raise ValueError("Non-finite signal encountered in the rollout prefix")
             for slot, row in enumerate(group):
                 reference = ref_rows[row["seed"]]
                 first = row["first_success_step"]
@@ -99,13 +104,17 @@ def main():
                 rows.append({**row, "eligible": eligible, "reference_success": reference["success"],
                              "failure": not row["success"], "lost_reference_success": reference["success"] and not row["success"],
                              **dict(zip(SIGNALS, values, strict=True))})
-    calibration = [row for row in rows[:25] if row["eligible"]]
-    validation = [row for row in rows[25:] if row["eligible"]]
+    split_size = (len(rows) // 2 // batch) * batch
+    calibration = [row for row in rows[:split_size] if row["eligible"]]
+    validation = [row for row in rows[split_size:] if row["eligible"]]
     comparisons = {}
     for signal in SIGNALS:
         comparisons[signal] = {}
         for label in ("failure", "lost_reference_success"):
-            estimates = [separation(group, signal, label) for group in (calibration, validation)]
+            samples = (calibration, validation)
+            if label == "lost_reference_success":
+                samples = tuple([row for row in group if row["reference_success"]] for group in samples)
+            estimates = [separation(group, signal, label) for group in samples]
             aucs = [result["auc_high_is_failure"] for result in estimates]
             enough = min(min(result["positive_n"], result["negative_n"]) for result in estimates) >= 5
             supported = (enough and (min(aucs) >= 0.65 or max(aucs) <= 0.35))
@@ -114,6 +123,7 @@ def main():
                "reference": args.reference.as_posix(), "seed_start": expected["seed_start"],
                "checkpoint_sha256": expected["checkpoint_sha256"], "dataset_sha256": data[args.task]["sha256"],
                "prefix_decisions": PREFIX_DECISIONS, "eligibility_end_control_step": earliest_feature_complete,
+               "calibration_episodes_before_exclusions": split_size,
                "cuda_graph": adapter.execution["graph"], "comparisons": comparisons, "episodes": rows})
     print(f"{len(rows)} episodes, {len(calibration)} eligible calibration and {len(validation)} eligible validation", flush=True)
 
