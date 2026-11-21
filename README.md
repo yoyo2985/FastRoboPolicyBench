@@ -24,7 +24,7 @@
 
 ## 运行当前最佳快速配置
 
-三项任务已接受的少步 DDIM 快速策略提供统一入口（[快速使用说明](docs/optimization/06_quick_start.md)）：
+三项任务已接受的少步 DDIM 快速策略提供统一入口（[快速使用说明](docs/optimization/quick_start.md)）：
 
 ```powershell
 .venv/cps-sdp/Scripts/python.exe -m reproductions.optimization.evaluate --task pusht --policy fast_dp
