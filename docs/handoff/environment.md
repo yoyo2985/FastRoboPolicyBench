@@ -1,4 +1,6 @@
-# 环境与复跑入口
+# 历史交接环境与复跑入口
+
+本页记录交接时的原 WSL 布局。已验证的 Windows 复现入口见 [环境配置与复跑命令](../04_reproduce_commands.md)。
 
 交接设备的 Windows Git、Python 3.12.7 和 NVIDIA GeForce RTX 5060 Laptop GPU 已识别。原 `D:\CPS-runtime` 和 Ubuntu 运行环境缺失。因此可以先在 Windows 查归档、看结果、核对文件。仿真复跑需要恢复 Linux/WSL2、上游代码及对应资源。
 

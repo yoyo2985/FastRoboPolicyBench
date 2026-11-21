@@ -1,20 +1,32 @@
-# RTI-DP 复现与 12 步计划复用
+# FastRoboPolicyBench
 
-这是接手的 RTI-DP 实验工程。项目在机器人仿真中对比完整扩散规划、RTI 和缓存计划修正，目标是在保持控制表现的同时减少重复规划。论文方法来自 [RTI-DP](https://github.com/RTI-DP/rti-dp)，基础策略来自 [Diffusion Policy](https://github.com/real-stanford/diffusion_policy)。项目继承的代码和实验记录保留来源，贡献归属待交接确认。
+面向七个低维状态机器人仿真任务的复现工程。使用锁定版本的 robomimic BC-RNN、LeRobot ACT 和 Streaming Diffusion Policy，与 DP-100、原始 RTI 及交接资料中的新 12 步计划复用控制器做配对比较。原方法来自 [RTI-DP](https://github.com/RTI-DP/rti-dp) 与 [Diffusion Policy](https://github.com/real-stanford/diffusion_policy)。
 
-| 位置 | 用途 |
+## 从这里开始
+
+- [课程报告](docs/05_course_report.md) 汇总七任务的 2,100 个正式对照回合及 45 组计时。
+- [结果与计时矩阵](reports/current_matrix.md) 提供各任务成功数、首轮与稳态调用次数，以及两种计时口径。
+- [环境配置与复跑命令](docs/04_reproduce_commands.md) 说明如何在 Windows 恢复依赖、数据与权重，运行训练、评估和核查。
+- [实验记录](docs/03_results.md)、[复现协议](docs/01_reproduction_protocol.md) 和[数据来源](docs/02_dataset_provenance.md) 说明配置、场景划分和结果出处。
+
+## 目录结构
+
+| 路径 | 内容 |
 | --- | --- |
-| `scripts/archive/` | 交接包里的 25 个原始 Python 脚本，保持原始字节，包含历史绝对路径 |
-| `records/` | 公开权重索引、原始实验协议、最终结果对比表和交接核查摘要 |
-| `docs/` | 环境恢复说明和本地资源索引 |
-| `tools/` | 标准库工具，用于核验和展开归档，以及检查复跑所需文件 |
-| `local/archives/` | 本地归档索引、完整实验、模型和视频 |
+| [`reproductions/`](reproductions/) | 方法适配器、训练、评估、配置、测试和报表生成工具 |
+| [`docs/`](docs/) | 本轮工程审计、复现协议、实验记录和课程报告 |
+| [`docs/handoff/`](docs/handoff/) | 交接时期的 WSL 运行说明和原始归档索引 |
+| [`reports/`](reports/) | 可直接查看的 [指标](reports/metrics.csv)、[逐回合结果](reports/episode_details.csv)、[计时](reports/timing.csv) 和[配对变化](reports/method_comparison.md) |
+| [`records/`](records/) | 交接实验协议、公开权重索引与历史结果 |
+| [`scripts/archive/`](scripts/archive/) | 交接包的 25 个原始 Python 脚本，保留原始字节与历史路径 |
+| [`tools/`](tools/) | 交接归档解包、校验和原运行环境检查工具 |
 
-第一次接手，先看 [环境与复跑入口](docs/environment.md)。下面的命令可在 Windows 文件夹中直接运行，需要 Python 3.10 或更新版本，使用已有的交接压缩包。
+## 本地资源
+
+`local/archives/` 保存交接资料，`datasets/` 保存示范数据，`checkpoints/` 保存公开权重，`runs/cps_repro/` 保存训练权重、日志、逐决策轨迹和视频。`.venv/` 与 `third_party/` 存放本地隔离环境和锁定的上游依赖。这些目录由 `.gitignore` 管理。GitHub 上的 CSV 已包含复现结果，`source_file` 列给出对应的本地原始记录路径。
+
+如需恢复交接资料，可在仓库根目录运行以下命令，传入原始资料包与视频包，然后参考[交接资源索引](docs/handoff/resources.md)。
 
 ```powershell
 python tools/inspect_handoff.py unpack "..\RTI原论文Chunking与新旧12步探索_完整资料包.zip" "..\PPT用视频与封面.zip"
-python tools/inspect_handoff.py check --task pusht
 ```
-
-新 12 步方案每 12 个控制步完整规划一次，中间每 2 步通过一次冻结扩散模型前向与小网络修正旧计划。七任务最终质量结果是每任务一组权重、50 个开发验证场景。计时对照采用相同 10 场景、batch10。新方案在该计时口径下比 DP-100 少用时 14.5%–27.9%，Transport 成功数仍低于 DP-100。

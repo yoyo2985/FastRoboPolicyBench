@@ -200,18 +200,18 @@ def main():
               "timing.csv 保留全部口径和来源。历史 RTX 4060 的计时和本机批处理计时应各自引用。", ""]
     lines += ["## 本机分开计时", "",
               "每个任务的单环境模型测试使用相同的预载状态序列，首决策包含策略缓冲初始化。",
-              "十场景墙钟采用独立种子 13100000–13100009。仅内存不足导致的实测中断标为内存不足。", "",
+              "十场景墙钟采用独立种子 13100000–13100009。仅内存不足导致的实测中断标为内存不足。",
+              "[计时 CSV](timing.csv) 的 `source_file` 列给出本地记录路径，同目录保存 `model_trace.json` 和 `batch10.json`。", "",
               "| 任务 | 方法 | C | 首次 ms | 均值 ms | 中位数 ms | P95 ms | 每控制步 ms | 首次 NFE | 后续 NFE | 十场景秒 |",
               "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
-    for path, row, trace, batch, batch_error in sorted(
+    for _, row, trace, batch, batch_error in sorted(
             isolated_timings, key=lambda run: (tuple(TASKS).index(run[1]["task"]), METHODS.index(run[1]["method"]),
                                               run[0].parent.name)):
         ms = trace["decision_ms"]
         counts = sorted({c["nfe"] for c in trace["calls"][1:]})
         subsequent = ", ".join(map(str, counts)) or "—"
         wall = f"{batch['wall_seconds']:.3f}" if batch else ("内存不足" if batch_error else "—")
-        label = f"[{row['method']}](../{path.with_name('model_trace.json').as_posix()})"
-        lines.append(f"| {row['task']} | {label} | {trace['chunk']} | {trace['first_ms']:.3f} | {ms['mean']:.3f} | "
+        lines.append(f"| {row['task']} | {row['method']} | {trace['chunk']} | {trace['first_ms']:.3f} | {ms['mean']:.3f} | "
                      f"{ms['median']:.3f} | {ms['p95']:.3f} | {trace['ms_per_control']:.3f} | "
                      f"{trace['first_nfe']} | {subsequent} | {wall} |")
     lines.append("")
