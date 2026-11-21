@@ -1,0 +1,16 @@
+{
+  "task": "tool_hang",
+  "policy": "fast_dp",
+  "selected_config": "A3",
+  "scheduler": "ddim",
+  "nfe": 20,
+  "action_chunk": 8,
+  "rollout_batch": 2,
+  "default_episodes": 50,
+  "default_seed_start": 13200000,
+  "selection_basis": "independent_4tasks_20261121a: A3 26/50 vs A0 26/50, Wilson overlap; dev group showed -8 pp",
+  "weight": "checkpoints/cps_repro/tool_hang-train0-ema.ckpt",
+  "weight_sha256": "fdcc54020730f528d77bbe25651f1d17e8db4998b46e3657a28997df1174422a",
+  "dataset": "datasets/cps_repro/multibench/tool_hang_ph_low_dim_abs.hdf5",
+  "dataset_sha256": "b19746f9e5495a55d064a49db1cdaf1e57fe034dad1ba9efcbc7e934d3f5bf92"
+}

@@ -1,0 +1,16 @@
+{
+  "task": "can",
+  "policy": "fast_dp",
+  "selected_config": "A4",
+  "scheduler": "ddim",
+  "nfe": 10,
+  "action_chunk": 8,
+  "rollout_batch": 10,
+  "default_episodes": 50,
+  "default_seed_start": 13200000,
+  "selection_basis": "independent_4tasks_20261121a: A4 49/50 vs A0 48/50, Wilson overlap; A3 49/50 also retained",
+  "weight": "checkpoints/cps_repro/can-train0-ema.ckpt",
+  "weight_sha256": "2d3a0261df3ebad36146c0498ac7d2e572049ab8c648839954d4ea4a5955e27a",
+  "dataset": "datasets/cps_repro/multibench/can_ph_low_dim_abs.hdf5",
+  "dataset_sha256": "a936ae793b824bc5a2b252ca3f60b56c5e45a6e912c81b8b88f58390f85dcda8"
+}

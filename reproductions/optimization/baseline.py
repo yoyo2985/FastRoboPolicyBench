@@ -35,7 +35,7 @@ def main():
                  if row["phase"] == "independent"}
     timings = {(row["task"], row["config_id"]): row for row in load("timing_results.csv")}
     rows = []
-    for task in ("pusht", "blockpush", "transport"):
+    for task in ("pusht", "blockpush", "transport", "lift", "can", "square", "tool_hang"):
         config = json_from(CONFIG_DIR / f"{task}.json")
         fast = config["selected_config"]
         for config_id, policy in (("A0", "dp100"), ("B0", "new12"), (fast, "fast_dp")):

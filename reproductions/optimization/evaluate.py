@@ -113,12 +113,14 @@ def run_one(task, policy, args, tag):
                               "dataset": dataset, "episodes": args.episodes,
                               "seed_start": args.seed_start, "rollout_batch": batch,
                               "timing": args.timing, "video_seed": args.video_seed,
+                              "status": "PARTIAL",
                               "started_at_utc": datetime.now().astimezone().isoformat()})
         process = subprocess.run(command, cwd=ROOT, env=environment(), stdout=stream,
                                  stderr=subprocess.STDOUT, check=False)
     if process.returncode:
         print(f"FAILED {output.name}; log {log}", flush=True)
         return False
+    write_json(manifest, {**json_from(manifest), "status": "VERIFIED", "returncode": 0})
     print(f"done {output.name}", flush=True)
     return True
 

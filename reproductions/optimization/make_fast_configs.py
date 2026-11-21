@@ -24,6 +24,14 @@ CHOICES = {
                   "independent_20261121a: A7 13/50 vs A0 6/50, Wilson overlap; batch10 17.2 s vs 35.7 s"),
     "transport": ("A3", 20, 8, 2,
                   "independent_20261121a: A3 43/50 vs A0 44/50, Wilson overlap; batch10 180.0 s vs 208.1 s"),
+    "lift": ("A4", 10, 8, 10,
+             "independent_4tasks_20261121a: A4 50/50 vs A0 50/50, Wilson overlap; A3 50/50 also retained"),
+    "can": ("A4", 10, 8, 10,
+            "independent_4tasks_20261121a: A4 49/50 vs A0 48/50, Wilson overlap; A3 49/50 also retained"),
+    "square": ("A4", 10, 8, 10,
+               "independent_4tasks_20261121a: A4 49/50 vs A0 49/50, Wilson overlap; A3 48/50 kept as reference"),
+    "tool_hang": ("A3", 20, 8, 2,
+                  "independent_4tasks_20261121a: A3 26/50 vs A0 26/50, Wilson overlap; dev group showed -8 pp"),
 }
 
 

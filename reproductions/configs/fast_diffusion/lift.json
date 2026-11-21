@@ -1,0 +1,16 @@
+{
+  "task": "lift",
+  "policy": "fast_dp",
+  "selected_config": "A4",
+  "scheduler": "ddim",
+  "nfe": 10,
+  "action_chunk": 8,
+  "rollout_batch": 10,
+  "default_episodes": 50,
+  "default_seed_start": 13200000,
+  "selection_basis": "independent_4tasks_20261121a: A4 50/50 vs A0 50/50, Wilson overlap; A3 50/50 also retained",
+  "weight": "checkpoints/cps_repro/lift-train0-ema.ckpt",
+  "weight_sha256": "dfa4a908dfeba10cd177fe3106d8c1c5d25984097438d330b930eaa16ded0e6f",
+  "dataset": "datasets/cps_repro/multibench/lift_ph_low_dim_abs.hdf5",
+  "dataset_sha256": "0669aa1313c62f0a50d2e1a37bf7d64ba7da3987191086106942d64bc290095d"
+}
