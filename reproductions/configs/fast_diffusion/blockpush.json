@@ -1,0 +1,16 @@
+{
+  "task": "blockpush",
+  "policy": "fast_dp",
+  "selected_config": "A7",
+  "scheduler": "ddim",
+  "nfe": 10,
+  "action_chunk": 4,
+  "rollout_batch": 10,
+  "default_episodes": 50,
+  "default_seed_start": 13200000,
+  "selection_basis": "independent_20261121a: A7 13/50 vs A0 6/50, Wilson overlap; batch10 17.2 s vs 35.7 s",
+  "weight": "checkpoints/cps_repro/blockpush-train0-ema.ckpt",
+  "weight_sha256": "2507ac708f27766a3f64677a6a5aa59e479f47df08a1dbbf5047a1b2c05f08bb",
+  "dataset": "datasets/cps_repro/block-pushing-official.zip",
+  "dataset_sha256": "e2f297308783ba1a66140ea51401860451bbc2e20c7f2c4d617dfa9d580e1f72"
+}

@@ -22,6 +22,18 @@
 | [`scripts/archive/`](scripts/archive/) | 交接包的 25 个原始 Python 脚本，保留原始字节与历史路径 |
 | [`tools/`](tools/) | 交接归档解包、校验和原运行环境检查工具 |
 
+## 运行当前最佳快速配置
+
+三项任务已接受的少步 DDIM 快速策略提供统一入口（[快速使用说明](docs/optimization/06_quick_start.md)）：
+
+```powershell
+.venv/cps-sdp/Scripts/python.exe -m reproductions.optimization.evaluate --task pusht --policy fast_dp
+.venv/cps-sdp/Scripts/python.exe -m reproductions.optimization.evaluate --task transport --policy dp100
+.venv/cps-sdp/Scripts/python.exe -m reproductions.optimization.evaluate --task pusht --policy fast_dp --timing
+```
+
+`--policy` 支持 `fast_dp`（任务配置见 [`reproductions/configs/fast_diffusion/`](reproductions/configs/fast_diffusion/)）、`dp100` 和 `new12`；支持批量评估、计时和 Push-T 视频录制（`--video-seed`）。已接受基线见 [`reports/optimization/current_baseline.csv`](reports/optimization/current_baseline.csv)。
+
 ## 本地资源
 
 `local/archives/` 保存交接资料，`datasets/` 保存示范数据，`checkpoints/` 保存公开权重，`runs/cps_repro/` 保存训练权重、日志、逐决策轨迹和视频。`.venv/` 与 `third_party/` 存放本地隔离环境和锁定的上游依赖。这些目录由 `.gitignore` 管理。GitHub 上的 CSV 已包含复现结果，`source_file` 列给出对应的本地原始记录路径。

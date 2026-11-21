@@ -1,0 +1,16 @@
+{
+  "task": "pusht",
+  "policy": "fast_dp",
+  "selected_config": "A3",
+  "scheduler": "ddim",
+  "nfe": 20,
+  "action_chunk": 8,
+  "rollout_batch": 10,
+  "default_episodes": 50,
+  "default_seed_start": 13200000,
+  "selection_basis": "independent_20261121a: A3 29/50 vs A0 31/50, Wilson overlap; batch10 4.8 s vs 19.9 s",
+  "weight": "checkpoints/cps_repro/pusht-train0-ema.ckpt",
+  "weight_sha256": "8a8d19eda1185340d6f7983ff02eaba6e45a38222f82a34d53f0ab0e584459e2",
+  "dataset": "datasets/cps_repro/pusht-official.zip",
+  "dataset_sha256": "63d52a114a3f010861f0181309d165b7d69133ccae426ece2fc94caed147bdf9"
+}

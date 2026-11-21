@@ -1,0 +1,16 @@
+{
+  "task": "transport",
+  "policy": "fast_dp",
+  "selected_config": "A3",
+  "scheduler": "ddim",
+  "nfe": 20,
+  "action_chunk": 8,
+  "rollout_batch": 2,
+  "default_episodes": 50,
+  "default_seed_start": 13200000,
+  "selection_basis": "independent_20261121a: A3 43/50 vs A0 44/50, Wilson overlap; batch10 180.0 s vs 208.1 s",
+  "weight": "checkpoints/cps_repro/transport-train0-ema.ckpt",
+  "weight_sha256": "2cee0746646f6383a8504de4fd79a523a6152b01293bc73dc03a95a295d0f676",
+  "dataset": "datasets/cps_repro/multibench/transport_ph_low_dim_abs.hdf5",
+  "dataset_sha256": "abbee7fc740a99e6b93195923bdde124086de1c4505a7a9247a7a1ad83906e84"
+}
