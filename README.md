@@ -6,6 +6,7 @@
 
 - [课程报告](docs/05_course_report.md) 汇总七任务的 2,100 个正式对照回合及 45 组计时。
 - [结果与计时矩阵](reports/current_matrix.md) 提供各任务成功数、首轮与稳态调用次数，以及两种计时口径。
+- [少步采样优化结论](docs/optimization/04_final_conclusion.md) 汇总 Push-T、BlockPush、Transport 的 DDIM 少步优化：开发筛选、封存种子独立验证与计时。
 - [环境配置与复跑命令](docs/04_reproduce_commands.md) 说明如何在 Windows 恢复依赖、数据与权重，运行训练、评估和核查。
 - [实验记录](docs/03_results.md)、[复现协议](docs/01_reproduction_protocol.md) 和[数据来源](docs/02_dataset_provenance.md) 说明配置、场景划分和结果出处。
 

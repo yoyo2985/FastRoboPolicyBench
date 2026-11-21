@@ -1,5 +1,16 @@
 # 主机会话执行手册：完成少步采样优化闭环
 
+## 执行状态（2026-11-21，主机完成）
+
+本页第 1–6 步已由 Windows 主机会话（RTX 5060）按序执行完毕，全部通过校验门禁：
+
+- 预检通过；`dev50_20261121b` 四个配置 VERIFIED → 冻结 `reports/optimization/selections/transport.json`（提交 1128141，先于任何独立结果）。
+- 独立验证 `independent_20261121a` 12 组 VERIFIED；计时 `timing_20261121a` 12 组 VERIFIED；报表与图已重新生成。
+- 旧标签 `dev50_20261121a` 的中断 A0 记录（launch、log、30 条 partial_episodes）已整体存档到 `runs/optimization_archive/dev50_20261121a_transport_A0_interrupted/`，不参与任何报表。
+- 结果与结论写在 [最终结论](04_final_conclusion.md) 和 [DDIM 与动作块分析](01_ddim_chunk_analysis.md)。
+
+下面保留交接时定下的执行清单原文，作为本轮实验的执行记录。
+
 本页是交接给 **有 Windows + RTX 5060 主机会话** 的执行清单。当前文档整理会话运行在无 GPU 的 Linux 沙箱中，无法调用 `.venv/cps-sdp`，因此这里只固定顺序、命令和判据，不包含新结果。
 
 预计 GPU 墙钟 3.5—4.5 小时，全部串行。最长的两步是 Transport 的 50 场景开发组和 Transport 的 50 场景独立验证，各约 1.5—1.7 小时。
