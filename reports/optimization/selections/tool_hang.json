@@ -1,0 +1,51 @@
+{
+  "frozen_at_utc": "2026-11-21T14:45:39.455950+00:00",
+  "seed_start": 13300000,
+  "episodes": 50,
+  "reason": "dev50_4tasks_20261121a: A0 36/50 with 1440.2 s, B0 29/50 with 1179.9 s, A3 32/50 with 789.7 s. A3 is below the 5 pp line on development scenes like Push-T and Transport were; retained for independent validation. DDIM-50 and DDIM-20/C4 were closed in screening.",
+  "candidates": {
+    "tool_hang": [
+      "A0",
+      "B0",
+      "A3"
+    ]
+  },
+  "configs": {
+    "A0": {
+      "method": "dp",
+      "scheduler": "ddpm",
+      "nfe": 100,
+      "chunk": 8
+    },
+    "B0": {
+      "method": "new12",
+      "scheduler": "ddpm_periodic",
+      "nfe": null,
+      "chunk": 2
+    },
+    "A3": {
+      "method": "ddim",
+      "scheduler": "ddim",
+      "nfe": 20,
+      "chunk": 8
+    }
+  },
+  "evaluation": {
+    "sources": {
+      "reproductions/adapters/fast_diffusion.py": "840d8a101a0e18bf5b54042e304f098f4e967b3e5b0e9cd901ddab1554ba5646",
+      "reproductions/adapters/baselines.py": "cb7515fa097aea84e44e840ace51b69c3d38716859795e2208cb1a2c9b97c3b6",
+      "reproductions/evaluation/pusht.py": "3f23a3cfdbdf9660393dd8c8097399204f8effdf09dc4a3366363427fca9d511",
+      "reproductions/evaluation/rollout.py": "f61f9fe0be476612deef7a04be7bfdfefd3fbc356f3c41fc4b2944abd46f37a3",
+      "reproductions/evaluation/task_envs.py": "a193f16167bcfffe054dadecb6d7c078d619ea08e81c9a4ae102536746a1c724",
+      "reproductions/datasets/cps_tasks.py": "1d4d8231c72293aa8e55cf6825b9f60d70b9b7a6e18f3a4646075b422b2b438f",
+      "scripts/archive/cuda_graph_execution.py": "b9f7648917580bba797c51f09aa91f067f2a20c0ec2839c67f2943d5c7a5829c",
+      "scripts/archive/dp_rollout_execution.py": "7d9d77855dfe896bb16c9063ffdec9e4c2942292719123663001594d671c6f58"
+    },
+    "assets": {
+      "tool_hang": {
+        "checkpoint_sha256": "fdcc54020730f528d77bbe25651f1d17e8db4998b46e3657a28997df1174422a",
+        "dataset_sha256": "b19746f9e5495a55d064a49db1cdaf1e57fe034dad1ba9efcbc7e934d3f5bf92"
+      }
+    }
+  }
+}
