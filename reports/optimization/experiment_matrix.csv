@@ -1,0 +1,10 @@
+config_id,method,scheduler,nfe,action_chunk,role
+A0,dp,ddpm,100,8,strict_baseline
+A1,ddim,ddim,100,8,scheduler_control
+A2,ddim,ddim,50,8,few_step
+A3,ddim,ddim,20,8,few_step
+A4,ddim,ddim,10,8,few_step
+A5,ddim,ddim,20,4,chunk_ablation
+A6,ddim,ddim,20,2,chunk_ablation
+A7,ddim,ddim,10,4,chunk_ablation
+B0,new12,ddpm_periodic,,2,reuse_comparator

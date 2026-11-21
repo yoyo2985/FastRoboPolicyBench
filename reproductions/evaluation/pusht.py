@@ -214,6 +214,11 @@ def evaluate(env, policy, args, device):
         "device": str(device), "torch": str(torch.__version__),
         "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
     }
+    if args.method == "ddim":
+        execution = policy.policy.execution
+        summary.update({key: execution[key] for key in ("scheduler", "num_inference_steps", "action_chunk", "eta", "parameter_count")})
+    elif args.method in {"dp", "rti", "old10", "new12"}:
+        summary["parameter_count"] = policy.policy.execution["parameter_count"]
     with args.checkpoint.open("rb") as stream:
         summary["checkpoint_sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
     write_json(args.output / "episodes.json", rows)
@@ -381,7 +386,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     loaders = {"bc-rnn": load_bc, "bc-rnn-c2": lambda ck, dev, task: load_bc(ck, dev, task, 2),
                "act": load_act, "sdp": load_sdp, "sdp-c2": load_sdp}
-    parser.add_argument("--method", choices=[*loaders, "dp", "rti", "old10", "new12"], required=True)
+    parser.add_argument("--method", choices=[*loaders, "dp", "rti", "old10", "new12", "ddim"], required=True)
+    parser.add_argument("--ddim-steps", type=int)
+    parser.add_argument("--action-chunk", type=int)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--episodes", type=int, required=True)
@@ -399,6 +406,13 @@ def main():
     args = parser.parse_args()
     if args.episodes < 1 or args.rollout_batch < 1:
         parser.error("--episodes must be positive")
+    if args.method == "ddim":
+        if args.ddim_steps is None or not 1 <= args.ddim_steps <= 100:
+            parser.error("DDIM requires --ddim-steps between 1 and 100")
+        if args.action_chunk is None or not 1 <= args.action_chunk <= TASKS[args.task].future:
+            parser.error("DDIM requires --action-chunk within the task's future action horizon")
+    elif args.ddim_steps is not None or args.action_chunk is not None:
+        parser.error("--ddim-steps and --action-chunk require --method ddim")
     if TASKS[args.task].arms and args.dataset is None:
         parser.error("--dataset is required for Robosuite task environment metadata")
     if args.video_seed is not None and args.task != "pusht":
@@ -416,11 +430,24 @@ def main():
 
             inputs = torch.zeros((args.rollout_batch, model.policy.n_obs_steps, TASKS[args.task].obs_dim), device=device)
             write_json(args.output / "sdp_execution.json", verify_graph(model, inputs))
+    elif args.method == "ddim":
+        from reproductions.adapters.fast_diffusion import load_fast_diffusion
+
+        model = load_fast_diffusion(args.checkpoint, device, args.task, args.ddim_steps, args.action_chunk,
+                                    rollout_batch=min(args.rollout_batch, args.episodes),
+                                    use_graph=args.baseline_cuda_graph)
+        write_json(args.output / "baseline_execution.json", model.execution)
     else:
         from reproductions.adapters.baselines import load_baseline
 
         model = load_baseline(args.checkpoint, device, args.task, args.method,
                               rollout_batch=args.rollout_batch, use_graph=args.baseline_cuda_graph)
+        parameters = {id(value): value for value in model.dp.model.parameters()}
+        for name in ("net", "adapter"):
+            side = getattr(model.policy, name, None)
+            if side is not None:
+                parameters.update((id(value), value) for value in side.parameters())
+        model.execution["parameter_count"] = sum(value.numel() for value in parameters.values())
         write_json(args.output / "baseline_execution.json", model.execution)
     policy = TimedPolicy(model, device)
     with ExitStack() as stack:

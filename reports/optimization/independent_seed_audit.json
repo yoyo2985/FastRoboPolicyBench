@@ -1,0 +1,15 @@
+{
+  "recorded_asia_shanghai": "2026-11-21",
+  "starting_commit": "b6ce1221aaf08df348523e09ffd98fd56061beb6",
+  "development": {"first": 13000000, "last": 13000049, "screen_first_count": 10},
+  "previous_independent": {"first": 13100000, "last": 13100049},
+  "reserved_independent": {"first": 13200000, "last": 13200049, "per_task_and_configuration": 50},
+  "inference_seed": 42,
+  "checked_paths": ["records", "reports", "docs", "local/archives/experiments", "runs/cps_repro"],
+  "checked_formats": ["json", "csv", "md", "yaml"],
+  "collision_scan": "rg -l --glob '*.json' --glob '*.csv' --glob '*.md' --glob '*.yaml' '\\b13200[01][0-9]{2}\\b' records reports docs local/archives/experiments runs/cps_repro",
+  "collision_matches": 0,
+  "demonstration_provenance": "Original demonstration episodes recorded by source dataset identity and episode IDs. No demonstration collection, tuning, or training will use the reserved simulation seeds.",
+  "selection_rule": "Lock task and configuration after development-only assessment. Run A0 and archived new12 as matched references under the same rollout protocol. Treat 50 scenes per configuration as the inference sample.",
+  "scope": "Local experiment metadata, tables, archive records and prior rollout logs. Public demonstration files do not expose experimental seed intervals as a common cross-task field."
+}
