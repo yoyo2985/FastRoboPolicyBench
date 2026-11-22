@@ -32,7 +32,7 @@
 .venv/cps-sdp/Scripts/python.exe -m reproductions.optimization.evaluate --task pusht --policy fast_dp --timing
 ```
 
-`--policy` 支持 `fast_dp`（任务配置见 [`reproductions/configs/fast_diffusion/`](reproductions/configs/fast_diffusion/)）、`dp100` 和 `new12`；支持批量评估、计时和 Push-T 视频录制（`--video-seed`）。已接受基线见 [`reports/optimization/current_baseline.csv`](reports/optimization/current_baseline.csv)。
+`--policy` 支持 `fast_dp`（任务配置见 [`reproductions/configs/fast_diffusion/`](reproductions/configs/fast_diffusion/)）、`dp100` 和 `new12`；支持批量评估、计时和 Push-T 视频录制（`--video-seed`）。已接受基线见 [`reports/optimization/current_baseline.csv`](reports/optimization/current_baseline.csv)，七任务汇总图见 [`reports/optimization/figures/`](reports/optimization/figures/)（成功率、模型耗时、整组耗时）。想理解项目机制从[项目说明](docs/optimization/08_project_guide.md)开始。
 
 ## 本地资源
 
