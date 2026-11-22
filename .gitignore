@@ -19,4 +19,5 @@
 *.pdf
 *.docx
 *.pptx
+!/docs/presentations/CPS_DP12_to_FastDP_full_report_20261122.pptx
 *.prof
