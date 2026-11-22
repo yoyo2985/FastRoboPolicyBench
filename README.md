@@ -14,6 +14,7 @@
 **运行快速策略**
 
 - [快速使用说明](docs/optimization/quick_start.md)：统一入口 `--policy fast_dp / dp100 / new12`，见下方[命令示例](#运行当前最佳快速配置)。
+- [可选并行仿真](docs/optimization/09_parallel_runtime.md)：Transport 与 ToolHang 的独立 CPU 多进程性能实验入口，包含同协议 DP-100 对照。
 
 **理解项目**
 
