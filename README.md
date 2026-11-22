@@ -4,11 +4,21 @@
 
 ## 从这里开始
 
+**查看结果**
+
 - [课程报告](docs/05_course_report.md) 汇总七任务的 2,100 个正式对照回合及 45 组计时。
 - [结果与计时矩阵](reports/current_matrix.md) 提供各任务成功数、首轮与稳态调用次数，以及两种计时口径。
-- [少步采样优化结论](docs/optimization/04_final_conclusion.md) 汇总 Push-T、BlockPush、Transport 的 DDIM 少步优化：开发筛选、封存种子独立验证与计时。
-- [环境配置与复跑命令](docs/04_reproduce_commands.md) 说明如何在 Windows 恢复依赖、数据与权重，运行训练、评估和核查。
-- [实验记录](docs/03_results.md)、[复现协议](docs/01_reproduction_protocol.md) 和[数据来源](docs/02_dataset_provenance.md) 说明配置、场景划分和结果出处。
+- [少步采样优化结论](docs/optimization/04_final_conclusion.md) 与[七任务扩展](docs/optimization/07_seven_task_extension.md)：开发筛选、封存种子独立验证、计时与三项目标核对；已接受基线见 [`current_baseline.csv`](reports/optimization/current_baseline.csv)，汇总图见 [`figures/`](reports/optimization/figures/)。
+- [演示视频索引](docs/optimization/video_index.md)：成功、配对翻转、失败三类视频及 batch1/batch10 分歧记录。
+
+**运行快速策略**
+
+- [快速使用说明](docs/optimization/quick_start.md)：统一入口 `--policy fast_dp / dp100 / new12`，见下方[命令示例](#运行当前最佳快速配置)。
+
+**理解项目**
+
+- [项目说明](docs/optimization/08_project_guide.md)：观察/动作/动作块、扩散去噪、DDIM 复用与加速的机制解释。
+- [环境配置与复跑命令](docs/04_reproduce_commands.md)、[复现协议](docs/01_reproduction_protocol.md)、[数据来源](docs/02_dataset_provenance.md) 和[实验记录](docs/03_results.md)。
 
 ## 目录结构
 
