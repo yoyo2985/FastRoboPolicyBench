@@ -1,5 +1,7 @@
 # Transport 运行时间拆分与可达加速范围
 
+后续进展：已新增[可选多进程仿真实验](09_parallel_runtime.md)，同时对 DP-100 和 Fast DP 测串行、2 进程、4 进程。该阶段直接测完整运行时间；本页的多进程收益折算用于记录当时的规划依据，新协议的性能结论以新增实验为准。
+
 目标：解释 Transport 上"模型快五倍、整组只快 13.5%"的来源，并按测量结果决定优化顺序。测量使用 [profile_runtime.py](../../reproductions/optimization/profile_runtime.py)（逐段复刻评估循环，不改动冻结评估源码）与 [measure_batch10_model.py](../../tools/measure_batch10_model.py)（直接复用评估器的 TimedPolicy 与 batch10 基准），场景为计时阶段同批种子 13200000–13200009。正式数字仍以 [timing_results.csv](../../reports/optimization/timing_results.csv) 为准。
 
 ## 环节级耗时组成

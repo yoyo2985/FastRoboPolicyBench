@@ -60,5 +60,7 @@
 
 ## 扩展与边界
 
+- Transport 与 ToolHang 的可选多进程环境步进采用独立入口，命令与同协议对照见 [并行仿真实验](09_parallel_runtime.md)。输出保存在 `runs/parallel_runtime/`，现有七任务总表继续保留原协议数字。
+
 - 扩展新任务的流程：先按 [十场景筛选 → 50 场景开发组 → 冻结 → 独立验证](05_host_runbook.md) 的既有闭环完成，再把选择写进 `make_fast_configs.py` 的 `CHOICES` 并重新生成配置；`baseline.py` 自动纳入新任务。
 - 本页覆盖七项已验证任务，每任务单组公开权重、50 个封存场景。`fast_dp` 的配置按任务读取，不要跨任务套用。
