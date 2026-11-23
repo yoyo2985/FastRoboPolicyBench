@@ -1,3 +1,5 @@
-# Next decision — PARTIAL
+# 下一阶段决策 — PARTIAL，倾向情况B但未定论
 
-Continue diagnosing STEP; do not switch to Consistency yet. Expert-state results show measurable offline warm-start benefit at2 NFE, while prior closed-loop results do not beat Fast DP. Neither a successful practical controller nor a justified stop decision has been established. Next required work: student-state trajectories, predictor variance/continuity, exact resume to3000 updates, then frozen fresh-development comparisons. History B/C, low-noise ablation and independent testing remain NOT_STARTED.
+续训改善专家状态误差，尚未形成稳定闭环收益。暂不扩展BlockPush、不进入Consistency、不加入在线DP兜底。优先对已记录学生状态作离线教师候选查询，区分状态覆盖、历史分布与动作多模态；随后决定是否做数据聚合或B/C消融。
+
+VERIFIED：1080资产保护；轨迹记录/控制检查；非精确续训到3000；2000/3000固定窗口诊断；80个新开发回合。PARTIAL：分布偏移与计划连续性分析。UNKNOWN：具体接触/振荡失败原因。NOT_STARTED：最终独立测试、任务扩展和学生状态教师标签。

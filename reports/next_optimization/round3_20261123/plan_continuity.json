@@ -1,0 +1,26 @@
+[
+  {
+    "method": "rollout_capture_parity_20261123b",
+    "seed": 13000000,
+    "prefix_replan_jump_mean": 18.755639786164465,
+    "prefix_replan_jump_p95": 32.742760787348296
+  },
+  {
+    "method": "rollout_capture_parity_20261123b",
+    "seed": 13000001,
+    "prefix_replan_jump_mean": 12.837876578301008,
+    "prefix_replan_jump_p95": 32.2770132782718
+  },
+  {
+    "method": "rollout_step4_20261123a",
+    "seed": 13000000,
+    "prefix_replan_jump_mean": 19.375202165673453,
+    "prefix_replan_jump_p95": 37.7261167559377
+  },
+  {
+    "method": "rollout_step4_20261123a",
+    "seed": 13000001,
+    "prefix_replan_jump_mean": 10.925604753823363,
+    "prefix_replan_jump_p95": 23.239918073255133
+  }
+]

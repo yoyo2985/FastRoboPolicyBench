@@ -1,0 +1,30 @@
+{
+  "status": "VERIFIED",
+  "exact_behavior_equal": true,
+  "state_action_done_exact": true,
+  "maximum_absolute_differences": {
+    "0_states": 0.0,
+    "0_actions": 0.0,
+    "0_rewards": 0.0,
+    "0_terminations": 0.0,
+    "1_states": 0.0,
+    "1_actions": 0.0,
+    "1_rewards": 0.0,
+    "1_terminations": 0.0
+  },
+  "reward_absolute_tolerance": 1e-14,
+  "control_repeat": false,
+  "hashes": [
+    "eb24a73cf30eeafd590f5d9e22d17368aa6d989e9f2bded2630a43e5048e1f72",
+    "eb24a73cf30eeafd590f5d9e22d17368aa6d989e9f2bded2630a43e5048e1f72"
+  ],
+  "batch": 2,
+  "seeds": [
+    13000000,
+    13000001
+  ],
+  "steps": 2,
+  "scope": "intermediate capture parity; both modes retain minimal verification arrays",
+  "timing_claim": false,
+  "reset": "fresh policy and environments; inference RNG42 before rollout"
+}

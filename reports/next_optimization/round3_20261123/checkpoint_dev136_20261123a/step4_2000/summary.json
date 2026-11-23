@@ -1,0 +1,69 @@
+{
+  "status": "DONE",
+  "task": "pusht",
+  "method": "step",
+  "episodes": 10,
+  "seed_start": 13600000,
+  "seed_end": 13600009,
+  "inference_seed": 42,
+  "success_count": 1,
+  "success_rate": 0.1,
+  "wilson_95": [
+    0.017876213095072896,
+    0.4041500267952385
+  ],
+  "mean_score": 0.7987208297805334,
+  "evaluation_wall_seconds": 9.941806648974307,
+  "rollout_batch": 10,
+  "timing_scope": "synchronized batch10 adapter predict, includes IO",
+  "prediction_ms_all_calls": {
+    "mean": 47.428747540495046,
+    "median": 43.92617550911382,
+    "p95": 46.40555758960545
+  },
+  "prediction_ms_first_call": {
+    "mean": 508.9397568954155,
+    "median": 508.9397568954155,
+    "p95": 508.9397568954155
+  },
+  "prediction_ms_excluding_first_6_calls_per_episode": {
+    "mean": 44.35011374395496,
+    "median": 43.92617550911382,
+    "p95": 46.38080302393064
+  },
+  "amortized_ms_per_executed_control": 2.5581848727343606,
+  "forward_calls": 750,
+  "nfe": 600,
+  "peak_cuda_allocated_bytes": 300371456,
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "checkpoint_sha256": "fcfa45fb2f3a6a2e55f7e2535a244fbc645d004eec29f7c5b0413655d3581a02",
+  "scope": "development_evaluation",
+  "execution": {
+    "scheduler": "ddim",
+    "scheduler_class": "DDIMScheduler",
+    "num_inference_steps": 4,
+    "action_chunk": 2,
+    "first_action_index": 1,
+    "eta": 0.0,
+    "set_alpha_to_one": true,
+    "use_clipped_model_output": false,
+    "steps_offset": 0,
+    "prediction_type": "epsilon",
+    "initial_noise_sigma": 1.0,
+    "timesteps": [
+      75,
+      50,
+      25,
+      0
+    ],
+    "identical_training_alphas": true,
+    "step_commit": "0a95f2c34a5e37013f9aa047e4be258de16b616b",
+    "history_protocol": "executed_actions",
+    "perturbation": false,
+    "smoke_checkpoint": false,
+    "direct_predictor": false
+  },
+  "quality_claim": false
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "nfe": 2,
+    "step": 2000,
+    "wins": 2,
+    "losses": 0
+  },
+  {
+    "nfe": 2,
+    "step": 3000,
+    "wins": 1,
+    "losses": 0
+  },
+  {
+    "nfe": 4,
+    "step": 2000,
+    "wins": 0,
+    "losses": 3
+  },
+  {
+    "nfe": 4,
+    "step": 3000,
+    "wins": 1,
+    "losses": 1
+  }
+]

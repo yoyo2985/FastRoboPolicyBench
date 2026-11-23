@@ -1,0 +1,17 @@
+{
+  "status": "FAILED",
+  "exact_behavior_equal": false,
+  "hashes": [
+    "909644cca985ce0a275123bb8d0b5f12ad49895f3db681bf636abfe5a6330f3c",
+    "2d035942570eb53ca1e57a3428f505d4ec2d3069cc6b2469ac7fa845e0f77dfd"
+  ],
+  "batch": 2,
+  "seeds": [
+    13000000,
+    13000001
+  ],
+  "steps": 2,
+  "scope": "intermediate capture parity; both modes retain minimal verification arrays",
+  "timing_claim": false,
+  "reset": "fresh policy and environments; inference RNG42 before rollout"
+}

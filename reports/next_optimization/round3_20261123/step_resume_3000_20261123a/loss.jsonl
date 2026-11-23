@@ -1,0 +1,6 @@
+{"epoch": 0, "train_mse": 0.04275185999247636, "validation_mse": 0.033621064595193, "seconds": 16.10846350295469, "optimizer_steps": 1440, "learning_rate": 9.504844339512095e-05, "peak_cuda_allocated_bytes": 96653824}
+{"epoch": 1, "train_mse": 0.03598776082548673, "validation_mse": 0.029098260530946007, "seconds": 32.63112035696395, "optimizer_steps": 1800, "learning_rate": 7.399687389798933e-05, "peak_cuda_allocated_bytes": 96653824}
+{"epoch": 2, "train_mse": 0.0319212255699668, "validation_mse": 0.027003258849537557, "seconds": 49.10584732599091, "optimizer_steps": 2160, "learning_rate": 4.397316598723385e-05, "peak_cuda_allocated_bytes": 96653824}
+{"epoch": 3, "train_mse": 0.029996169114291354, "validation_mse": 0.026584498295782785, "seconds": 64.71187715395354, "optimizer_steps": 2520, "learning_rate": 1.6202817792762282e-05, "peak_cuda_allocated_bytes": 96653824}
+{"epoch": 4, "train_mse": 0.029061462036995014, "validation_mse": 0.02598243153788392, "seconds": 77.18760856590234, "optimizer_steps": 2880, "learning_rate": 1.0688237352022345e-06, "peak_cuda_allocated_bytes": 96653824}
+{"epoch": 5, "train_mse": 0.029062925472858644, "validation_mse": 0.026093124515018294, "seconds": 81.87467603897676, "optimizer_steps": 3000, "learning_rate": 0.0, "peak_cuda_allocated_bytes": 96653824}

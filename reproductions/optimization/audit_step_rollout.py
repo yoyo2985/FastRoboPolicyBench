@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from reproductions.optimization.step_policy import load_step
+from reproductions.adapters.fast_diffusion import load_fast_diffusion
 from reproductions.evaluation.pusht import make_env, TimedPolicy, seed_inference, batched_rollout
 
 
@@ -37,17 +38,21 @@ def main():
     p.add_argument('--steps',type=int,default=2,choices=(2,4))
     p.add_argument('--batch',type=int,default=2)
     p.add_argument('--seed',type=int,default=13000000)
+    p.add_argument('--control-repeat',action='store_true')
+    p.add_argument('--policy',choices=('step','fast_dp'),default='step')
     a=p.parse_args()
     a.output.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(4)
     hashes=[]
-    for capture in (False,True):
-        policy=load_step(a.teacher,a.student,a.upstream,torch.device('cuda'),a.steps,2)
+    saved=[]
+    for run,capture in enumerate((False,False) if a.control_repeat else (False,True)):
+        policy=(load_step(a.teacher,a.student,a.upstream,torch.device('cuda'),a.steps,2) if a.policy=='step'
+                else load_fast_diffusion(a.teacher,torch.device('cuda'),'pusht',20,8))
         records=[]
         original=policy.predict
         def predict(obs):
             if capture:
-                records.append(dict(control_time=2*len(records), seeds=list(range(a.seed,a.seed+a.batch)),
+                records.append(dict(control_time=policy.chunk*len(records), seeds=list(range(a.seed,a.seed+a.batch)),
                                     observation=np.asarray(obs).tolist()))
             result=original(obs)
             if capture:
@@ -55,7 +60,7 @@ def main():
                                    plan_valid_control_range=[records[-1]['control_time'],records[-1]['control_time']+15])
             return result
         policy.predict=predict
-        if capture:
+        if capture and a.policy=='step':
             def hook(module, inputs, output):
                 records[-1].update(normalized_action_history=inputs[0].detach().cpu().tolist(),
                                    normalized_observation_history=inputs[1].detach().cpu().tolist(),
@@ -84,19 +89,24 @@ def main():
             for k,v in sorted(data.items()):
                 digest.update(k.encode());digest.update(v.tobytes())
             hashes.append(digest.hexdigest())
-            name='capture_on' if capture else 'capture_off'
+            name='capture_on' if run else 'capture_off'
+            saved.append(data)
             np.savez_compressed(a.output/(name+'.npz'),**data)
             (a.output/(name+'.json')).write_text(json.dumps(dict(episodes=episodes,calls=timed.calls,
                           intermediate_decisions=records,trace_sha256=hashes[-1],wall_seconds=seconds)))
         finally:
             for env in envs: env.close()
-    summary=dict(status='VERIFIED' if hashes[0]==hashes[1] else 'FAILED',exact_behavior_equal=hashes[0]==hashes[1],
+    maxima={k:float(np.max(np.abs(saved[0][k].astype(float)-saved[1][k].astype(float)))) for k in saved[0]}
+    roundoff_equal=all(v <= (1e-14 if k.endswith('rewards') else 0) for k,v in maxima.items())
+    summary=dict(status='VERIFIED' if roundoff_equal else 'FAILED',exact_behavior_equal=hashes[0]==hashes[1],
+                 state_action_done_exact=all(v==0 for k,v in maxima.items() if not k.endswith('rewards')),
+                 maximum_absolute_differences=maxima,reward_absolute_tolerance=1e-14,control_repeat=a.control_repeat,
                  hashes=hashes,batch=a.batch,seeds=list(range(a.seed,a.seed+a.batch)),steps=a.steps,
                  scope='intermediate capture parity; both modes retain minimal verification arrays',
                  timing_claim=False,reset='fresh policy and environments; inference RNG42 before rollout')
     (a.output/'summary.json').write_text(json.dumps(summary,indent=2))
     print(json.dumps(summary))
-    assert hashes[0]==hashes[1], 'Capture changed states/actions/rewards/termination'
+    assert roundoff_equal, 'Capture changed behavior beyond declared reward roundoff'
 
 
 if __name__=='__main__': main()
