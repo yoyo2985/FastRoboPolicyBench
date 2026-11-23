@@ -8,6 +8,8 @@
 
 需要区分“不再周期性调用完整 DP-100”和“在线完全不用原扩散网络”。Fast DP、RTI-DP、STEP仍调用原扩散 U-Net；Consistency Policy、OneDP和FlowPolicy的发布方法具有不同加速机制，但本项目尚无这三条路线可用的 Push-T 学生策略。
 
+本轮交付物已写入 `docs/acceleration_methods/`（10 份审计与评估报告）和 `reports/acceleration_methods/`（兼容矩阵、统一指标、逐场景结果、训练成本、复现命令与 Pareto 图）；审计与实测产物对应提交 `4f38e26`，README 更新见当前分支后续提交。
+
 ### 四路线复现状态
 
 | 路线 | 本轮实际完成 | 当前边界 |
@@ -17,7 +19,7 @@
 | OneDP | 实际核查作者项目、论文与代码发布链接 | **BLOCKED / NOT_AVAILABLE**：本次未找到可核实的作者可执行代码，没有自写近似损失冒充复现 |
 | FlowPolicy | 保留官方点云编码器与CFM损失，完成一次CPU更新、推理与重载 | **PARTIAL / NOT_AVAILABLE**：合成模块测试不是有效策略；官方点云输入未适配当前20维Push-T状态 |
 
-[仓库与资产审计](docs/acceleration_methods/00_repository_audit.md) · [RTI-DP审计](docs/acceleration_methods/01_rti_dp_audit.md) · [Consistency审计](docs/acceleration_methods/02_consistency_policy_audit.md) · [OneDP审计](docs/acceleration_methods/03_onedp_audit.md) · [FlowPolicy审计](docs/acceleration_methods/04_flowpolicy_audit.md) · [兼容矩阵](reports/acceleration_methods/methods_matrix.csv)
+[仓库与资产审计](docs/acceleration_methods/00_repository_audit.md) · [RTI-DP审计](docs/acceleration_methods/01_rti_dp_audit.md) · [Consistency审计](docs/acceleration_methods/02_consistency_policy_audit.md) · [OneDP审计](docs/acceleration_methods/03_onedp_audit.md) · [FlowPolicy审计](docs/acceleration_methods/04_flowpolicy_audit.md) · [冒烟测试](docs/acceleration_methods/05_smoke_tests.md) · [训练结果](docs/acceleration_methods/06_training_results.md) · [兼容矩阵](reports/acceleration_methods/methods_matrix.csv)
 
 ### 同协议闭环评估：六个可用参考策略
 
@@ -34,7 +36,9 @@ RTX 3090、Python 3.12、PyTorch 2.5.1+cu121，GPU1串行评估，batch10、eage
 
 **这60个回合仅为已观察开发场景，不是独立测试，也不足以证明严格非劣。** RTI的高均分不等于高成功率；其P95也掩盖了首次完整初始化的最大延迟。未完成有效复现的方法以 `NOT_AVAILABLE` 保留空指标，没有用随机网络结果补表。本轮没有新策略正式训练，只有Consistency核心与FlowPolicy模块各一次CPU功能更新；未启动新的50/100场景独立验证。
 
-[完整指标CSV](reports/acceleration_methods/benchmark_metrics.csv) · [逐场景结果](reports/acceleration_methods/per_scenario_results.csv) · [训练成本与范围](reports/acceleration_methods/training_costs.csv) · [复现命令](reports/acceleration_methods/reproduce_commands.md) · [统一评估说明](docs/acceleration_methods/07_unified_benchmark.md) · [阶段建议](docs/acceleration_methods/09_final_recommendation.md)
+在线调用与 NFE（同一批 60 回合，取自 `benchmark_metrics.csv`）：DP-100 共 38 次完整规划、3,800 次原 U-Net 前向（NFE=100）；New12 为 25 次完整刷新加局部单次前向（NFE 1–100）；Fast DP-20/C8、Fast DP-20/C2 与 STEP-4/3000 的在线完整 DP-100 规划均为 0，但仍分别执行 20、20、4 次原 U-Net 前向；RTI-DP 仅首次 1 次完整初始化，之后每决策 3 次前向，无周期完整刷新。
+
+[完整指标CSV](reports/acceleration_methods/benchmark_metrics.csv) · [逐场景结果](reports/acceleration_methods/per_scenario_results.csv) · [训练成本与范围](reports/acceleration_methods/training_costs.csv) · [复现命令](reports/acceleration_methods/reproduce_commands.md) · [统一评估说明](docs/acceleration_methods/07_unified_benchmark.md) · [Pareto分析](docs/acceleration_methods/08_pareto_analysis.md) · [阶段建议](docs/acceleration_methods/09_final_recommendation.md)
 
 ![开发场景速度—质量与延迟峰值](reports/acceleration_methods/development_pareto_latency.png)
 
@@ -70,7 +74,7 @@ STEP官方源码锁定 `0a95f2c34a5e37013f9aa047e4be258de16b616b`。128维、2�
 
 **查看结果**
 
-- [全阶段实验汇报 PPT（75 页）](docs/presentations/CPS_DP12_to_FastDP_full_report_20261122.pptx)：覆盖 DP12、旧/新12、BC-RNN/ACT/SDP、七任务 DDIM 及并行仿真实验；中文宋体，英文和数字 Times New Roman，包含量化结果、配置、计时口径与来源索引。
+- [全阶段实验汇报 PPT（80 页）](docs/presentations/CPS_DP12_to_FastDP_full_report_20261122.pptx)：覆盖 DP12、旧/新12、BC-RNN/ACT/SDP、七任务 DDIM 及并行仿真实验；中文宋体，英文和数字 Times New Roman，包含量化结果、配置、计时口径与来源索引。仓库内为无视频版；含内嵌视频的 80 页版本保存在本地 `presentation_20261122/output/`，因体积未提交。
 - [课程报告](docs/05_course_report.md) 汇总七任务的 2,100 个正式对照回合及 45 组计时。
 - [结果与计时矩阵](reports/current_matrix.md) 提供各任务成功数、首轮与稳态调用次数，以及两种计时口径。
 - [少步采样优化结论](docs/optimization/04_final_conclusion.md) 与[七任务扩展](docs/optimization/07_seven_task_extension.md)：开发筛选、封存种子独立验证、计时与三项目标核对；已接受基线见 [`current_baseline.csv`](reports/optimization/current_baseline.csv)，汇总图见 [`figures/`](reports/optimization/figures/)。
