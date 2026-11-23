@@ -7,6 +7,7 @@ import numpy as np
 import torch
 from reproductions.optimization.step_policy import load_step
 from reproductions.adapters.fast_diffusion import load_fast_diffusion
+from reproductions.adapters.baselines import load_baseline
 from reproductions.evaluation.pusht import make_env, TimedPolicy, seed_inference, batched_rollout
 
 
@@ -39,15 +40,17 @@ def main():
     p.add_argument('--batch',type=int,default=2)
     p.add_argument('--seed',type=int,default=13000000)
     p.add_argument('--control-repeat',action='store_true')
-    p.add_argument('--policy',choices=('step','fast_dp'),default='step')
+    p.add_argument('--policy',choices=('step','fast_dp','new12'),default='step')
+    p.add_argument('--chunk',type=int,choices=(2,8),default=8)
     a=p.parse_args()
     a.output.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(4)
     hashes=[]
     saved=[]
     for run,capture in enumerate((False,False) if a.control_repeat else (False,True)):
-        policy=(load_step(a.teacher,a.student,a.upstream,torch.device('cuda'),a.steps,2) if a.policy=='step'
-                else load_fast_diffusion(a.teacher,torch.device('cuda'),'pusht',20,8))
+        if a.policy=='step': policy=load_step(a.teacher,a.student,a.upstream,torch.device('cuda'),a.steps,2)
+        elif a.policy=='new12': policy=load_baseline(a.teacher,torch.device('cuda'),'pusht','new12')
+        else: policy=load_fast_diffusion(a.teacher,torch.device('cuda'),'pusht',20,a.chunk)
         records=[]
         original=policy.predict
         def predict(obs):

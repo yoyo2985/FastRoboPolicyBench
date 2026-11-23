@@ -50,7 +50,18 @@ class ExecutedHistoryPolicy:
         return result
 
 
-def load_step(teacher, student, upstream, device, steps=2, chunk=2, allow_smoke=False, direct=False):
+def install_low_noise_schedule(scheduler):
+    """Use a 10-step DDIM grid's final 2/4 transitions, with its stride intact."""
+    original = scheduler.set_timesteps
+    def set_timesteps(calls, *args, **kwargs):
+        if calls not in (2,4) or scheduler.config.num_train_timesteps != 100:
+            raise ValueError('Audited only for 100-step training and 2/4 calls')
+        original(10, *args, **kwargs)
+        scheduler.timesteps = scheduler.timesteps[-calls:]
+    scheduler.set_timesteps = set_timesteps
+
+
+def load_step(teacher, student, upstream, device, steps=2, chunk=2, allow_smoke=False, direct=False, low_noise=False):
     root = Path(upstream).resolve()
     revision = subprocess.check_output(['git', '-c', f'safe.directory={root.as_posix()}',
                                        '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
@@ -67,6 +78,11 @@ def load_step(teacher, student, upstream, device, steps=2, chunk=2, allow_smoke=
     adapter = load_baseline(Path(teacher), torch.device('cpu'), 'pusht', 'dp')
     dp = adapter.dp
     execution = configure_ddim(dp, 'pusht', steps, chunk)
+    if low_noise:
+        install_low_noise_schedule(dp.noise_scheduler)
+        dp.noise_scheduler.set_timesteps(steps)
+        execution['noise_ablation'] = dict(grid_steps=10,timesteps=dp.noise_scheduler.timesteps.tolist(),
+                                          network_calls=steps, transition_stride=10)
     predictor_class = official_symbol(root, 'diffusion_policy/model/action_predictor/action_predictor_transformer.py',
                                       'ActionPredictorTransformer')
     enhanced_class = official_symbol(root, 'diffusion_policy/policy/enhanced_diffusion_unet_lowdim_policy.py',

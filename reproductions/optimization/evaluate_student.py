@@ -22,6 +22,7 @@ def main():
     p.add_argument('--seed-start', type=int, default=13000000, help='Development scenarios only')
     p.add_argument('--functional-smoke', action='store_true')
     p.add_argument('--direct', action='store_true')
+    p.add_argument('--low-noise', action='store_true')
     a = p.parse_args()
     if a.output.exists():
         raise FileExistsError(a.output)
@@ -31,7 +32,7 @@ def main():
         p.error('Smoke checkpoint allowed only for one functional episode')
     torch.set_num_threads(4)
     device = torch.device(a.device)
-    policy = load_step(a.teacher, a.student, a.upstream, device, a.steps, a.chunk, a.functional_smoke, a.direct)
+    policy = load_step(a.teacher, a.student, a.upstream, device, a.steps, a.chunk, a.functional_smoke, a.direct,a.low_noise)
     a.output.mkdir(parents=True, exist_ok=False)
     manifest = dict(status='RUNNING',
                     git_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),

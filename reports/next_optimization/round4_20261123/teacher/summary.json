@@ -1,0 +1,13 @@
+{
+  "status": "VERIFIED",
+  "states": 60,
+  "teacher_seeds": [
+    42,
+    43,
+    44
+  ],
+  "teacher": "frozen original DP100 DDPM",
+  "legal_finite": true,
+  "online_teacher_calls": 0,
+  "scope": "offline candidate disagreement, not action correctness; absolute position cosine is coordinate dependent"
+}
