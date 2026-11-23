@@ -1,0 +1,24 @@
+{
+  "scheduler": "ddim",
+  "scheduler_class": "DDIMScheduler",
+  "num_inference_steps": 4,
+  "action_chunk": 2,
+  "first_action_index": 1,
+  "eta": 0.0,
+  "set_alpha_to_one": true,
+  "use_clipped_model_output": false,
+  "steps_offset": 0,
+  "prediction_type": "epsilon",
+  "initial_noise_sigma": 1.0,
+  "timesteps": [
+    75,
+    50,
+    25,
+    0
+  ],
+  "identical_training_alphas": true,
+  "parameter_count": 65245718,
+  "graph": {
+    "enabled": false
+  }
+}

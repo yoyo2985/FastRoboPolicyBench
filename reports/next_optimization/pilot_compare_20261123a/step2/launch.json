@@ -1,0 +1,44 @@
+{
+  "status": "VERIFIED",
+  "git_commit": "10cb2d39193e2f60c38984d21846b925151cf843",
+  "arguments": {
+    "teacher": "checkpoints/cps_repro/pusht-train0-ema.ckpt",
+    "student": "runs/next_optimization/step_pilot_A_20261123a/best.pt",
+    "upstream": "/home/zyzhong/storage2/projects/step_official_20261123",
+    "output": "runs/next_optimization/pilot_compare_20261123a/step2",
+    "device": "cuda",
+    "steps": 2,
+    "chunk": 2,
+    "episodes": 10,
+    "rollout_batch": 10,
+    "seed_start": 13000000,
+    "functional_smoke": false
+  },
+  "execution": {
+    "scheduler": "ddim",
+    "scheduler_class": "DDIMScheduler",
+    "num_inference_steps": 2,
+    "action_chunk": 2,
+    "first_action_index": 1,
+    "eta": 0.0,
+    "set_alpha_to_one": true,
+    "use_clipped_model_output": false,
+    "steps_offset": 0,
+    "prediction_type": "epsilon",
+    "initial_noise_sigma": 1.0,
+    "timesteps": [
+      50,
+      0
+    ],
+    "identical_training_alphas": true,
+    "step_commit": "0a95f2c34a5e37013f9aa047e4be258de16b616b",
+    "history_protocol": "executed_actions",
+    "perturbation": false,
+    "smoke_checkpoint": false
+  },
+  "scope": "development_evaluation",
+  "source_hashes": {
+    "/mnt/storage2/users/zyzhong_data/projects/FastRoboPolicyBench_20261123/reproductions/optimization/evaluate_student.py": "b0c96b05fcb139141269541e71555179fc305b001f816e443ae6ca26cc68762b",
+    "reproductions/optimization/step_policy.py": "ce4385bd0fefc40a43c41ebb8dd4e58705b9e407bfacd9ec695542a9711c55f7"
+  }
+}

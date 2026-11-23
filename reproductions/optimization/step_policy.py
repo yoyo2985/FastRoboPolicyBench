@@ -23,9 +23,10 @@ def official_symbol(root, relative, name):
 
 
 class ExecutedHistoryPolicy:
-    def __init__(self, predictor, diffusion, chunk):
+    def __init__(self, predictor, diffusion, chunk, direct=False):
         self.predictor, self.diffusion, self.chunk = predictor, diffusion, chunk
         self.history = None
+        self.direct = direct
 
     def reset(self):
         self.history = None
@@ -39,13 +40,17 @@ class ExecutedHistoryPolicy:
                                        dp.action_dim, device=obs.device, dtype=obs.dtype)
         initialization = self.predictor(self.history, obs)
         physical = dp.normalizer['action'].unnormalize(initialization)
-        result = dp.predict_action(inputs, init_action=physical)
+        if self.direct:
+            start = dp.n_obs_steps - int(dp.oa_step_convention)
+            result = {'action_pred': physical, 'action': physical[:, start:start+self.chunk]}
+        else:
+            result = dp.predict_action(inputs, init_action=physical)
         executed = dp.normalizer['action'].normalize(result['action'])
         self.history = torch.cat((self.history, executed), dim=1)[:, -self.predictor.prev_action_horizon:].detach()
         return result
 
 
-def load_step(teacher, student, upstream, device, steps=2, chunk=2, allow_smoke=False):
+def load_step(teacher, student, upstream, device, steps=2, chunk=2, allow_smoke=False, direct=False):
     root = Path(upstream).resolve()
     revision = subprocess.check_output(['git', '-c', f'safe.directory={root.as_posix()}',
                                        '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
@@ -81,8 +86,8 @@ def load_step(teacher, student, upstream, device, steps=2, chunk=2, allow_smoke=
     predictor.load_state_dict(trained['model'], strict=True)
     predictor.eval()
     predictor.register_forward_hook(adapter.count_model)
-    adapter.policy = ExecutedHistoryPolicy(predictor, enhanced, chunk)
+    adapter.policy = ExecutedHistoryPolicy(predictor, enhanced, chunk, direct)
     adapter.dp, adapter.device, adapter.chunk, adapter.method = enhanced, device, chunk, 'step'
     adapter.execution = dict(execution, step_commit=revision, history_protocol='executed_actions',
-                             perturbation=False, smoke_checkpoint=allow_smoke)
+                             perturbation=False, smoke_checkpoint=allow_smoke, direct_predictor=direct)
     return adapter
