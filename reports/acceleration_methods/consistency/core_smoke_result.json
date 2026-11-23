@@ -1,0 +1,19 @@
+{
+  "scope": "official tiny CTM network synthetic core smoke only; NOT distillation",
+  "teacher_loaded": false,
+  "closed_loop": false,
+  "optimizer_updates": 1,
+  "device": "cpu",
+  "full_policy_import": "ModuleNotFoundError(\"No module named 'robomimic'\")",
+  "status": "PARTIAL",
+  "core_smoke": "VERIFIED",
+  "shape": [
+    2,
+    16,
+    2
+  ],
+  "loss": 0.13112911581993103,
+  "torch": "2.11.0+cu128",
+  "seconds": 3.146134400041774,
+  "parameters": 190850
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "observed development scenes13600000..13600009; eager GPU1 batch10",
+  "online_teacher_calls": "Explicitly report online_full_dp100_plans and original_unet_calls separately; no ambiguous single count",
+  "wall_minus_model": "Includes simulation/reset/observation/logging, not a separately instrumented simulator timer",
+  "missing": "NOT_AVAILABLE methods have empty metrics, not zeros",
+  "quality": "No independent-test or noninferiority claim; historical graph timing not mixed"
+}

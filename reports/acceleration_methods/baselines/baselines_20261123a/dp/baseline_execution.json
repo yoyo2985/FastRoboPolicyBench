@@ -1,0 +1,14 @@
+{
+  "graph": {
+    "enabled": false
+  },
+  "profiler": {
+    "exact_output_equal": true,
+    "exact_rng_consumption_equal": true,
+    "action_max_error": 0.0,
+    "removed": "cProfile enable/disable and profile.prof write only",
+    "batch_size": 1,
+    "transformed_sampler_source": "def conditional_sample(self, condition_data, condition_mask, local_cond=None, global_cond=None, generator=None, past_acs=None, **kwargs):\n    model = self.model\n    scheduler = self.noise_scheduler\n    trajectory = torch.randn(size=condition_data.shape, dtype=condition_data.dtype, device=condition_data.device, generator=generator)\n    scheduler.set_timesteps(self.num_inference_steps)\n    prevtraj = trajectory\n    for t in scheduler.timesteps:\n        trajectory[condition_mask] = condition_data[condition_mask]\n        prevtraj = trajectory\n        model_output = model(trajectory, t, local_cond=local_cond, global_cond=global_cond)\n        trajectory = scheduler.step(model_output, t, trajectory, generator=generator, **kwargs).prev_sample\n    trajectory[condition_mask] = condition_data[condition_mask]\n    return trajectory"
+  },
+  "parameter_count": 65245718
+}

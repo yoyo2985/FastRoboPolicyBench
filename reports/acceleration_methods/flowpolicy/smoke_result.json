@@ -1,0 +1,15 @@
+{
+  "scope": "official pointcloud policy, random synthetic tensors, 1 update budget, CPU",
+  "trained_policy": false,
+  "status": "VERIFIED",
+  "loss": 0.0001953686005435884,
+  "action_shape": [
+    2,
+    2,
+    2
+  ],
+  "finite": true,
+  "parameters": 991225,
+  "checkpoint_reload": true,
+  "seconds": 2.765622099977918
+}

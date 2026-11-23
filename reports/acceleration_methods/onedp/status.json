@@ -1,0 +1,16 @@
+{
+  "method": "OneDP",
+  "audit_status": "VERIFIED",
+  "implementation_status": "BLOCKED",
+  "benchmark_status": "NOT_AVAILABLE",
+  "official_repository": null,
+  "official_commit": null,
+  "license": null,
+  "reason": "Author project and author homepage routes did not identify an executable official release; third-party reimplementation not substituted.",
+  "training_gpu_hours": 0,
+  "gpu_used": false,
+  "theoretical_generator_nfe": 1,
+  "measured_online_teacher_calls": null,
+  "closed_loop_evaluated": false,
+  "probe": "reports/acceleration_methods/onedp/source_probe_20261123a/probe.json"
+}

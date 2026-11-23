@@ -1,0 +1,23 @@
+{
+  "status": "VERIFIED",
+  "scope": "CPU construction and AST audit, not a new closed-loop experiment",
+  "checkpoint_sha256": "8a8d19eda1185340d6f7983ff02eaba6e45a38222f82a34d53f0ab0e584459e2",
+  "source_sha256": "6117e587bb2c862c84b8784f6c6a7de6daa49b485a66054eb0ff256e076bbe87",
+  "scheduler": {
+    "beta_schedule": "linear",
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "clip_sample": true,
+    "variance_type": "fixed_small",
+    "prediction_type": "epsilon"
+  },
+  "steps": [
+    2,
+    1,
+    0
+  ],
+  "chunk": 1,
+  "noise_ast_contexts": [
+    "Store"
+  ]
+}

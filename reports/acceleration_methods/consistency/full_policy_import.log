@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "E:\CPS\rti-dp-reproduction\third_party\consistency-official\consistency_policy\student\ctm_policy.py", line 24, in <module>
+    from consistency_policy.diffusion import CTM_Scheduler, Huber_Loss
+  File "E:\CPS\rti-dp-reproduction\third_party\consistency-official\consistency_policy\diffusion.py", line 12, in <module>
+    from consistency_policy.utils import append_dims, reduce_dims
+  File "E:\CPS\rti-dp-reproduction\third_party\consistency-official\consistency_policy\utils.py", line 11, in <module>
+    import pytorch3d.transforms as pt
+ModuleNotFoundError: No module named 'pytorch3d'
+ROBOMIMIC WARNING(
+    No private macro file found!
+    It is recommended to use a private macro file
+    To setup, run: python E:\CPS\rti-dp-reproduction\third_party\robomimic-0.3.0\robomimic/scripts/setup_macros.py
+)

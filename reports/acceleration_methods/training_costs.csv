@@ -1,0 +1,5 @@
+method,scope,optimizer_updates,device,seconds,gpu_hours,trained_student
+RTI-DP,no training; existing EMA,0,GPU evaluation only,,0,False
+ConsistencyPolicy,synthetic CTM core structure smoke; not distillation,1,CPU,3.146134400041774,0,False
+OneDP,official-source probe only; no algorithm run,0,none,,0,False
+FlowPolicy,synthetic tiny official CFM module smoke; not task training,1,CPU,2.765622099977918,0,False

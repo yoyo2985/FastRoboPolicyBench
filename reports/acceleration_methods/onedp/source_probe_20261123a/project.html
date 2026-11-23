@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One-Step Diffusion Policy — Cosmos Lab</title>
+  <meta property="og:title"       content="">
+  <meta property="og:description" content="">
+  <meta property="og:image"       content="">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://images.nvidia.com" crossorigin>
+  <link rel="preload" href="https://images.nvidia.com/etc/designs/nvidiaGDC/clientlibs_base/fonts/nvidia-sans/NALA/var/NVIDIASansVF_NALA_W_Wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../project.css">
+</head>
+<body>
+
+
+  <!-- Header injected by project.js -->
+  <main class="project-page">
+
+    <!-- Hero — populated by project.js -->
+    <section class="project-hero">
+      <h1 class="project-title"></h1>
+      <p class="project-subtitle"></p>
+      <p class="project-authors"></p>
+      <div class="project-venue">
+        <span class="venue-pill"></span>
+      </div>
+      <div class="project-links"></div>
+    </section>
+
+    <!-- Teaser -->
+    <div class="teaser">
+      <div class="teaser-card">
+        <video autoplay controls muted loop playsinline style="aspect-ratio: auto">
+          <source src="assets/videos/demo_coffee_dynamic.mp4" type="video/mp4">
+        </video>
+        <p>
+          We compare OneDP with Diffusion Policy. On the left, Diffusion Policy struggles to adapt to environment
+          changes (here, object perturbation) and fails to complete the task due to its slow inference speed. In
+          contrast, OneDP shows quick and effective response, and succeeds in the task.
+        </p>
+      </div>
+    </div>
+
+    <!-- Abstract -->
+    <section class="abstract proj-section">
+      <h2 class="proj-heading">Abstract</h2>
+      <p>
+        Diffusion models, praised for their success in generative tasks, are increasingly being applied to robotics,
+        demonstrating exceptional performance in behavior cloning. However, their slow generation process stemming from
+        iterative denoising steps poses a challenge for real-time applications in resource-constrained robotics setups
+        and dynamically changing environments. In this paper, we introduce the One-Step Diffusion Policy (OneDP), a
+        novel approach that distills knowledge from pre-trained diffusion policies into a single-step action generator,
+        significantly accelerating response times for robotic control tasks. We ensure the distilled generator closely
+        aligns with the original policy distribution by minimizing the Kullback-Leibler (KL) divergence along the
+        diffusion chain, requiring only 2%–10% additional pre-training cost for convergence. We evaluated OneDP on 6
+        challenging simulation tasks as well as 4 self-designed real-world tasks using the Franka robot. The results
+        demonstrate that OneDP not only achieves state-of-the-art success rates but also delivers an order-of-magnitude
+        improvement in inference speed, boosting action prediction frequency from 1.5 Hz to 62 Hz, establishing its
+        potential for dynamic and computationally constrained robotic applications.
+      </p>
+      <div class="figure-block">
+        <img src="assets/images/teaser_bar_plot.jpeg" alt="Quantitative comparison between OneDP and Diffusion Policy">
+        <p class="bench-note">
+          Quantitative comparison between OneDP and Diffusion Policy in Frequency, Success Rate, Completion Time,
+          and Training Cost.
+        </p>
+      </div>
+    </section>
+
+    <!-- Pipeline -->
+    <section class="proj-section">
+      <h2 class="proj-heading">OneDP Distillation Pipeline</h2>
+      <div class="figure-block">
+        <img src="assets/images/pipeline.jpeg" alt="OneDP Distillation Pipeline">
+        <p>
+          (a) Our one-step action generator processes image-based visual observations alongside a random noise input
+          to deliver single-step action predictions. (b) We implement KL-based distillation across the entire forward
+          diffusion chain. Direct computation of the KL divergence is often impractical; however, we can effectively
+          utilize the gradient of the KL, formulated into a score-difference loss. The pre-trained score network
+          remains fixed while the action generator and the generator score network are trained.
+        </p>
+      </div>
+    </section>
+
+    <!-- Simulation Benchmarks -->
+    <section class="proj-section">
+      <h2 class="proj-heading">Simulation Benchmarks</h2>
+      <div class="figure-block">
+        <img src="assets/images/simulation_tasks.jpeg" alt="Simulation Tasks">
+      </div>
+      <div class="figure-block">
+        <img src="assets/images/simulation_results.jpeg" alt="Simulation Results">
+        <p>
+          We compare OneDP with Diffusion Policy (DP) and Consistency Policy (CP). OneDP outperforms CP
+          significantly in convergence speed and success rate and matches the performance of the original DP.
+        </p>
+      </div>
+    </section>
+
+    <!-- Real-World Experiments -->
+    <section class="proj-section">
+      <h2 class="proj-heading">Real-World Experiments</h2>
+      <div class="figure-block">
+        <img src="assets/images/realworld_tasks.jpeg" alt="Real-World Experiments">
+        <p>
+          Real-World Experiment Illustration. In the first row, we display the setup for the pick-and-place
+          experiments, featuring three tasks: 'pnp-milk', 'pnp-anything', and 'pnp-milk-move'. In total,
+          'pnp-anything' handles around 10 random objects. The second row illustrates the procedure for the more
+          challenging 'coffee' task, where the Franka arm is tasked with locating the coffee cup, precisely
+          positioning it in the machine's cup holder, inserting it, and finally closing the machine's lid.
+        </p>
+      </div>
+
+      <h3 class="proj-subheading">Video demo: pick-and-place milk</h3>
+      <div class="teaser">
+        <div class="teaser-card">
+          <video autoplay controls muted loop playsinline style="aspect-ratio: auto">
+            <source src="assets/videos/demo_milk.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
+      <h3 class="proj-subheading">Video demo: operating the coffee machine</h3>
+      <div class="teaser">
+        <div class="teaser-card">
+          <video autoplay controls muted loop playsinline style="aspect-ratio: auto">
+            <source src="assets/videos/demo_coffee.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
+      <h3 class="proj-subheading">Success Rate Comparison</h3>
+      <div class="proj-table-wrap">
+        <table class="proj-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th class="center">Epochs</th>
+              <th class="center">NFE</th>
+              <th class="center">pnp-milk</th>
+              <th class="center">pnp-anything</th>
+              <th class="center">pnp-milk-move</th>
+              <th class="center">coffee</th>
+              <th class="center">Avg</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DP (DDIM)</td>
+              <td class="center">1000</td>
+              <td class="center">10</td>
+              <td class="center best">1.00</td>
+              <td class="center">0.95</td>
+              <td class="center">0.80</td>
+              <td class="center">0.80</td>
+              <td class="center">0.83</td>
+            </tr>
+            <tr>
+              <td>OneDP-D</td>
+              <td class="center">100</td>
+              <td class="center">1</td>
+              <td class="center best">1.00</td>
+              <td class="center best">1.00</td>
+              <td class="center best">1.00</td>
+              <td class="center">0.80</td>
+              <td class="center">0.95</td>
+            </tr>
+            <tr>
+              <td>OneDP-S</td>
+              <td class="center">100</td>
+              <td class="center">1</td>
+              <td class="center best">1.00</td>
+              <td class="center best">1.00</td>
+              <td class="center best">1.00</td>
+              <td class="center best">0.90</td>
+              <td class="center best">0.98</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Citation -->
+    <section class="citation proj-section">
+      <h2 class="proj-heading">Citation</h2>
+      <div class="citation-block">
+        <pre><code>@inproceedings{wang2025onedp,
+  title={One-Step Diffusion Policy: Fast Visuomotor Policies via Diffusion Distillation},
+  author={Wang, Zhendong and Li, Zhaoshuo and Mandlekar, Ajay and Xu, Zhenjia and Fan, Jiaojiao and Narang, Yashraj and Fan, Linxi and Zhu, Yuke and Balaji, Yogesh and Zhou, Mingyuan and Liu, Ming-Yu and Zeng, Yu},
+  booktitle={International Conference on Machine Learning (ICML)},
+  year={2025}
+}</code></pre>
+        <button class="copy-btn" onclick="copyCitation(this)">Copy</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer injected by project.js -->
+  <script src="../js/project.js"></script>
+</body>
+</html>
