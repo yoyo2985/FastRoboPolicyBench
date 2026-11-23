@@ -28,3 +28,17 @@ CUDA_VISIBLE_DEVICES=1 ~/storage2/frpb_env_20261123/bin/python -m reproductions.
 ```
 
 下一步须完成环境及上述GPU测试、匹配公开EMA与demo哈希，再实现过去已执行动作的无泄漏数据构造、正常器共用和combined推理；不能把当前合成检查点用于正式评价。论文方法细节完整核对及扰动实现审计仍待完成。
+
+## 后续实际进展（同日）
+
+新增 `datasets/step_windows.py`，以控制时间t构造obs[t-1:t]、已执行动作[t-8:t-1]、完整目标[t-1:t+14]。缺失历史为归一化后的零，目标补齐位置有mask，不跨回合。6项unittest通过；逐项注入未来动作泄漏、错误起点填充值、目标mask错误等变异均被对应测试捕获，恢复后6项再次通过。锁定RTI路径后，原Fast DP三项测试也通过。
+
+新增 `train/train_step_predictor.py`，复用官方Transformer、AdamW lr1e-4/wd1e-4、教师归一化，按回合划分训练/验证。首次真实数据CPU功能运行 `runs/next_optimization/step_realdata_cpu_20261123a`：batch4，两批训练、两批验证、1轮，MSE=7.9480357468/11.4241312432。数据哈希63d52a114a3f010861f0181309d165b7d69133ccae426ece2fc94caed147bdf9；教师哈希8a8d19eda1185340d6f7983ff02eaba6e45a38222f82a34d53f0ab0e584459e2。此为冒烟，不是完成训练或收敛证据。
+
+新增 `optimization/step_policy.py`，直接加载官方增强采样器、严格加载官方Transformer，保留原教师模型/正常器/动作下标1，改为已执行动作历史而非官方上一轮整计划反馈；这是明确的协议适配。初始化也走预测器，无DP100兜底。默认拒绝冒烟权重用于正式评价。速度感知扰动尚未实现，不声称完整论文复现。
+
+`step_combined_smoke.py` 在真实demo观察上通过：C2、NFE2、预测器1次；两轮调用计数正确，显式重置推理种子及episode历史后输出逐值一致。结果 `runs/next_optimization/step_combined_cpu_20261123a/result.json`。
+
+新增 `optimization/evaluate_student.py`，复用冻结evaluate/TimedPolicy/make_env，不改旧评估源码。`step_closedloop_cpu_smoke_20261123a`：旧开发seed13000000、batch1、CPU、300步，0分/失败、150次决策、NFE300、总模型调用450；墙钟17.7504秒，预测平均117.1656ms、P95 130.8836ms。使用仅两批训练的冒烟权重，**不能据此评判STEP训练后的质量，也不能与历史GPU Fast DP比较速度**。保留episodes.json/calls.csv/summary.json。
+
+服务器官方源码已取得锁定HEAD。Python3.10缺contextlib.chdir/hashlib.file_digest，正式仓库评估需个人Python3.12环境；正在通过uv部署，未改冻结代码以绕开版本要求。
