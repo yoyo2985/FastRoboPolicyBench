@@ -96,7 +96,9 @@ def main():
     metadata['source_hashes'] = {str(path): digest(path) for path in
                                (Path(__file__), Path('reproductions/datasets/step_windows.py'))}
     (a.output / 'manifest.json').write_text(json.dumps(metadata, indent=2))
-    best, start = float('inf'), time.perf_counter()
+    best, start, actual_steps = float('inf'), time.perf_counter(), 0
+    if a.device.startswith('cuda'):
+        torch.cuda.reset_peak_memory_stats()
     for epoch in range(a.epochs):
         losses = []
         for phase, loader in enumerate(loaders):
@@ -119,13 +121,16 @@ def main():
                         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
                         optimizer.step()
                         scheduler.step()
+                        actual_steps += 1
                 elements = int(mask.sum())
                 total += float(loss.detach()) * elements
                 count += elements
                 if a.max_batches and batch_index + 1 >= a.max_batches:
                     break
             losses.append(total / count)
-        row = dict(epoch=epoch, train_mse=losses[0], validation_mse=losses[1], seconds=time.perf_counter() - start)
+        row = dict(epoch=epoch, train_mse=losses[0], validation_mse=losses[1], seconds=time.perf_counter() - start,
+                   optimizer_steps=actual_steps, learning_rate=optimizer.param_groups[0]['lr'],
+                   peak_cuda_allocated_bytes=torch.cuda.max_memory_allocated() if a.device.startswith('cuda') else None)
         with (a.output / 'loss.jsonl').open('a') as stream:
             stream.write(json.dumps(row) + '\n')
         print(json.dumps(row), flush=True)
