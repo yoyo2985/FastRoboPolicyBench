@@ -4,7 +4,9 @@ base="$HOME/storage2"
 project="$base/projects/FastRoboPolicyBench_20261123"
 exec >"$base/step_pilot_A_20261123.log" 2>&1
 cd "$project"
-while [[ ! -f checkpoints/cps_repro/pusht-train0-ema.ckpt || ! -f datasets/cps_repro/pusht-official.zip ]]; do sleep 10; done
+while [[ $(stat -c%s checkpoints/cps_repro/pusht-train0-ema.ckpt 2>/dev/null || true) != 261056187 || $(stat -c%s datasets/cps_repro/pusht-official.zip 2>/dev/null || true) != 30988725 ]]; do sleep 10; done
+echo '8a8d19eda1185340d6f7983ff02eaba6e45a38222f82a34d53f0ab0e584459e2  checkpoints/cps_repro/pusht-train0-ema.ckpt' | sha256sum -c -
+echo '63d52a114a3f010861f0181309d165b7d69133ccae426ece2fc94caed147bdf9  datasets/cps_repro/pusht-official.zip' | sha256sum -c -
 while pgrep -u "$(id -u)" -f '^/home/zyzhong/storage2/frpb_bootstrap_tools_20261123/bin/uv pip install --python /home/zyzhong/storage2/frpb_py312_env_20261123/bin/python --index-url https://mirrors.aliyun.com/pypi/simple zarr' >/dev/null; do sleep 10; done
 sha256sum checkpoints/cps_repro/pusht-train0-ema.ckpt datasets/cps_repro/pusht-official.zip
 used=$(nvidia-smi -i 1 --query-gpu=memory.used --format=csv,noheader,nounits)
