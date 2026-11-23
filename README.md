@@ -4,39 +4,49 @@
 
 ## 当前进展（2026-11-23）
 
-**当前已验证的实用成果是 Fast DP；STEP 仍是探索方案，尚未优于 Fast DP。** 本分支 `opt/student-policy-acceleration` 保存 STEP 代码、真实 GPU 短程训练及开发集诊断，未合并到 `main`。
+**当前已验证的实用成果仍是 Fast DP；本轮没有新增方法证明相对 Fast DP 的稳健 Pareto 改进。** 当前分支 `opt/public-policy-acceleration` 保存四路线审计、官方模块功能测试及统一开发评估，承接 STEP 探索分支，未合并到 `main`。
 
-需要区分两项目标：**不再周期性调用完整 DP-100**，以及**在线完全不用扩散网络**。STEP 是“小预测器生成初步计划 → 原扩散 U-Net 少步修正”，仍然使用 DP。直接 Predictor、BC-RNN 和 ACT 才是不执行扩散去噪的策略。
+需要区分“不再周期性调用完整 DP-100”和“在线完全不用原扩散网络”。Fast DP、RTI-DP、STEP仍调用原扩散 U-Net；Consistency Policy、OneDP和FlowPolicy的发布方法具有不同加速机制，但本项目尚无这三条路线可用的 Push-T 学生策略。
 
-| 方案 | 在线扩散调用 | 当前结论 |
+### 四路线复现状态
+
+| 路线 | 本轮实际完成 | 当前边界 |
 | --- | --- | --- |
-| Fast DP | 每次决策 10 或 20 次 | 七任务已有单权重、每任务 50 场景独立验证，见下文 |
-| New12 | 周期性 100 次，期间局部调用 | 保留历史对照；开发集优势未稳定泛化 |
-| STEP | 预测器 + 每次决策 2 或 4 次 | 无周期 DP-100；当前短训结果未优于 Fast DP |
-| 直接 Predictor | 0 次 | 本轮 Push-T 短训开发组 0/10，尚不可用 |
-| BC-RNN / ACT | 0 次 | 历史独立组 Lift 分别 50/50、47/50；Push-T 均 0/50，不支持七任务通用替代 |
+| RTI-DP | 复用官方 `reproduce` 锁定实现，严格加载 EMA，完成 GPU 闭环 | 首次100次去噪，后续3次，C1；没有周期DP-100刷新，但首次延迟峰值仍在 |
+| Consistency Policy | 官方CTM小网络前后向、一次CPU更新、checkpoint严格重载 | **PARTIAL / NOT_AVAILABLE**：结构测试不是蒸馏训练；完整环境及兼容EDM教师尚未建立，不能直接加载当前DDPM教师 |
+| OneDP | 实际核查作者项目、论文与代码发布链接 | **BLOCKED / NOT_AVAILABLE**：本次未找到可核实的作者可执行代码，没有自写近似损失冒充复现 |
+| FlowPolicy | 保留官方点云编码器与CFM损失，完成一次CPU更新、推理与重载 | **PARTIAL / NOT_AVAILABLE**：合成模块测试不是有效策略；官方点云输入未适配当前20维Push-T状态 |
 
-### STEP 真实 GPU 短程训练与首批比较（PARTIAL）
+[仓库与资产审计](docs/acceleration_methods/00_repository_audit.md) · [RTI-DP审计](docs/acceleration_methods/01_rti_dp_audit.md) · [Consistency审计](docs/acceleration_methods/02_consistency_policy_audit.md) · [OneDP审计](docs/acceleration_methods/03_onedp_audit.md) · [FlowPolicy审计](docs/acceleration_methods/04_flowpolicy_audit.md) · [兼容矩阵](reports/acceleration_methods/methods_matrix.csv)
 
-官方 STEP 锁定提交 `0a95f2c34a5e37013f9aa047e4be258de16b616b`。RTX 3090、Python 3.12、PyTorch 2.5.1+cu121；Predictor 使用 128 维、2 个交叉注意力块、16 步已执行动作历史、batch64，完成 **3 个完整 epoch / 1,080 次更新 / 53.58 秒**。验证 MSE 从 **0.04757 降至 0.03460**，尚未收敛，不能作为正式训练完成的结果。checkpoint 恢复与组合推理已通过。
+### 同协议闭环评估：六个可用参考策略
 
-以下为同 GPU、batch10、eager、相同开发种子 `13000000–13000009` 的首批诊断，共 70 回合。P95 为同步整批 adapter 决策延迟，包含输入输出；各方法 C 不同，不能只凭单次决策延迟判断整体收益。
+RTX 3090、Python 3.12、PyTorch 2.5.1+cu121，GPU1串行评估，batch10、eager、推理种子42，开发场景 `13600000–13600009`，最大300控制步。各方法使用相同终止与计分规则；P95为CUDA同步的整批adapter决策延迟，包含输入输出。模型ms/控制步按整批实际执行动作数摊分，不是单环境batch1延迟。C不同的结果必须区分反馈频率；本表不混用历史CUDA Graph计时。
 
-| 方法 | C | 成功数 | 平均任务得分 | 决策 P95 ms | 整组墙钟秒 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| DP-100 | 8 | 5/10 | 0.9876 | 1239.17 | 49.03 |
-| Fast DP（DDIM-20） | 8 | 3/10 | 0.9624 | 211.92 | 11.19 |
-| DDIM-2 | 2 | 0/10 | 0.1763 | 22.36 | 6.25 |
-| DDIM-4 | 2 | 2/10 | 0.5650 | 53.28 | 11.21 |
-| STEP-2 | 2 | 1/10 | 0.1907 | 28.15 | 7.26 |
-| STEP-4 | 2 | 1/10 | 0.6913 | 50.98 | 10.52 |
-| 直接 Predictor | 2 | 0/10 | 0.0663 | 4.60 | 3.79 |
+| 方法 | C | 成功数 | 平均任务得分 | 模型ms/控制步 | 决策P95 ms | 最大决策ms | 整组墙钟秒 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| DP-100 | 8 | 7/10 | 0.8554 | 17.925 | 1029.79 | 1133.18 | 40.21 |
+| New12 | 2 | 5/10 | 0.9224 | 12.378 | 999.59 | 1103.36 | 28.86 |
+| Fast DP-20 | 8 | 4/10 | 0.9083 | 3.324 | 211.30 | 592.10 | 10.66 |
+| Fast DP-20 | 2 | 3/10 | 0.9836 | 11.679 | 211.01 | 617.27 | 33.84 |
+| STEP-4/3000 | 2 | 4/10 | 0.8133 | 2.962 | 47.52 | 556.85 | 9.82 |
+| RTI-DP | 1 | 1/10 | 0.9660 | 3.896 | 34.20 | 1452.95 | 14.20 |
 
-**这不是独立验证，也不是历史 CUDA Graph 最优 Fast DP 的速度复测。** STEP-2 比 DDIM-2 多成功一例，不足以证明 warm-start 的稳定贡献。历史动作、完整生成计划缓存、无历史三种训练输入的消融，以及低噪声初始化对照尚未完成；Consistency Policy 尚未开始。
+**这60个回合仅为已观察开发场景，不是独立测试，也不足以证明严格非劣。** RTI的高均分不等于高成功率；其P95也掩盖了首次完整初始化的最大延迟。未完成有效复现的方法以 `NOT_AVAILABLE` 保留空指标，没有用随机网络结果补表。本轮没有新策略正式训练，只有Consistency核心与FlowPolicy模块各一次CPU功能更新；未启动新的50/100场景独立验证。
 
-当前适配使用过去已执行动作，区别于官方联合推理的上一轮完整计划反馈；未实现速度感知扰动，不声称完整论文复现。官方发布低维采样器 `set_timesteps(2)` 对应训练索引 `[50, 0]`，不是最后两个训练时间步。下一步先诊断 Predictor 误差及初始化加噪影响，再决定长训与消融。
+[完整指标CSV](reports/acceleration_methods/benchmark_metrics.csv) · [逐场景结果](reports/acceleration_methods/per_scenario_results.csv) · [训练成本与范围](reports/acceleration_methods/training_costs.csv) · [复现命令](reports/acceleration_methods/reproduce_commands.md) · [统一评估说明](docs/acceleration_methods/07_unified_benchmark.md) · [阶段建议](docs/acceleration_methods/09_final_recommendation.md)
 
-[详细结果与边界](docs/next_optimization/11_gpu_pilot_results.md) · [冻结试训协议](docs/next_optimization/10_gpu_pilot_protocol.md) · [方法适配记录](docs/next_optimization/01_step_reproduction.md) · [GPU 训练曲线数据](reports/next_optimization/gpu_pilot_A_20261123/loss.jsonl) · [首批对比 CSV](reports/next_optimization/pilot_compare_20261123a/comparison.csv) · [历史非 DP 模型结果](reports/current_matrix.md)
+![开发场景速度—质量与延迟峰值](reports/acceleration_methods/development_pareto_latency.png)
+
+### STEP历史结果与当前决策
+
+STEP官方源码锁定 `0a95f2c34a5e37013f9aa047e4be258de16b616b`。128维、2块Transformer、已执行动作history16；1080步后恢复模型和AdamW续训至3000步，因旧cosine已结束而采用另行记录的新调度，**不是精确断点恢复**。验证最优在2880步，MSE为0.02598；3000步为0.02609。实际续训峰值学习率为 `1e-4`，与后来提出的 `3e-5` 要求有差异，原始日志保留。
+
+专家状态上的离线误差优势没有稳定转化为闭环提升；匹配scheduler的低噪声STEP-4单因素对照为0/10，原配置4/10，已保留负结果。当前暂停STEP常规训练和扩展，不增加在线DP兜底。学生状态偏移和候选动作分歧有描述性证据，具体接触、振荡等失效原因仍有UNKNOWN项，不宣称已确定唯一根因。
+
+早期70回合使用 `13000000–13000009`，其中DP-100为5/10；与本表136段DP-100的7/10属于不同场景，不能混用。早期直接Predictor为0/10，不是已验证可替代DP的策略。
+
+[STEP首批试训](docs/next_optimization/11_gpu_pilot_results.md) · [3000步续训](docs/next_optimization/step_training_3000.md) · [轨迹审计](docs/next_optimization/step_student_rollout_audit.md) · [教师候选诊断](docs/next_optimization/step_teacher_on_student_states.md) · [New12对比](docs/next_optimization/step_new12_comparison.md) · [STEP阶段决策](docs/next_optimization/step_round4_decision.md)
 
 ## Fast DP 七任务独立验证
 
