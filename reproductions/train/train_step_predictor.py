@@ -39,6 +39,8 @@ def main():
     p.add_argument('--blocks', type=int, default=2)
     p.add_argument('--history', type=int, default=16)
     p.add_argument('--warmup-steps', type=int, default=500)
+    p.add_argument('--resume', type=Path)
+    p.add_argument('--target-updates', type=int)
     a = p.parse_args()
     if a.output.exists():
         raise FileExistsError(a.output)
@@ -74,7 +76,22 @@ def main():
     model = ActionPredictorTransformer(2, 20, horizon, nobs, a.history,
                                        d_model=a.model_width, n_layers=a.blocks).to(a.device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=1e-4)
+    resume_steps = 0
+    if a.resume:
+        with torch.serialization.safe_globals([torch.torch_version.TorchVersion]):
+            restored = torch.load(a.resume, map_location=a.device, weights_only=True)
+        if restored['metadata']['teacher_sha256'] != expected:
+            raise ValueError('Resume teacher mismatch')
+        model.load_state_dict(restored['model'], strict=True)
+        optimizer.load_state_dict(restored['optimizer'])
+        resume_steps = restored.get('actual_steps', restored['metadata']['total_optimizer_steps'])
+        for group in optimizer.param_groups:
+            group['lr'] = group['initial_lr'] = 1e-4
     total_steps = a.epochs * (min(len(loaders[0]), a.max_batches) if a.max_batches else len(loaders[0]))
+    if a.target_updates:
+        total_steps = a.target_updates - resume_steps
+        if total_steps <= 0:
+            raise ValueError('Target must exceed restored optimizer step')
     warmup = min(a.warmup_steps, max(0, total_steps - 1))
     def rate(step):
         if step < warmup:
@@ -93,10 +110,17 @@ def main():
     metadata.update(torch=str(torch.__version__), parameters=sum(p.numel() for p in model.parameters()),
                     device=a.device, gpu=torch.cuda.get_device_name() if a.device.startswith('cuda') else None,
                     total_optimizer_steps=total_steps, warmup_steps=warmup)
+    metadata.update(resume_steps=resume_steps, resume_sha256=digest(a.resume) if a.resume else None,
+                    restoration='model_and_adamw; new_phase_scheduler; RNG_and_sampler_reseeded' if a.resume else 'fresh')
     metadata['source_hashes'] = {str(path): digest(path) for path in
                                (Path(__file__), Path('reproductions/datasets/step_windows.py'))}
     (a.output / 'manifest.json').write_text(json.dumps(metadata, indent=2))
-    best, start, actual_steps = float('inf'), time.perf_counter(), 0
+    best, start, actual_steps = float('inf'), time.perf_counter(), resume_steps
+    def save_checkpoint(path, epoch):
+        torch.save(dict(model=model.state_dict(), optimizer=optimizer.state_dict(), scheduler=scheduler.state_dict(),
+                        normalizer={k: v.cpu() for k,v in norm.items()}, metadata=metadata, epoch=epoch,
+                        actual_steps=actual_steps, torch_rng=torch.get_rng_state(),
+                        cuda_rng=torch.cuda.get_rng_state_all() if a.device.startswith('cuda') else []),path)
     if a.device.startswith('cuda'):
         torch.cuda.reset_peak_memory_stats()
     for epoch in range(a.epochs):
@@ -122,10 +146,14 @@ def main():
                         optimizer.step()
                         scheduler.step()
                         actual_steps += 1
+                        if actual_steps in (2000,3000):
+                            save_checkpoint(a.output/f'step_{actual_steps}.pt',epoch)
                 elements = int(mask.sum())
                 total += float(loss.detach()) * elements
                 count += elements
                 if a.max_batches and batch_index + 1 >= a.max_batches:
+                    break
+                if phase == 0 and a.target_updates and actual_steps >= a.target_updates:
                     break
             losses.append(total / count)
         row = dict(epoch=epoch, train_mse=losses[0], validation_mse=losses[1], seconds=time.perf_counter() - start,
@@ -136,12 +164,12 @@ def main():
         print(json.dumps(row), flush=True)
         if losses[1] < best:
             best = losses[1]
-            torch.save(dict(model=model.state_dict(), optimizer=optimizer.state_dict(),
-                            scheduler=scheduler.state_dict(),
-                            normalizer={k: v.cpu() for k, v in norm.items()}, metadata=metadata, epoch=epoch),
-                       a.output / 'best.pt')
+            save_checkpoint(a.output/'best.pt',epoch)
+        if a.target_updates and actual_steps >= a.target_updates:
+            break
     metadata.update(status='VERIFIED' if a.max_batches else 'TRAINING_COMPLETE', best_validation_mse=best,
                     seconds=time.perf_counter() - start, checkpoint_sha256=digest(a.output / 'best.pt'))
+    metadata['actual_steps'] = actual_steps
     (a.output / 'manifest.json').write_text(json.dumps(metadata, indent=2))
 
 
