@@ -30,4 +30,6 @@ VERIFIED：SSH、GPU枚举、存储写权限、个人 pip 恢复、官方预测�
 
 PARTIAL：仓库接口/官方STEP审计、Linux环境部署。CUDA PyTorch 官方源下载极慢，已尝试镜像源。
 
+补充：官方源780.4MB下载数分钟后仅约8MB；镜像906.4MB包同样慢且出现DNS重试。服务器STEP clone尚未取得有效HEAD，不能执行固定版本测试。因NFS属主映射，已仅将本轮STEP目录加入当前用户Git safe.directory；没有使用通配信任。下载进程的日志保留在个人storage2，安装成功须另行核实，不将启动下载计为安装完成。
+
 NOT_STARTED：服务器CUDA张量计算、七任务仿真复跑、STEP真实示范训练、combined闭环评估、新协议基线和统计、Consistency、缓存消融。本轮尚无优于Fast DP的实验结果。
