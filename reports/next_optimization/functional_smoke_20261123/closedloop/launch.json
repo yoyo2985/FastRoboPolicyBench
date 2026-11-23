@@ -1,0 +1,40 @@
+{
+  "status": "VERIFIED",
+  "git_commit": "35444c7c8928e8b551273148208182f635b3ede0",
+  "arguments": {
+    "teacher": "checkpoints\\cps_repro\\pusht-train0-ema.ckpt",
+    "student": "runs\\next_optimization\\step_realdata_cpu_20261123a\\best.pt",
+    "upstream": "third_party\\step-official",
+    "output": "runs\\next_optimization\\step_closedloop_cpu_smoke_20261123b",
+    "device": "cpu",
+    "steps": 2,
+    "chunk": 2,
+    "episodes": 1,
+    "rollout_batch": 1,
+    "seed_start": 13000000,
+    "functional_smoke": true
+  },
+  "execution": {
+    "scheduler": "ddim",
+    "scheduler_class": "DDIMScheduler",
+    "num_inference_steps": 2,
+    "action_chunk": 2,
+    "first_action_index": 1,
+    "eta": 0.0,
+    "set_alpha_to_one": true,
+    "use_clipped_model_output": false,
+    "steps_offset": 0,
+    "prediction_type": "epsilon",
+    "initial_noise_sigma": 1.0,
+    "timesteps": [
+      50,
+      0
+    ],
+    "identical_training_alphas": true,
+    "step_commit": "0a95f2c34a5e37013f9aa047e4be258de16b616b",
+    "history_protocol": "executed_actions",
+    "perturbation": false,
+    "smoke_checkpoint": true
+  },
+  "scope": "functional_smoke"
+}

@@ -1,0 +1,66 @@
+{
+  "status": "DONE",
+  "task": "pusht",
+  "method": "step",
+  "episodes": 1,
+  "seed_start": 13000000,
+  "seed_end": 13000000,
+  "inference_seed": 42,
+  "success_count": 0,
+  "success_rate": 0.0,
+  "wilson_95": [
+    0.0,
+    0.7934506856227626
+  ],
+  "mean_score": 0.0,
+  "evaluation_wall_seconds": 23.244727000012062,
+  "rollout_batch": 1,
+  "timing_scope": "synchronized batch1 adapter predict, includes IO",
+  "prediction_ms_all_calls": {
+    "mean": 153.62734532915056,
+    "median": 153.35690003121272,
+    "p95": 168.2303000066895
+  },
+  "prediction_ms_first_call": {
+    "mean": 150.2240999834612,
+    "median": 150.2240999834612,
+    "p95": 150.2240999834612
+  },
+  "prediction_ms_excluding_first_6_calls_per_episode": {
+    "mean": 153.81123818951892,
+    "median": 153.8027499918826,
+    "p95": 168.23510000831448
+  },
+  "amortized_ms_per_executed_control": 76.81367266457528,
+  "forward_calls": 450,
+  "nfe": 300,
+  "peak_cuda_allocated_bytes": null,
+  "device": "cpu",
+  "torch": "2.11.0+cu128",
+  "gpu": null,
+  "checkpoint_sha256": "70620f6bc92f168294f85f1b3fbe5d0c7ed5b9ceebfd572c66b35df834376e19",
+  "scope": "functional_smoke",
+  "execution": {
+    "scheduler": "ddim",
+    "scheduler_class": "DDIMScheduler",
+    "num_inference_steps": 2,
+    "action_chunk": 2,
+    "first_action_index": 1,
+    "eta": 0.0,
+    "set_alpha_to_one": true,
+    "use_clipped_model_output": false,
+    "steps_offset": 0,
+    "prediction_type": "epsilon",
+    "initial_noise_sigma": 1.0,
+    "timesteps": [
+      50,
+      0
+    ],
+    "identical_training_alphas": true,
+    "step_commit": "0a95f2c34a5e37013f9aa047e4be258de16b616b",
+    "history_protocol": "executed_actions",
+    "perturbation": false,
+    "smoke_checkpoint": true
+  },
+  "quality_claim": false
+}

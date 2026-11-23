@@ -1,0 +1,39 @@
+{
+  "status": "VERIFIED",
+  "scope": "combined functional smoke, not closed-loop quality",
+  "device": "cpu",
+  "torch": "2.11.0+cu128",
+  "action_shape": [
+    2,
+    2
+  ],
+  "per_decision_nfe": 2,
+  "per_decision_predictor_calls": 1,
+  "full_dp100_initialization": false,
+  "reset_deterministic": true,
+  "history_protocol": "past_executed_actions",
+  "perturbation": false,
+  "closed_loop_tested": false,
+  "execution": {
+    "scheduler": "ddim",
+    "scheduler_class": "DDIMScheduler",
+    "num_inference_steps": 2,
+    "action_chunk": 2,
+    "first_action_index": 1,
+    "eta": 0.0,
+    "set_alpha_to_one": true,
+    "use_clipped_model_output": false,
+    "steps_offset": 0,
+    "prediction_type": "epsilon",
+    "initial_noise_sigma": 1.0,
+    "timesteps": [
+      50,
+      0
+    ],
+    "identical_training_alphas": true,
+    "step_commit": "0a95f2c34a5e37013f9aa047e4be258de16b616b",
+    "history_protocol": "executed_actions",
+    "perturbation": false,
+    "smoke_checkpoint": true
+  }
+}
