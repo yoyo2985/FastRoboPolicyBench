@@ -21,3 +21,6 @@
 *.pptx
 !/docs/presentations/CPS_DP12_to_FastDP_full_report_20261122.pptx
 *.prof
+
+# Round4 full intermediate trajectories: retained locally and on lab host
+reports/next_optimization/round4_20261123/round4_paired136_20261123a/*/capture_*.json

@@ -1,0 +1,6 @@
+{
+  "expert_nn_p95": 0.5588456708248022,
+  "timing": "capture_off; batch10 eager; total actual executed actions denominator",
+  "nonprogress": "no increase in running maximum reward; not a physical deadlock diagnosis",
+  "scene_count": 60
+}

@@ -81,6 +81,8 @@ def load_step(teacher, student, upstream, device, steps=2, chunk=2, allow_smoke=
     if low_noise:
         install_low_noise_schedule(dp.noise_scheduler)
         dp.noise_scheduler.set_timesteps(steps)
+        execution['nominal_full_range_timesteps'] = execution['timesteps']
+        execution['timesteps'] = dp.noise_scheduler.timesteps.tolist()
         execution['noise_ablation'] = dict(grid_steps=10,timesteps=dp.noise_scheduler.timesteps.tolist(),
                                           network_calls=steps, transition_stride=10)
     predictor_class = official_symbol(root, 'diffusion_policy/model/action_predictor/action_predictor_transformer.py',

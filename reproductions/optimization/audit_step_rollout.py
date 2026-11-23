@@ -42,13 +42,14 @@ def main():
     p.add_argument('--control-repeat',action='store_true')
     p.add_argument('--policy',choices=('step','fast_dp','new12'),default='step')
     p.add_argument('--chunk',type=int,choices=(2,8),default=8)
+    p.add_argument('--low-noise',action='store_true')
     a=p.parse_args()
     a.output.mkdir(parents=True,exist_ok=False)
     torch.set_num_threads(4)
     hashes=[]
     saved=[]
     for run,capture in enumerate((False,False) if a.control_repeat else (False,True)):
-        if a.policy=='step': policy=load_step(a.teacher,a.student,a.upstream,torch.device('cuda'),a.steps,2)
+        if a.policy=='step': policy=load_step(a.teacher,a.student,a.upstream,torch.device('cuda'),a.steps,2,low_noise=a.low_noise)
         elif a.policy=='new12': policy=load_baseline(a.teacher,torch.device('cuda'),'pusht','new12')
         else: policy=load_fast_diffusion(a.teacher,torch.device('cuda'),'pusht',20,a.chunk)
         records=[]
@@ -107,6 +108,7 @@ def main():
                  hashes=hashes,batch=a.batch,seeds=list(range(a.seed,a.seed+a.batch)),steps=a.steps,
                  scope='intermediate capture parity; both modes retain minimal verification arrays',
                  timing_claim=False,reset='fresh policy and environments; inference RNG42 before rollout')
+    summary['execution'] = policy.execution
     (a.output/'summary.json').write_text(json.dumps(summary,indent=2))
     print(json.dumps(summary))
     assert roundoff_equal, 'Capture changed behavior beyond declared reward roundoff'
