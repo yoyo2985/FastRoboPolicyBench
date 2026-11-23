@@ -90,6 +90,9 @@ def main():
                     history_protocol='executed_actions_strictly_before_control_time',
                     first_action_index=nobs - int(cfg.get('oa_step_convention', False)),
                     normalizer='frozen_teacher_ema', closed_loop_tested=False)
+    metadata.update(torch=torch.__version__, parameters=sum(p.numel() for p in model.parameters()),
+                    device=a.device, gpu=torch.cuda.get_device_name() if a.device.startswith('cuda') else None,
+                    total_optimizer_steps=total_steps, warmup_steps=warmup)
     metadata['source_hashes'] = {str(path): digest(path) for path in
                                (Path(__file__), Path('reproductions/datasets/step_windows.py'))}
     (a.output / 'manifest.json').write_text(json.dumps(metadata, indent=2))

@@ -33,3 +33,13 @@ PARTIAL：仓库接口/官方STEP审计、Linux环境部署。CUDA PyTorch 官�
 补充：官方源780.4MB下载数分钟后仅约8MB；镜像906.4MB包同样慢且出现DNS重试。服务器STEP clone尚未取得有效HEAD，不能执行固定版本测试。因NFS属主映射，已仅将本轮STEP目录加入当前用户Git safe.directory；没有使用通配信任。下载进程的日志保留在个人storage2，安装成功须另行核实，不将启动下载计为安装完成。
 
 NOT_STARTED：服务器CUDA张量计算、七任务仿真复跑、STEP真实示范训练、combined闭环评估、新协议基线和统计、Consistency、缓存消融。本轮尚无优于Fast DP的实验结果。
+
+## 后续状态更新（17:16，以上初始状态由此更新）
+
+VERIFIED：GPU1 上 CUDA 矩阵乘法（32×32全1矩阵乘积元素32）、官方Transformer前向/反向/优化器/严格checkpoint重载。Python3.10.12 + torch2.5.1+cu121，RTX3090，5804546参数，输出[2,16,2]。合成MSE1.5299389362；这不是机器人训练结果。原日志 `~/storage2/gpu_preflight_20261123.log`，结果在服务器项目runs及本仓库reports/next_optimization/functional_smoke_20261123/gnode1_gpu。
+
+VERIFIED：个人CPython3.12.16已安装。正式环境 `~/storage2/frpb_py312_env_20261123` 的torch依赖仍在安装；不能将3.10 GPU预检算成3.12环境已通过。预检分别使用tmux并先检查GPU1空闲。
+
+服务器现有正式Git工作树为 `~/storage2/projects/FastRoboPolicyBench_20261123`，已由本地bundle部署并快进到2fbcd65。原始源码快照目录保留。当前分支仍为opt/student-policy-acceleration。
+
+PARTIAL：真实示范两批训练/验证、CPU combined推理及单回合闭环功能测试均已执行（详见01），不代表正式训练、质量验收或新协议基线完成。七任务仿真、完整论文一致性、正式训练与独立对照仍待完成，没有新方法优于Fast DP的证据。

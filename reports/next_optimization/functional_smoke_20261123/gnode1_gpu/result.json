@@ -1,0 +1,18 @@
+{
+  "status": "VERIFIED",
+  "scope": "synthetic predictor forward/backward/checkpoint only",
+  "trained_policy": false,
+  "closed_loop_tested": false,
+  "step_commit": "0a95f2c34a5e37013f9aa047e4be258de16b616b",
+  "torch": "2.5.1+cu121",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "prediction_shape": [
+    2,
+    16,
+    2
+  ],
+  "loss": 1.5299389362335205,
+  "parameters": 5804546,
+  "checkpoint_sha256": "53cc314efd8068a51c37f9b8248e6670abab5661b4f47fbd35a2b8386ea4d8d3"
+}
