@@ -42,3 +42,13 @@ CUDA_VISIBLE_DEVICES=1 ~/storage2/frpb_env_20261123/bin/python -m reproductions.
 新增 `optimization/evaluate_student.py`，复用冻结evaluate/TimedPolicy/make_env，不改旧评估源码。`step_closedloop_cpu_smoke_20261123a`：旧开发seed13000000、batch1、CPU、300步，0分/失败、150次决策、NFE300、总模型调用450；墙钟17.7504秒，预测平均117.1656ms、P95 130.8836ms。使用仅两批训练的冒烟权重，**不能据此评判STEP训练后的质量，也不能与历史GPU Fast DP比较速度**。保留episodes.json/calls.csv/summary.json。
 
 服务器官方源码已取得锁定HEAD。Python3.10缺contextlib.chdir/hashlib.file_digest，正式仓库评估需个人Python3.12环境；正在通过uv部署，未改冻结代码以绕开版本要求。
+
+## 论文与发布代码差异门禁
+
+已读取[论文方法3.2/3.3与附录A](https://arxiv.org/html/2602.08245v2)。表7为embedding128、cross-attention2块、batch64、warmup+cosine、100000次predictor迭代；发布低维默认256/4块/batch256。训练入口现显式记录width/blocks/history，并以128/2、batch64、历史16及warmup/cosine为默认；历史冒烟权重按其metadata恢复256/4/8，不能混用。
+
+新小配置CPU冒烟 `step_paperconfig_cpu_smoke_20261123a` 两批训练/两批验证MSE0.8266393244/1.3210023717；`step_paperconfig_combined_20261123a`也通过NFE2、C2及reset检查。这不是大小模型优劣比较，两次初始化和历史配置不同。
+
+关键未决：论文Algorithm1缓存整段计划，历史定义与当前C2已执行动作适配不同；论文正常状态无扰动，发布低维函数却使用scheduler.add_noise，调用set_timesteps(2)得到[50,0]。不能把“2次NFE”误写成“从原训练时间索引2启动”。对已下载低维policy/model源码搜索未找到velocity-aware perturbation实现。故当前标记为官方低维发布代码的功能适配，不是完整论文复现；正式训练前须冻结噪声/历史协议并分开对照。
+
+闭环入口新增运行前launch.json（参数、commit、源码哈希、RUNNING/FAILED/VERIFIED），避免失败运行缺元数据。新入口验证复跑 `step_closedloop_cpu_smoke_20261123b`仍0分/300步，回合奖励与首次一致；CPU墙钟23.2447秒仅用于功能记录，不作为速度比较。

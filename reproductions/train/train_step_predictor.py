@@ -7,6 +7,7 @@ before claiming method reproduction or policy quality.
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -31,9 +32,13 @@ def main():
         p.add_argument('--' + key, type=Path, required=True)
     p.add_argument('--device', default='cuda')
     p.add_argument('--epochs', type=int, default=100)
-    p.add_argument('--batch-size', type=int, default=256)
+    p.add_argument('--batch-size', type=int, default=64)
     p.add_argument('--max-batches', type=int, default=0, help='Nonzero marks a functional smoke only')
     p.add_argument('--seed', type=int, default=42)
+    p.add_argument('--model-width', type=int, default=128)
+    p.add_argument('--blocks', type=int, default=2)
+    p.add_argument('--history', type=int, default=16)
+    p.add_argument('--warmup-steps', type=int, default=500)
     a = p.parse_args()
     if a.output.exists():
         raise FileExistsError(a.output)
@@ -64,10 +69,18 @@ def main():
             for key in ('obs.scale', 'obs.offset', 'action.scale', 'action.offset')}
     episodes = load_pusht(a.archive)
     train, valid = episode_split(episodes, a.seed, .1)
-    loaders = [DataLoader(StepWindows(split, horizon, nobs, 8), batch_size=a.batch_size,
+    loaders = [DataLoader(StepWindows(split, horizon, nobs, a.history), batch_size=a.batch_size,
                           shuffle=i == 0, num_workers=0) for i, split in enumerate((train, valid))]
-    model = ActionPredictorTransformer(2, 20, horizon, nobs, 8).to(a.device)
+    model = ActionPredictorTransformer(2, 20, horizon, nobs, a.history,
+                                       d_model=a.model_width, n_layers=a.blocks).to(a.device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=1e-4)
+    total_steps = a.epochs * (min(len(loaders[0]), a.max_batches) if a.max_batches else len(loaders[0]))
+    warmup = min(a.warmup_steps, max(0, total_steps - 1))
+    def rate(step):
+        if step < warmup:
+            return (step + 1) / max(1, warmup)
+        return .5 * (1 + math.cos(math.pi * min(1, (step - warmup) / max(1, total_steps - warmup))))
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, rate)
     a.output.mkdir(parents=True, exist_ok=False)
     metadata = dict(status='RUNNING', scope='functional_real_data_smoke' if a.max_batches else 'training',
                     git_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
@@ -102,6 +115,7 @@ def main():
                         loss.backward()
                         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
                         optimizer.step()
+                        scheduler.step()
                 elements = int(mask.sum())
                 total += float(loss.detach()) * elements
                 count += elements
@@ -115,6 +129,7 @@ def main():
         if losses[1] < best:
             best = losses[1]
             torch.save(dict(model=model.state_dict(), optimizer=optimizer.state_dict(),
+                            scheduler=scheduler.state_dict(),
                             normalizer={k: v.cpu() for k, v in norm.items()}, metadata=metadata, epoch=epoch),
                        a.output / 'best.pt')
     metadata.update(status='VERIFIED' if a.max_batches else 'TRAINING_COMPLETE', best_validation_mse=best,

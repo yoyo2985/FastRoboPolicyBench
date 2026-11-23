@@ -35,12 +35,13 @@ class ExecutedHistoryPolicy:
         dp = self.diffusion
         obs = dp.normalizer['obs'].normalize(inputs['obs'])[:, :dp.n_obs_steps]
         if self.history is None:
-            self.history = torch.zeros(obs.shape[0], 8, dp.action_dim, device=obs.device, dtype=obs.dtype)
+            self.history = torch.zeros(obs.shape[0], self.predictor.prev_action_horizon,
+                                       dp.action_dim, device=obs.device, dtype=obs.dtype)
         initialization = self.predictor(self.history, obs)
         physical = dp.normalizer['action'].unnormalize(initialization)
         result = dp.predict_action(inputs, init_action=physical)
         executed = dp.normalizer['action'].normalize(result['action'])
-        self.history = torch.cat((self.history, executed), dim=1)[:, -8:].detach()
+        self.history = torch.cat((self.history, executed), dim=1)[:, -self.predictor.prev_action_horizon:].detach()
         return result
 
 
@@ -72,7 +73,10 @@ def load_step(teacher, student, upstream, device, steps=2, chunk=2, allow_smoke=
                               oa_step_convention=dp.oa_step_convention, **dp.kwargs)
     enhanced.normalizer.load_state_dict(dp.normalizer.state_dict(), strict=True)
     enhanced.to(device).eval()
-    predictor = predictor_class(2, 20, dp.horizon, dp.n_obs_steps, 8).to(device)
+    settings = trained['metadata']['arguments']
+    predictor = predictor_class(2, 20, dp.horizon, dp.n_obs_steps, settings.get('history', 8),
+                                d_model=settings.get('model_width', 256),
+                                n_layers=settings.get('blocks', 4)).to(device)
     predictor.load_state_dict(trained['model'], strict=True)
     predictor.eval()
     predictor.register_forward_hook(adapter.count_model)
