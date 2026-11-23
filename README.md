@@ -2,7 +2,43 @@
 
 面向七个低维状态机器人仿真任务的策略复现与推理加速工程。Fast DP 使用少步 DDIM 生成动作计划，并按任务配置执行 4 或 8 步。仓库也保留 DP-100、原始 RTI、12 步计划复用控制器，以及锁定版本的 robomimic BC-RNN、LeRobot ACT 和 Streaming Diffusion Policy 的对照结果。原始实现见 [RTI-DP](https://github.com/RTI-DP/rti-dp) 与 [Diffusion Policy](https://github.com/real-stanford/diffusion_policy)。
 
-## 七任务独立验证
+## 当前进展（2026-11-23）
+
+**当前已验证的实用成果是 Fast DP；STEP 仍是探索方案，尚未优于 Fast DP。** 本分支 `opt/student-policy-acceleration` 保存 STEP 代码、真实 GPU 短程训练及开发集诊断，未合并到 `main`。
+
+需要区分两项目标：**不再周期性调用完整 DP-100**，以及**在线完全不用扩散网络**。STEP 是“小预测器生成初步计划 → 原扩散 U-Net 少步修正”，仍然使用 DP。直接 Predictor、BC-RNN 和 ACT 才是不执行扩散去噪的策略。
+
+| 方案 | 在线扩散调用 | 当前结论 |
+| --- | --- | --- |
+| Fast DP | 每次决策 10 或 20 次 | 七任务已有单权重、每任务 50 场景独立验证，见下文 |
+| New12 | 周期性 100 次，期间局部调用 | 保留历史对照；开发集优势未稳定泛化 |
+| STEP | 预测器 + 每次决策 2 或 4 次 | 无周期 DP-100；当前短训结果未优于 Fast DP |
+| 直接 Predictor | 0 次 | 本轮 Push-T 短训开发组 0/10，尚不可用 |
+| BC-RNN / ACT | 0 次 | 历史独立组 Lift 分别 50/50、47/50；Push-T 均 0/50，不支持七任务通用替代 |
+
+### STEP 真实 GPU 短程训练与首批比较（PARTIAL）
+
+官方 STEP 锁定提交 `0a95f2c34a5e37013f9aa047e4be258de16b616b`。RTX 3090、Python 3.12、PyTorch 2.5.1+cu121；Predictor 使用 128 维、2 个交叉注意力块、16 步已执行动作历史、batch64，完成 **3 个完整 epoch / 1,080 次更新 / 53.58 秒**。验证 MSE 从 **0.04757 降至 0.03460**，尚未收敛，不能作为正式训练完成的结果。checkpoint 恢复与组合推理已通过。
+
+以下为同 GPU、batch10、eager、相同开发种子 `13000000–13000009` 的首批诊断，共 70 回合。P95 为同步整批 adapter 决策延迟，包含输入输出；各方法 C 不同，不能只凭单次决策延迟判断整体收益。
+
+| 方法 | C | 成功数 | 平均任务得分 | 决策 P95 ms | 整组墙钟秒 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DP-100 | 8 | 5/10 | 0.9876 | 1239.17 | 49.03 |
+| Fast DP（DDIM-20） | 8 | 3/10 | 0.9624 | 211.92 | 11.19 |
+| DDIM-2 | 2 | 0/10 | 0.1763 | 22.36 | 6.25 |
+| DDIM-4 | 2 | 2/10 | 0.5650 | 53.28 | 11.21 |
+| STEP-2 | 2 | 1/10 | 0.1907 | 28.15 | 7.26 |
+| STEP-4 | 2 | 1/10 | 0.6913 | 50.98 | 10.52 |
+| 直接 Predictor | 2 | 0/10 | 0.0663 | 4.60 | 3.79 |
+
+**这不是独立验证，也不是历史 CUDA Graph 最优 Fast DP 的速度复测。** STEP-2 比 DDIM-2 多成功一例，不足以证明 warm-start 的稳定贡献。历史动作、完整生成计划缓存、无历史三种训练输入的消融，以及低噪声初始化对照尚未完成；Consistency Policy 尚未开始。
+
+当前适配使用过去已执行动作，区别于官方联合推理的上一轮完整计划反馈；未实现速度感知扰动，不声称完整论文复现。官方发布低维采样器 `set_timesteps(2)` 对应训练索引 `[50, 0]`，不是最后两个训练时间步。下一步先诊断 Predictor 误差及初始化加噪影响，再决定长训与消融。
+
+[详细结果与边界](docs/next_optimization/11_gpu_pilot_results.md) · [冻结试训协议](docs/next_optimization/10_gpu_pilot_protocol.md) · [方法适配记录](docs/next_optimization/01_step_reproduction.md) · [GPU 训练曲线数据](reports/next_optimization/gpu_pilot_A_20261123/loss.jsonl) · [首批对比 CSV](reports/next_optimization/pilot_compare_20261123a/comparison.csv) · [历史非 DP 模型结果](reports/current_matrix.md)
+
+## Fast DP 七任务独立验证
 
 每项任务使用一组公开权重，在 50 个封存场景上配对比较 Fast DP 与 DP-100。Push-T、BlockPush、Transport 使用种子 13200000–13200049，其余四项使用 13300000–13300049。
 
