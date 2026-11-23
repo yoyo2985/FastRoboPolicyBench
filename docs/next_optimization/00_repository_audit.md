@@ -1,0 +1,33 @@
+# 新阶段审计（2026-11-23，PARTIAL）
+
+## 已核实的连接与资源
+
+Windows OpenSSH 使用既有私钥、严格主机验证成功连接 `zyzhong@10.103.10.151:8001`，远端 `hostname=gnode1`。未复制或输出私钥。首轮沙箱内连接返回 Permission denied，获准在沙箱外执行后登录成功。
+
+检查时驱动 580.126.09，4×RTX 3090（24576 MiB/卡）。GPU0 有 Python 计算进程，占12668 MiB、利用率92%；GPU1–3空闲。此为瞬时状态，运行前重查，计划用 GPU1。tmux 已安装。storage/storage2 均可写，剩余134G/252G。路径是 NFS，不代表本机磁盘。
+
+服务器 Python3.10.12，无 torch/numpy，无 conda。系统 venv 缺 ensurepip；已在个人目录 `~/storage2/frpb_env_20261123` 使用 get-pip 恢复 pip。未修改系统 Python。共享 robodiff 环境包权限600，当前用户不可读。
+
+源码快照部署到 `~/storage2/projects/frpb_20261123`。该目录由 git archive 解包，**不是 Git checkout**，来源提交如下；不能直接在那里声称完成了分支提交。
+
+## 版本与本地资产
+
+本地仓库 `E:/CPS/rti-dp-reproduction`，fetch 后 origin/opt/few-step-dp 为 `7235f9de1a887f440dc28dd2c6e3f622711f0e4d`，初始工作树干净。新增开发分支 `opt/student-policy-acceleration`。冻结的8份评估源码未修改。
+
+本地 Push-T demo `datasets/cps_repro/pusht-official.zip`（30988725字节），EMA `checkpoints/cps_repro/pusht-train0-ema.ckpt`（261056187字节）存在；本轮未重新核对全部七任务资产。远端公共目录发现 block_pushing.zip 以及 low_dim/pusht/diffusion_policy_cnn/train_0/checkpoints；尚未与仓库 receipts 比较哈希，不认定为匹配权重。
+
+## 调用链与接口
+
+`reproductions.optimization.evaluate` → `evaluation.pusht` → adapters；fast_dp 由 `adapters.fast_diffusion.load_fast_diffusion` 调用 `load_baseline`，核对 epsilon DDPM 后转换官方 DDIM，训练 alphas 必须逐值一致。入口只支持 dp100/fast_dp/new12，没有已实现的 STEP 或 Consistency。
+
+`FrozenPolicy` 提供 reset(batch_size,seed)、observe(obs)、predict(obs)，不是任务书示意签名；reset 本身不设置 torch 随机种子，需要入口 seed_inference。预测器输入为两帧观察。Push-T obs/action维度20/2、未来15；BlockPush16/2、未来11；其余任务未来15，机械臂动作10维/臂。DP 实际首动作下标 `n_obs_steps-int(oa_step_convention)`，Fast DP 在 configure_ddim 中断言。新方法必须读取 checkpoint 的真实字段，不能照抄固定切片。
+
+历史基线表：`reports/optimization/current_baseline.csv`；计时为旧设备结果，不可与3090上的新计时直接算加速比。Push-T历史独立组 DP100 31/50、Fast29/50、New12 22/50。已查看失败诊断、触发信号、最终结论、七任务扩展和并行运行记录。已有13000000、13100000、13200000、13300000段均已被观察，不能再作为全新最终测试。完整新 seed 审计尚未完成。
+
+## 当前验证边界
+
+VERIFIED：SSH、GPU枚举、存储写权限、个人 pip 恢复、官方预测器 CPU 合成功能测试。
+
+PARTIAL：仓库接口/官方STEP审计、Linux环境部署。CUDA PyTorch 官方源下载极慢，已尝试镜像源。
+
+NOT_STARTED：服务器CUDA张量计算、七任务仿真复跑、STEP真实示范训练、combined闭环评估、新协议基线和统计、Consistency、缓存消融。本轮尚无优于Fast DP的实验结果。
