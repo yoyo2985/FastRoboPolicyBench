@@ -1,6 +1,24 @@
 # FastRoboPolicyBench
 
-面向七个低维状态机器人仿真任务的复现工程。使用锁定版本的 robomimic BC-RNN、LeRobot ACT 和 Streaming Diffusion Policy，与 DP-100、原始 RTI 及交接资料中的新 12 步计划复用控制器做配对比较。原方法来自 [RTI-DP](https://github.com/RTI-DP/rti-dp) 与 [Diffusion Policy](https://github.com/real-stanford/diffusion_policy)。
+面向七个低维状态机器人仿真任务的策略复现与推理加速工程。Fast DP 使用少步 DDIM 生成动作计划，并按任务配置执行 4 或 8 步。仓库也保留 DP-100、原始 RTI、12 步计划复用控制器，以及锁定版本的 robomimic BC-RNN、LeRobot ACT 和 Streaming Diffusion Policy 的对照结果。原始实现见 [RTI-DP](https://github.com/RTI-DP/rti-dp) 与 [Diffusion Policy](https://github.com/real-stanford/diffusion_policy)。
+
+## 七任务独立验证
+
+每项任务使用一组公开权重，在 50 个封存场景上配对比较 Fast DP 与 DP-100。Push-T、BlockPush、Transport 使用种子 13200000–13200049，其余四项使用 13300000–13300049。
+
+| 任务 | Fast DP 去噪次数 | 每轮执行步数 | Fast DP 成功数 | DP-100 成功数 |
+| --- | ---: | ---: | ---: | ---: |
+| Push-T | 20 | 8 | 29/50 | 31/50 |
+| BlockPush | 10 | 4 | 13/50 | 6/50 |
+| Transport | 20 | 8 | 43/50 | 44/50 |
+| Lift | 10 | 8 | 50/50 | 50/50 |
+| Can | 10 | 8 | 49/50 | 48/50 |
+| Square | 10 | 8 | 49/50 | 49/50 |
+| ToolHang | 20 | 8 | 26/50 | 26/50 |
+
+七项均达到预先设定的质量判据（相对 DP-100 的成功率差值至少为 −5 个百分点，且 Wilson 置信区间重叠）。同步计时中，每控制步分摊的模型耗时降低约 80%–90%。原 batch10 整组墙钟省时达到 30% 的有五项，Transport 和 ToolHang 分别省时 13.5% 和 27.5%。[结果明细](reports/optimization/current_baseline.csv)
+
+可选多进程仿真另用 10 个场景、700 控制步测量整组墙钟，环境创建时间单列。ToolHang 的 4 进程 Fast DP 相对同为 4 进程的 DP-100 省时 56.5%。Transport 在 4 进程首轮耗时增加 35.8%，反序复测省时 32.0%。并行运行的状态、动作及奖励记录均与各自的串行版本一致。[并行测量协议与完整结果](docs/optimization/09_parallel_runtime.md)
 
 ## 从这里开始
 
@@ -44,7 +62,7 @@
 .venv/cps-sdp/Scripts/python.exe -m reproductions.optimization.evaluate --task pusht --policy fast_dp --timing
 ```
 
-`--policy` 支持 `fast_dp`（任务配置见 [`reproductions/configs/fast_diffusion/`](reproductions/configs/fast_diffusion/)）、`dp100` 和 `new12`；支持批量评估、计时和 Push-T 视频录制（`--video-seed`）。已接受基线见 [`reports/optimization/current_baseline.csv`](reports/optimization/current_baseline.csv)，七任务汇总图见 [`reports/optimization/figures/`](reports/optimization/figures/)（成功率、模型耗时、整组耗时）。想理解项目机制从[项目说明](docs/optimization/08_project_guide.md)开始。
+`--policy` 支持 `fast_dp`、`dp100` 和 `new12`。DP-100 每次完整规划执行 100 次去噪，每轮执行 8 个动作。新 12 步控制器每 12 个控制步完整刷新一次计划，每轮执行 2 个动作，并在中间轮次用新观察修正缓存计划。统一入口支持批量评估、计时和 Push-T 单场景视频录制（`--video-seed`）。[Fast DP 任务配置](reproductions/configs/fast_diffusion/) · [视频与正式评估的批次差异](docs/optimization/video_index.md)
 
 ## 本地资源
 
