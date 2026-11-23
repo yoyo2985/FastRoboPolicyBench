@@ -51,7 +51,8 @@ def load_step(teacher, student, upstream, device, steps=2, chunk=2, allow_smoke=
                                        '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
     if revision != STEP_COMMIT:
         raise ValueError('Unreviewed STEP source')
-    trained = torch.load(student, map_location='cpu', weights_only=True)
+    with torch.serialization.safe_globals([torch.torch_version.TorchVersion]):
+        trained = torch.load(student, map_location='cpu', weights_only=True)
     with Path(teacher).open('rb') as stream:
         actual_teacher = hashlib.file_digest(stream, 'sha256').hexdigest()
     if actual_teacher != trained['metadata']['teacher_sha256']:

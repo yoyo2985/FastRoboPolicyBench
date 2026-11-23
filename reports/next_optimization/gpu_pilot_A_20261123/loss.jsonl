@@ -1,0 +1,3 @@
+{"epoch": 0, "train_mse": 0.21867540098541952, "validation_mse": 0.04757044897543459, "seconds": 18.268420091015287, "optimizer_steps": 360, "learning_rate": 7.22e-05, "peak_cuda_allocated_bytes": 92871168}
+{"epoch": 1, "train_mse": 0.05762714458368733, "validation_mse": 0.038493214698098806, "seconds": 36.119272132986225, "optimizer_steps": 720, "learning_rate": 6.850690776699573e-05, "peak_cuda_allocated_bytes": 92871168}
+{"epoch": 2, "train_mse": 0.04529331043133406, "validation_mse": 0.03459638372968754, "seconds": 53.41597567894496, "optimizer_steps": 1080, "learning_rate": 0.0, "peak_cuda_allocated_bytes": 92871168}
