@@ -1,0 +1,95 @@
+{
+  "status": "VERIFIED",
+  "scope": "descriptive offline audit; no training or teacher action queries",
+  "dataset_sha256": "63d52a114a3f010861f0181309d165b7d69133ccae426ece2fc94caed147bdf9",
+  "normalizer_sha256": "8a8d19eda1185340d6f7983ff02eaba6e45a38222f82a34d53f0ab0e584459e2",
+  "alignment": "all real windows action[1]=action[t], obs[-1]=obs[t]; rollout slices exactly match executed actions",
+  "window_audit": [
+    {
+      "split": "train",
+      "episodes": 185,
+      "current_windows": 22992,
+      "official_pad7_windows": 21697,
+      "extra_windows": 1295,
+      "extra_fraction": 0.056323938761308284,
+      "current_padded_positions": 19610,
+      "current_padding_fraction": 0.05330658489909534,
+      "official_padding_fraction": 0.01545432548278564,
+      "last_episode_action_second_execution_position_invalid": 185
+    },
+    {
+      "split": "validation",
+      "episodes": 21,
+      "current_windows": 2658,
+      "official_pad7_windows": 2511,
+      "extra_windows": 147,
+      "extra_fraction": 0.055304740406320545,
+      "current_padded_positions": 2226,
+      "current_padding_fraction": 0.05234198645598194,
+      "official_padding_fraction": 0.015158303464755078,
+      "last_episode_action_second_execution_position_invalid": 21
+    }
+  ],
+  "expert_validation_nn_distance": {
+    "n": 2658,
+    "mean": 0.30618872405707526,
+    "median": 0.2276277555591823,
+    "p95": 0.8008179413081417,
+    "maximum": 1.5207091692307162
+  },
+  "expert_validation_p95_threshold": 0.8008179413081417,
+  "rollouts": [
+    {
+      "method": "MIP-C8",
+      "nn_distance": {
+        "n": 2956,
+        "mean": 0.2964819942644022,
+        "median": 0.22233118489029816,
+        "p95": 0.7292425540615466,
+        "maximum": 1.31060347575432
+      },
+      "fraction_above_expert_validation_p95": 0.037550744248985114,
+      "overlapping_plan_change_pixels": {
+        "n": 2548,
+        "mean": 16.826874330394215,
+        "median": 11.067632675170898,
+        "p95": 49.04235820770264,
+        "maximum": 121.00682830810547
+      },
+      "matched_gap8_plan_change_pixels": {
+        "n": 2548,
+        "mean": 16.826874330394215,
+        "median": 11.067632675170898,
+        "p95": 49.04235820770264,
+        "maximum": 121.00682830810547
+      }
+    },
+    {
+      "method": "MIP-C2",
+      "nn_distance": {
+        "n": 2980,
+        "mean": 0.33877483430581123,
+        "median": 0.20516818300267303,
+        "p95": 0.8111385490125383,
+        "maximum": 1.4212524408350913
+      },
+      "fraction_above_expert_validation_p95": 0.05201342281879195,
+      "overlapping_plan_change_pixels": {
+        "n": 19240,
+        "mean": 10.550357371248817,
+        "median": 8.420345783233643,
+        "p95": 28.051813793182365,
+        "maximum": 107.29823303222656
+      },
+      "matched_gap8_plan_change_pixels": {
+        "n": 10150,
+        "mean": 38.85056907028987,
+        "median": 33.02229690551758,
+        "p95": 89.89479637145996,
+        "maximum": 180.46719360351562
+      }
+    }
+  ],
+  "interpretation": "NN distance measures observation coverage, not action correctness or a proven failure cause",
+  "seconds": 4.760163599974476
+}

@@ -1,0 +1,3 @@
+split,episodes,current_windows,official_pad7_windows,extra_windows,extra_fraction,current_padded_positions,current_padding_fraction,official_padding_fraction,last_episode_action_second_execution_position_invalid
+train,185,22992,21697,1295,0.056323938761308284,19610,0.05330658489909534,0.01545432548278564,185
+validation,21,2658,2511,147,0.055304740406320545,2226,0.05234198645598194,0.015158303464755078,21
