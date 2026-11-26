@@ -1,0 +1,5 @@
+method,status,success_count,episodes,mean_score,C,batch,decision_p95_ms,model_ms_control,wall_seconds,nfe_decision,source
+MIP-2-C8,VERIFIED,1,10,0.6457328791424921,8,10,24.09423004137352,0.4417779922380751,4.831413337960839,2,runs\acceleration_methods\mip\mip_c8_20261126a_best_eval_b\statistics\summary.json
+MIP-2-C2,VERIFIED,1,10,0.5287340603725643,2,10,30.520996783161525,1.9646016229647243,10.109039419912733,2,runs\acceleration_methods\mip\mip_c2_frozen_20261126a\statistics\summary.json
+DDIM-2-C8,VERIFIED,0,10,0.20167225978908906,8,10,30.361713177990165,0.5696335022415345,4.802073130966164,2,runs\acceleration_methods\mip\ddim2_c8_reference_20261126a\summary.json
+FastDP-20-C8,VERIFIED,4,10,0.9083292369844511,8,10,235.67531971493736,4.089971486435506,12.89355010096915,20,runs\acceleration_methods\mip\fast20_c8_reference_20261126a\summary.json

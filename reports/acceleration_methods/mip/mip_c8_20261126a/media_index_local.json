@@ -1,0 +1,53 @@
+[
+  {
+    "seed": 13600000,
+    "slot": 0,
+    "batch": 10,
+    "chunk": 8,
+    "nfe": 2,
+    "fps": 10,
+    "path": "runs/acceleration_methods/mip/mip_c8_20261126a_best_eval_b/media/seed_13600000.mp4",
+    "cover": "runs/acceleration_methods/mip/mip_c8_20261126a_best_eval_b/media/seed_13600000_cover.png",
+    "checkpoint_sha256": "0d437ea26866296446625c49178d69d4e73ecdd257b0b2f1350e7603078ec940",
+    "scope": "development_batch10",
+    "sha256": "7d9254965914293ebd9e3e2cdab4f055a5e9196c7050d51918cd9ef2cc17432a",
+    "behavior_equal_to_statistics": true,
+    "verification": "media_parity_numerical.json; original bytewise audit retained",
+    "local_absolute_path": "E:\\CPS\\rti-dp-reproduction\\runs\\acceleration_methods\\mip\\mip_c8_20261126a_best_eval_b\\media\\seed_13600000.mp4",
+    "local_hash_verified": true
+  },
+  {
+    "seed": 13600001,
+    "slot": 1,
+    "batch": 10,
+    "chunk": 8,
+    "nfe": 2,
+    "fps": 10,
+    "path": "runs/acceleration_methods/mip/mip_c8_20261126a_best_eval_b/media/seed_13600001.mp4",
+    "cover": "runs/acceleration_methods/mip/mip_c8_20261126a_best_eval_b/media/seed_13600001_cover.png",
+    "checkpoint_sha256": "0d437ea26866296446625c49178d69d4e73ecdd257b0b2f1350e7603078ec940",
+    "scope": "development_batch10",
+    "sha256": "3ec3a136d733aabc02b5d6daa1e7bcd54badcd62adf32dca3cd98c64409bfdf7",
+    "behavior_equal_to_statistics": true,
+    "verification": "media_parity_numerical.json; original bytewise audit retained",
+    "local_absolute_path": "E:\\CPS\\rti-dp-reproduction\\runs\\acceleration_methods\\mip\\mip_c8_20261126a_best_eval_b\\media\\seed_13600001.mp4",
+    "local_hash_verified": true
+  },
+  {
+    "seed": 13600004,
+    "slot": 4,
+    "batch": 10,
+    "chunk": 8,
+    "nfe": 2,
+    "fps": 10,
+    "path": "runs/acceleration_methods/mip/mip_c8_20261126a_best_eval_b/media/seed_13600004.mp4",
+    "cover": "runs/acceleration_methods/mip/mip_c8_20261126a_best_eval_b/media/seed_13600004_cover.png",
+    "checkpoint_sha256": "0d437ea26866296446625c49178d69d4e73ecdd257b0b2f1350e7603078ec940",
+    "scope": "development_batch10",
+    "sha256": "473965ee059ea9932332c4bbb382abc1b77de7c8e42b8be079431279f4da9f38",
+    "behavior_equal_to_statistics": true,
+    "verification": "media_parity_numerical.json; original bytewise audit retained",
+    "local_absolute_path": "E:\\CPS\\rti-dp-reproduction\\runs\\acceleration_methods\\mip\\mip_c8_20261126a_best_eval_b\\media\\seed_13600004.mp4",
+    "local_hash_verified": true
+  }
+]

@@ -2,13 +2,19 @@
 
 面向七个低维状态机器人仿真任务的策略复现与推理加速工程。Fast DP 使用少步 DDIM 生成动作计划，并按任务配置执行 4 或 8 步。仓库也保留 DP-100、原始 RTI、12 步计划复用控制器，以及锁定版本的 robomimic BC-RNN、LeRobot ACT 和 Streaming Diffusion Policy 的对照结果。原始实现见 [RTI-DP](https://github.com/RTI-DP/rti-dp) 与 [Diffusion Policy](https://github.com/real-stanford/diffusion_policy)。
 
-## 当前进展（2026-11-23）
+## 当前进展（2026-11-26）
 
 **当前已验证的实用成果仍是 Fast DP；本轮没有新增方法证明相对 Fast DP 的稳健 Pareto 改进。** 当前分支 `opt/public-policy-acceleration` 保存四路线审计、官方模块功能测试及统一开发评估，承接 STEP 探索分支，未合并到 `main`。
 
 需要区分“不再周期性调用完整 DP-100”和“在线完全不用原扩散网络”。Fast DP、RTI-DP、STEP仍调用原扩散 U-Net；Consistency Policy、OneDP和FlowPolicy的发布方法具有不同加速机制，但本项目尚无这三条路线可用的 Push-T 学生策略。
 
-本轮交付物已写入 `docs/acceleration_methods/`（10 份审计与评估报告）和 `reports/acceleration_methods/`（兼容矩阵、统一指标、逐场景结果、训练成本、复现命令与 Pareto 图）；审计与实测产物对应提交 `4f38e26`，README 更新见当前分支后续提交。
+此前四路线交付物已写入 `docs/acceleration_methods/` 和 `reports/acceleration_methods/`；审计与实测产物对应提交 `4f38e26`，后续新增调研和MIP产物见以下链接。历史六方法表保留原评估范围及数字。
+
+### MIP真实GPU短训（2026-11-26）
+
+已完成作者锁定实现的Push-T真实数据3000步训练（3090、batch64），验证Masked MSE从0.11389降到0.01987。独立新动作网络每决策调用2次，在线原DP/教师0次。10个**已观察开发场景**、batch10、C8：MIP为1/10、平均得分0.6457、P95 24.09ms；本轮冻结Fast DP-20/C8复测为4/10、0.9083、235.68ms。**当前更快但质量较低，未达到替代Fast DP的目标，也未做独立测试。** 成功/失败原速视频、逐步轨迹、完整训练状态均保留，不继续盲目长训。
+
+[机制路线调研](docs/acceleration_methods/12_substantive_acceleration_routes_20261126.md) · [执行计划](docs/acceleration_methods/13_mip_execution_plan_20261126.md) · [真实训练与闭环报告](docs/acceleration_methods/14_mip_pilot_results_20261126.md) · [逐场景配对CSV](reports/acceleration_methods/mip/mip_c8_20261126a/paired_fast_dp.csv)
 
 ### 四路线复现状态
 

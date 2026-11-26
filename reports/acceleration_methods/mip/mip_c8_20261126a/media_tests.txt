@@ -1,0 +1,6 @@
+test_roundoff_permitted_but_changed_action_or_success_rejected (reproductions.tests.test_mip_media.MediaParityTests.test_roundoff_permitted_but_changed_action_or_success_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.028s
+
+OK

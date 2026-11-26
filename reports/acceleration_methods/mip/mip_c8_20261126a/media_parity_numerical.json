@@ -1,0 +1,250 @@
+{
+  "status": "VERIFIED",
+  "behavior_equal": true,
+  "scope": "exact states/actions/done; rewards and scores atol1e-12 rtol0; identical successes/steps",
+  "bytewise_equal": false,
+  "episode_outcomes_equal": true,
+  "fields": [
+    {
+      "key": "0_states",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "0_actions",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "0_rewards",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "0_terminations",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "1_states",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "1_actions",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "1_rewards",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "1_terminations",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "2_states",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "2_actions",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "2_rewards",
+      "exact": false,
+      "max_abs_difference": 1.942890293094024e-16,
+      "accepted": true
+    },
+    {
+      "key": "2_terminations",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "3_states",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "3_actions",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "3_rewards",
+      "exact": false,
+      "max_abs_difference": 5.551115123125783e-16,
+      "accepted": true
+    },
+    {
+      "key": "3_terminations",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "4_states",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "4_actions",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "4_rewards",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "4_terminations",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "5_states",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "5_actions",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "5_rewards",
+      "exact": false,
+      "max_abs_difference": 5.551115123125783e-16,
+      "accepted": true
+    },
+    {
+      "key": "5_terminations",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "6_states",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "6_actions",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "6_rewards",
+      "exact": false,
+      "max_abs_difference": 4.440892098500626e-16,
+      "accepted": true
+    },
+    {
+      "key": "6_terminations",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "7_states",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "7_actions",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "7_rewards",
+      "exact": false,
+      "max_abs_difference": 3.3306690738754696e-16,
+      "accepted": true
+    },
+    {
+      "key": "7_terminations",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "8_states",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "8_actions",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "8_rewards",
+      "exact": false,
+      "max_abs_difference": 5.551115123125783e-17,
+      "accepted": true
+    },
+    {
+      "key": "8_terminations",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "9_states",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "9_actions",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "9_rewards",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    },
+    {
+      "key": "9_terminations",
+      "exact": true,
+      "max_abs_difference": 0.0,
+      "accepted": true
+    }
+  ],
+  "success_threshold_unchanged": true
+}

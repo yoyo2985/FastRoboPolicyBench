@@ -16,13 +16,20 @@ def main():
     p.add_argument('--run', type=Path, required=True)
     p.add_argument('--evaluation', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--reference', type=Path, required=True, help='Fresh frozen Fast DP run directory')
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=True)
     train, valid = read_lines(a.run/'train.jsonl'), read_lines(a.run/'validation.jsonl')
     manifest = json.loads((a.run/'manifest.json').read_text())
     summary = json.loads((a.evaluation/'statistics/summary.json').read_text())
     episodes = json.loads((a.evaluation/'statistics/episodes.json').read_text())
-    for name, rows in [('training_metrics', train), ('validation_metrics', valid), ('per_scenario', episodes)]:
+    reference = json.loads((a.reference/'summary.json').read_text())
+    reference_rows = {r['seed']: r for r in json.loads((a.reference/'episodes.json').read_text())}
+    paired = [dict(seed=r['seed'], mip_success=r['success'], fast_success=reference_rows[r['seed']]['success'],
+                   mip_score=r['score'], fast_score=reference_rows[r['seed']]['score'],
+                   score_difference=r['score']-reference_rows[r['seed']]['score']) for r in episodes]
+    for name, rows in [('training_metrics', train), ('validation_metrics', valid), ('per_scenario', episodes),
+                       ('paired_fast_dp', paired)]:
         fields = [k for k,v in rows[0].items() if not isinstance(v, (list, dict))]
         with (a.output/(name+'.csv')).open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=fields, extrasaction='ignore')
@@ -51,6 +58,17 @@ def main():
         ax.set(xlabel='Optimizer updates', ylabel=ylabel, title='MIP short training — one run')
         ax.legend(frameon=False); ax.spines[['right', 'top']].set_visible(False)
         fig.tight_layout(); fig.savefig(a.output/(name+'.png'), dpi=160); plt.close(fig)
+    fig, ax = plt.subplots(figsize=(6, 3.7))
+    for label, data, color in [('MIP-2/C8', summary, '#487ba1'), ('Fast DP-20/C8', reference, '#a16b48')]:
+        x, y = data['amortized_ms_per_executed_control'], data['success_rate']
+        low, high = data['wilson_95']
+        ax.errorbar(x, y, yerr=[[y-low], [high-y]], fmt='o', color=color, capsize=4)
+        ax.annotate(label, (x,y), xytext=(8,8), textcoords='offset points', fontsize=9)
+    ax.set(xscale='log', xlim=(.2, 12), ylim=(0, 1),
+           xlabel='Model ms / executed control (batch10 amortized)',
+           ylabel='Success fraction; Wilson 95% interval', title='Observed development only — 10 paired scenes')
+    ax.spines[['right', 'top']].set_visible(False)
+    fig.tight_layout(); fig.savefig(a.output/'development_tradeoff.png', dpi=160); plt.close(fig)
     best = min(valid, key=lambda row: row['validation_masked_mse'])
     report = f'''# MIP / Push-T 首轮真实GPU短训结果
 
@@ -77,7 +95,9 @@ def main():
 
 这是官方核心方法+本项目数据/正常器/窗口适配的3000步短训，不是论文完整复现或收敛证明。采用默认简化MIP loss/sampler成对版本；保留端点重复的全episode窗口，比作者只允许pad_after7的窗口包含更多末尾位置。未改变历史基线。
 
-与历史同3090/batch10开发参考Fast20/C8的4/10、平均0.908329、P95 211.300ms比较，当前MIP的质量是否有优势必须同时考虑成功和得分；不同日期资源/启动状态使延迟比只能是初步参考，未作同进程交替计时。低离线MSE和低NFE本身不能证明闭环改善。
+本轮另行复测冻结Fast20/C8：{reference['success_count']}/10、平均{reference['mean_score']:.6f}、P95 {reference['prediction_ms_all_calls']['p95']:.3f}ms、模型ms/实际控制步{reference['amortized_ms_per_executed_control']:.4f}、整组{reference['evaluation_wall_seconds']:.3f}秒。两者同卡/同batch/C/种子和冻结评估器，分别运行；共享资源及启动状态未强制一致，没有进行同进程交替计时。逐场景配对差异见paired_fast_dp.csv。
+
+本轮MIP速度更快但质量较差，没有形成对Fast DP的全面/Pareto支配；只凭小样本、低离线MSE或低NFE不能证明算法优化成功。
 
 本次预算到此停止，不根据10个已观察场景反复调参，也不自动开始另一轮长训。先检查逐场景轨迹，再决定是否值得增加预算或修正数据/训练协议。
 '''

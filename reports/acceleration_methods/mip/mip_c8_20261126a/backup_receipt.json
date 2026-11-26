@@ -1,0 +1,13 @@
+{
+  "status": "VERIFIED",
+  "checkpoint_sha256": "0d437ea26866296446625c49178d69d4e73ecdd257b0b2f1350e7603078ec940",
+  "checkpoint_step": 3000,
+  "original": "~/storage2/projects/FastRoboPolicyBench_20261123/runs/acceleration_methods/mip/mip_c8_20261126a/best.pt",
+  "backup": "~/storage/frpb_model_backups_20261126/mip_c8_20261126a/best.pt",
+  "backup_sha256": "0d437ea26866296446625c49178d69d4e73ecdd257b0b2f1350e7603078ec940",
+  "scope": "two laboratory storage volumes on same host; not independent offsite backup",
+  "local_full_checkpoint": "PARTIAL: slow SFTP download interrupted; legacy SCP stalled; .partial/chunk files are not valid checkpoints",
+  "local_videos_and_traces": "VERIFIED: complete and media SHA256 checked",
+  "training_source_commit": "255d1fb",
+  "actual_remote_head": "10cb2d39193e2f60c38984d21846b925151cf843"
+}

@@ -1,0 +1,186 @@
+{
+  "status": "VERIFIED",
+  "artifacts": [
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/backup_receipt.json",
+      "bytes": 853,
+      "sha256": "aaa37b0ce8a00acfd47fd7a66c5145975503cfa141a3d53476fec8a29ce07e55"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/benchmark_metrics.csv",
+      "bytes": 859,
+      "sha256": "b6a25ce4677a57254f504d23bc3dbc2d6e438d70414e886ef6ad32f2ac02937a"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/DDIM-2-C8/calls.csv",
+      "bytes": 1612,
+      "sha256": "e88f847e2bde22cd023b671846d1d49e328c9356c5e26d5de57377ab41d11baa"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/DDIM-2-C8/episodes.json",
+      "bytes": 49051,
+      "sha256": "0964e4da9713ee437d889f2a385d9f9ec9d8664880766377f2d49005bd9c52e7"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/DDIM-2-C8/summary.json",
+      "bytes": 1278,
+      "sha256": "3d101c63d41dcca326b451b4e2eace6780a97dd067bd078de4bfd1c15c885671"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/development_tradeoff.png",
+      "bytes": 41031,
+      "sha256": "28e47bfb4cbaac222e8718e26398c99bf794a66280c6f8231f1c41d0616dbb07"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/environment_freeze.txt",
+      "bytes": 1481,
+      "sha256": "2c3b6cde0272f992aaaa778c3ed6f43f57bdd88bbdad1415e99bc3374e99eb95"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/FastDP-20-C8/calls.csv",
+      "bytes": 1694,
+      "sha256": "cffbd26f608ca2282e228f54cc508ca7abd487b1b2883402927f2439142e2e9a"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/FastDP-20-C8/episodes.json",
+      "bytes": 60356,
+      "sha256": "5b2c66924e9f307917f3639d32e2fae2205c322f37c017450c6ac694be06078d"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/FastDP-20-C8/summary.json",
+      "bytes": 1296,
+      "sha256": "7173f62c25e5f805dff2f5f906f28a33a8a97644b389ccf4adf7646d3a6eccab"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/learning_rate.png",
+      "bytes": 41757,
+      "sha256": "2eed971fa59669824c2128d5eb79d76f94fd00eaf034aefeaee4871fd99829f3"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/local_tests.txt",
+      "bytes": 880,
+      "sha256": "3b838ceb2cddd13f980ead29ea08caca2fe2ad33e0d0d1b60cf190c8c49eb196"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/manifest.json",
+      "bytes": 4853,
+      "sha256": "771b79188e1a97cb010eb8182227564aec59b723d14dc77d1a802156e97b3943"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/measured_summary.json",
+      "bytes": 1756,
+      "sha256": "8b95c8c496c47fd2428bba1de94b4d4a769811009e7e1387226e38e9200da563"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/media_index_local.json",
+      "bytes": 2541,
+      "sha256": "1c1232a1ef0d1743a561626e8afd74333928d399038d3e333e9f8f101d549850"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/media_index_verified.json",
+      "bytes": 1992,
+      "sha256": "05b7810d2e7ce8036ad30d1d98f9c7434b345ba08dce6895fe76f920fdd76dc4"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/media_parity.json",
+      "bytes": 329,
+      "sha256": "3124f5bcf2d6f29a678ceab2175f8f71af1aa74d9e9426b20e241d853f08be8f"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/media_parity_numerical.json",
+      "bytes": 5317,
+      "sha256": "445b2e7092e424e076b86212cd912cda435aed5e61a2cbc21f47a09bdad50823"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/media_tests.txt",
+      "bytes": 284,
+      "sha256": "d9a0cea66109085b43f6b05802fc266cf67062118e8da783479fce4a69152fb9"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/MIP-2-C2/calls.csv",
+      "bytes": 6209,
+      "sha256": "b04fff651298122a39d675f2df6d30b7a9daa3841fd664cf56f7521182846aa0"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/MIP-2-C2/episodes.json",
+      "bytes": 69752,
+      "sha256": "0f0b9709a8935a88c95d69281e61d0668f7f94b747118c3742fe86e5ad111764"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/MIP-2-C2/summary.json",
+      "bytes": 1502,
+      "sha256": "a4a08f4ca0375fd538787187dec0d58b608be83efc3b567535715bd31ac9e23b"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/MIP-2-C8/calls.csv",
+      "bytes": 1617,
+      "sha256": "1779e7ebdd683408a8d6d0e81da798a20f12678e6719b1fe46af25877267afe2"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/MIP-2-C8/episodes.json",
+      "bytes": 74705,
+      "sha256": "c7a35f8e4740b755e3b2c4b1d0b8ea9d3f4911af3cbd07ec1a9278e2b60c21d3"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/MIP-2-C8/summary.json",
+      "bytes": 1495,
+      "sha256": "9e0c0400c7306229499694f1238ac0369a4a9bc16ee1837b0f7a674b1a8d0528"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/paired_fast_dp.csv",
+      "bytes": 796,
+      "sha256": "efee2e0e54787d56022b1f17649ee5a5199ec8a6a85e95fa930abbf405733268"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/per_scenario.csv",
+      "bytes": 628,
+      "sha256": "7765920a77dc46efab44e46e050c4dbbd1cc6e1faac850ee73a0afab9285c863"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/reproduce_commands.md",
+      "bytes": 3884,
+      "sha256": "8ced36738be3581b2b7a4e937bea05f9775532bbe4098a677127886307b7c659"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/result.md",
+      "bytes": 2638,
+      "sha256": "5a6751ab555e8de467d976a14558fe333da31e69ca117f3a5db318266c067bf3"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/train.jsonl",
+      "bytes": 22203,
+      "sha256": "b38474b0a417a3a8bd68ff6c049238ff5e20a4ebf5f3d87b303de75da3efcd3e"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/training_loss.png",
+      "bytes": 44094,
+      "sha256": "2ae98c7de24488fc108ef9dd81835dcc998cd5fa433f00ff3d692082291e5e1f"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/training_metrics.csv",
+      "bytes": 11470,
+      "sha256": "f27cb619585fded3ac1c45519835e5266dc77aae9e22c3e505f68d69f73c134a"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/trajectory_descriptors.csv",
+      "bytes": 1465,
+      "sha256": "29dc93953c308a4a68bb93477e33b64a88a6db0583a2720eab451ce335645ed0"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/validation.jsonl",
+      "bytes": 3544,
+      "sha256": "a554274c64aa05f0d7ccedf396b05f1a6cef65c5f8b1705a9ab335ae54471bce"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/validation_metrics.csv",
+      "bytes": 522,
+      "sha256": "249db61179cefdffb096322259066ceff0f41e3cfdfe3a203e29b5fcd53d47de"
+    },
+    {
+      "path": "reports/acceleration_methods/mip/mip_c8_20261126a/validation_mse.png",
+      "bytes": 48737,
+      "sha256": "f428aa77c9ca2c8c0a5a24b89b73de82541e8f2b8e0c70612ed2c9a9e9dcf1f7"
+    }
+  ],
+  "large_files": "server run and backup_receipt; media in local runs"
+}

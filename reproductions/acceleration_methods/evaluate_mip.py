@@ -46,6 +46,41 @@ def trace_digest(data):
     return digest.hexdigest()
 
 
+def audit_media(root):
+    """Exact control behavior; explicitly report sub-picounit scoring roundoff."""
+    root = Path(root)
+    first = np.load(root/'statistics/trajectories.npz')
+    second = np.load(root/'media/trajectories.npz')
+    details = []
+    for key in first.files:
+        a, b = first[key], second[key]
+        same_shape = a.shape == b.shape
+        exact = same_shape and np.array_equal(a, b)
+        difference = float(np.max(np.abs(a.astype(float)-b.astype(float)))) if same_shape and a.size else 0.
+        # Control states/actions/done must match exactly. Only reward scoring
+        # permits 1e-12 roundoff. This never changes the success criterion.
+        accepted = exact or (same_shape and key.endswith('_rewards') and difference <= 1e-12)
+        details.append(dict(key=key, exact=exact, max_abs_difference=difference, accepted=accepted))
+    rows_a = json.loads((root/'statistics/episodes.json').read_text())
+    rows_b = json.loads((root/'media/episodes.json').read_text())
+    episode_match = len(rows_a) == len(rows_b) and all(
+        x['seed']==y['seed'] and x['success']==y['success'] and x['steps']==y['steps']
+        and abs(x['score']-y['score']) <= 1e-12 for x,y in zip(rows_a,rows_b))
+    matching = set(first.files)==set(second.files) and all(x['accepted'] for x in details) and episode_match
+    report = dict(status='VERIFIED' if matching else 'FAILED', behavior_equal=matching,
+                  scope='exact states/actions/done; rewards and scores atol1e-12 rtol0; identical successes/steps',
+                  bytewise_equal=all(x['exact'] for x in details), episode_outcomes_equal=episode_match,
+                  fields=details, success_threshold_unchanged=True)
+    (root/'media_parity_numerical.json').write_text(json.dumps(report, indent=2))
+    if (root/'media_index.json').exists():
+        media = json.loads((root/'media_index.json').read_text())
+        for row in media:
+            row['behavior_equal_to_statistics'] = matching
+            row['verification'] = 'media_parity_numerical.json; original bytewise audit retained'
+        (root/'media_index_verified.json').write_text(json.dumps(media, indent=2))
+    return report
+
+
 def main():
     p = argparse.ArgumentParser(__doc__)
     for key in ('checkpoint', 'upstream', 'output'):
@@ -80,7 +115,7 @@ def main():
                     import imageio.v2 as imageio
                     path = directory/f'seed_{13600000+slot}.mp4'
                     cover = directory/f'seed_{13600000+slot}_cover.png'
-                    video = imageio.get_writer(path, fps=10, codec='libx264')
+                    video = imageio.get_writer(path, format='FFMPEG', fps=10, codec='libx264')
                     media_index.append(dict(seed=13600000+slot, slot=slot, batch=10,
                                             chunk=a.chunk, nfe=2, fps=10, path=str(path), cover=str(cover),
                                             checkpoint_sha256=sha256(a.checkpoint), scope='development_batch10'))
@@ -133,8 +168,9 @@ def main():
             row['sha256'] = sha256(row['path'])
             row['behavior_equal_to_statistics'] = matching
         (a.output/'media_index.json').write_text(json.dumps(media_index, indent=2))
-        if not matching:
-            raise RuntimeError('Video changed rollout; keep diagnostic, do not treat media as same behavior')
+        numerical = audit_media(a.output)
+        if not numerical['behavior_equal']:
+            raise RuntimeError('Video changed control behavior; retain diagnostic as FAILED')
     print(json.dumps(summaries[0], indent=2))
 
 

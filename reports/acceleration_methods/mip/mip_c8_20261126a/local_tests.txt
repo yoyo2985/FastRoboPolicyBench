@@ -1,0 +1,10 @@
+test_author_real_shapes_gradient_and_strict_reload (reproductions.tests.test_mip.MIPTests.test_author_real_shapes_gradient_and_strict_reload) ... skipped 'Set MIP_UPSTREAM for author core test'
+test_causal_alignment_and_boundary (reproductions.tests.test_mip.MIPTests.test_causal_alignment_and_boundary) ... ok
+test_normalization_history_chunk_and_reset (reproductions.tests.test_mip.MIPTests.test_normalization_history_chunk_and_reset) ... ok
+test_sampler_restores_exact_next_batches (reproductions.tests.test_mip.MIPTests.test_sampler_restores_exact_next_batches) ... ok
+test_roundoff_permitted_but_changed_action_or_success_rejected (reproductions.tests.test_mip_media.MediaParityTests.test_roundoff_permitted_but_changed_action_or_success_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.103s
+
+OK (skipped=1)
