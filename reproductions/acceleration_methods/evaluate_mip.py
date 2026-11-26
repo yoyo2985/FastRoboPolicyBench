@@ -14,8 +14,8 @@ from reproductions.evaluation.pusht import make_env, TimedPolicy, evaluate, seed
 
 
 class RecordedEnv:
-    def __init__(self, env, video=None):
-        self.env, self.video = env, video
+    def __init__(self, env, video=None, cover=None):
+        self.env, self.video, self.cover = env, video, cover
         self.states, self.actions, self.rewards, self.terminations = [], [], [], []
     def seed(self, seed):
         return self.env.seed(seed)
@@ -27,7 +27,11 @@ class RecordedEnv:
         self.states.append(np.asarray(obs).copy()); self.actions.append(np.asarray(action).copy())
         self.rewards.append(reward); self.terminations.append(done)
         if self.video is not None:
-            self.video.append_data(self.env.render(mode='rgb_array'))
+            frame = self.env.render(mode='rgb_array')
+            self.video.append_data(frame)
+            if len(self.actions) == 1 and self.cover is not None:
+                import imageio.v2 as imageio
+                imageio.imwrite(self.cover, frame)
         return obs, reward, done, info
     def close(self):
         self.env.close()
@@ -53,6 +57,7 @@ def main():
     torch.set_num_threads(4)
     device = torch.device('cuda')
     snapshots, summaries, media_index = [], [], []
+    video_slots = {0, 1, 2}
     for phase in ('statistics', 'media') if a.media else ('statistics',):
         directory = a.output/phase; directory.mkdir()
         seed_inference(42)
@@ -70,14 +75,16 @@ def main():
         try:
             for slot in range(10):
                 video = None
-                if phase == 'media' and slot < 3:
+                cover = None
+                if phase == 'media' and slot in video_slots:
                     import imageio.v2 as imageio
                     path = directory/f'seed_{13600000+slot}.mp4'
+                    cover = directory/f'seed_{13600000+slot}_cover.png'
                     video = imageio.get_writer(path, fps=10, codec='libx264')
                     media_index.append(dict(seed=13600000+slot, slot=slot, batch=10,
-                                            chunk=a.chunk, nfe=2, fps=10, path=str(path),
+                                            chunk=a.chunk, nfe=2, fps=10, path=str(path), cover=str(cover),
                                             checkpoint_sha256=sha256(a.checkpoint), scope='development_batch10'))
-                envs.append(RecordedEnv(make_env(), video))
+                envs.append(RecordedEnv(make_env(), video, cover))
             args = SimpleNamespace(task='pusht', method='mip', checkpoint=a.checkpoint,
                                    inference_seed=42, seed_start=13600000, episodes=10,
                                    rollout_batch=10, batch10=False, output=directory)
@@ -88,7 +95,9 @@ def main():
             np.savez_compressed(directory/'decisions.npz',
                                 observations=np.stack([x['observation'] for x in records]),
                                 plans=np.stack([x['plan'] for x in records]),
-                                actions=np.stack([x['actions'] for x in records]))
+                                actions=np.stack([x['actions'] for x in records]),
+                                control_times=np.arange(len(records))*a.chunk,
+                                episode_seeds=np.arange(13600000, 13600010))
             snapshots.append(trace_digest(data))
             summary = json.loads((directory/'summary.json').read_text())
             summary.update(online_teacher_calls=0, original_dp_unet_calls=0, nfe_per_decision=2,
@@ -98,6 +107,18 @@ def main():
                                a.checkpoint, map_location='cpu', weights_only=False)['step'])
             (directory/'summary.json').write_text(json.dumps(summary, indent=2))
             summaries.append(summary)
+            if phase == 'statistics':
+                rows = json.loads((directory/'episodes.json').read_text())
+                # Select media only after all quality statistics are saved.
+                # Preserve at least one success and one failure when present.
+                selected = [next((i for i,r in enumerate(rows) if r['success']), None),
+                            next((i for i,r in enumerate(rows) if not r['success']), None),
+                            min(range(len(rows)), key=lambda i: rows[i]['score'])]
+                video_slots = set(i for i in selected if i is not None)
+                for i in range(10):
+                    if len(video_slots) == 3:
+                        break
+                    video_slots.add(i)
         finally:
             for env in envs:
                 env.close()
