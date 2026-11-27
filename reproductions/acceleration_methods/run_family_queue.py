@@ -47,12 +47,15 @@ def main():
         code=execute(command,a.root/(method+'_train.log'))
         if code:
             row.update(status='FAILED',train_exit_code=code,ended=time.time());persist();continue
-        manifest=json.loads((output/'manifest.json').read_text())
+        try:
+            manifest=json.loads((output/'manifest.json').read_text())
+            if manifest['actual_updates']<100 or not (output/'best.pt').is_file():
+                raise ValueError('No validated checkpoint within the budget')
+        except Exception as error:
+            row.update(status='FAILED',reason=repr(error),ended=time.time());persist();continue
         row.update(status='EVALUATING',actual_updates=manifest['actual_updates'],
                    training_seconds=manifest['training_seconds'],best_sha256=digest(output/'best.pt'))
         persist()
-        if row['actual_updates']<100:
-            row.update(status='FAILED',reason='insufficient valid training');persist();continue
         calls={'mip':[2],'flow':[10,2],'psd':[1,2],'mf':[1,2]}[method]
         for index,nfe in enumerate(calls):
             evaluation=a.root/(method+'_c8_nfe'+str(nfe))

@@ -1,0 +1,9 @@
+{
+  "status": "VERIFIED",
+  "source_sha256": "051dd83fd6d32c56bb93a803bfcc6ff3a03636e166c6fe3f7b9890e18f8a1791",
+  "deployment_sha256": "aa02664916b56407779e22ffc3cf611b56f9d61876509258f79f82d80030f59d",
+  "bytes": 79545442,
+  "source_bytes": 317809306,
+  "checkpoint_step": 9000,
+  "scope": "EMA tensors unchanged; one real-state output exactly equal; full training source retained"
+}

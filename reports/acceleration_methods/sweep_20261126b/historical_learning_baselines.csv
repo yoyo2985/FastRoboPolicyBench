@@ -1,0 +1,7 @@
+method,status,success,episodes,mean_score,seed_start,seed_end,gpu,batch,source
+DP-100 historical,HISTORICAL_VERIFIED_NOT_CURRENT_ROSTER,31,50,0.9514405543710069,13100000,13100049,NVIDIA GeForce RTX 5060 Laptop GPU,10,runs\cps_repro\dp_pusht_holdout50_paired_20261120_a\summary.json
+BC-RNN C1,HISTORICAL_VERIFIED_NOT_CURRENT_ROSTER,0,50,0.2933654237033469,13100000,13100049,NVIDIA GeForce RTX 5060 Laptop GPU,10,runs\cps_repro\bc-rnn_pusht_holdout50_paired_20261120_a\summary.json
+BC-RNN C2,HISTORICAL_VERIFIED_NOT_CURRENT_ROSTER,0,50,0.17292750757013323,13100000,13100049,NVIDIA GeForce RTX 5060 Laptop GPU,10,runs\cps_repro\bc-rnn-c2_pusht_holdout50_paired_20261120_a\summary.json
+ACT C2,HISTORICAL_VERIFIED_NOT_CURRENT_ROSTER,0,50,0.24979049538101164,13100000,13100049,NVIDIA GeForce RTX 5060 Laptop GPU,10,runs\cps_repro\act_pusht_holdout50_paired_20261120_a\summary.json
+Streaming DP C8,HISTORICAL_VERIFIED_NOT_CURRENT_ROSTER,9,50,0.9159761865682833,13100000,13100049,NVIDIA GeForce RTX 5060 Laptop GPU,10,runs\cps_repro\sdp_pusht_holdout50_paired_20261120_a\summary.json
+Streaming DP C2,HISTORICAL_VERIFIED_NOT_CURRENT_ROSTER,16,50,0.8976671287199928,13100000,13100049,NVIDIA GeForce RTX 5060 Laptop GPU,10,runs\cps_repro\sdp-c2_pusht_holdout50_sdp_c2_20261120_a\summary.json

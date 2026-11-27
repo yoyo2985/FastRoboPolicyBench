@@ -1,0 +1,319 @@
+{
+  "status": "QUEUE_COMPLETE",
+  "pid": 1596351,
+  "started": 1795706537.452519,
+  "methods": [
+    {
+      "method": "mip",
+      "status": "COMPLETE",
+      "started": 1795706537.4566321,
+      "evaluations": [
+        {
+          "nfe": 2,
+          "exit_code": 0,
+          "output": "runs/acceleration_methods/sweep_20261126b/mip_c8_nfe2",
+          "command": [
+            "/home/zyzhong/storage2/frpb_mip_env_20261126/bin/python",
+            "-u",
+            "-m",
+            "reproductions.acceleration_methods.evaluate_roster",
+            "--model",
+            "family",
+            "--upstream",
+            "third_party/mip_20261126",
+            "--checkpoint",
+            "runs/acceleration_methods/sweep_20261126b/mip/best.pt",
+            "--output",
+            "runs/acceleration_methods/sweep_20261126b/mip_c8_nfe2",
+            "--nfe",
+            "2",
+            "--chunk",
+            "8",
+            "--media"
+          ]
+        }
+      ],
+      "train_command": [
+        "/home/zyzhong/storage2/frpb_mip_env_20261126/bin/python",
+        "-u",
+        "-m",
+        "reproductions.train.train_flow_family",
+        "--method",
+        "mip",
+        "--upstream",
+        "third_party/mip_20261126",
+        "--archive",
+        "datasets/cps_repro/pusht-official.zip",
+        "--teacher",
+        "checkpoints/cps_repro/pusht-train0-ema.ckpt",
+        "--output",
+        "runs/acceleration_methods/sweep_20261126b/mip",
+        "--steps",
+        "10000",
+        "--max-seconds",
+        "1800"
+      ],
+      "actual_updates": 10000,
+      "training_seconds": 732.5877699139528,
+      "best_sha256": "1d5135f4a271dd6bf3562b4af6a3ee26e750e3165d1ae507f4dd72b61a894c21",
+      "backup": {
+        "path": "/home/zyzhong/storage/frpb_model_backups_20261126/sweep_20261126b/mip/best.pt",
+        "sha256": "1d5135f4a271dd6bf3562b4af6a3ee26e750e3165d1ae507f4dd72b61a894c21",
+        "status": "VERIFIED"
+      },
+      "ended": 1795707386.0445468
+    },
+    {
+      "method": "flow",
+      "status": "COMPLETE",
+      "started": 1795707386.0584097,
+      "evaluations": [
+        {
+          "nfe": 10,
+          "exit_code": 0,
+          "output": "runs/acceleration_methods/sweep_20261126b/flow_c8_nfe10",
+          "command": [
+            "/home/zyzhong/storage2/frpb_mip_env_20261126/bin/python",
+            "-u",
+            "-m",
+            "reproductions.acceleration_methods.evaluate_roster",
+            "--model",
+            "family",
+            "--upstream",
+            "third_party/mip_20261126",
+            "--checkpoint",
+            "runs/acceleration_methods/sweep_20261126b/flow/best.pt",
+            "--output",
+            "runs/acceleration_methods/sweep_20261126b/flow_c8_nfe10",
+            "--nfe",
+            "10",
+            "--chunk",
+            "8",
+            "--media"
+          ]
+        },
+        {
+          "nfe": 2,
+          "exit_code": 0,
+          "output": "runs/acceleration_methods/sweep_20261126b/flow_c8_nfe2",
+          "command": [
+            "/home/zyzhong/storage2/frpb_mip_env_20261126/bin/python",
+            "-u",
+            "-m",
+            "reproductions.acceleration_methods.evaluate_roster",
+            "--model",
+            "family",
+            "--upstream",
+            "third_party/mip_20261126",
+            "--checkpoint",
+            "runs/acceleration_methods/sweep_20261126b/flow/best.pt",
+            "--output",
+            "runs/acceleration_methods/sweep_20261126b/flow_c8_nfe2",
+            "--nfe",
+            "2",
+            "--chunk",
+            "8"
+          ]
+        }
+      ],
+      "train_command": [
+        "/home/zyzhong/storage2/frpb_mip_env_20261126/bin/python",
+        "-u",
+        "-m",
+        "reproductions.train.train_flow_family",
+        "--method",
+        "flow",
+        "--upstream",
+        "third_party/mip_20261126",
+        "--archive",
+        "datasets/cps_repro/pusht-official.zip",
+        "--teacher",
+        "checkpoints/cps_repro/pusht-train0-ema.ckpt",
+        "--output",
+        "runs/acceleration_methods/sweep_20261126b/flow",
+        "--steps",
+        "10000",
+        "--max-seconds",
+        "1800"
+      ],
+      "actual_updates": 10000,
+      "training_seconds": 625.8075526680332,
+      "best_sha256": "051dd83fd6d32c56bb93a803bfcc6ff3a03636e166c6fe3f7b9890e18f8a1791",
+      "backup": {
+        "path": "/home/zyzhong/storage/frpb_model_backups_20261126/sweep_20261126b/flow/best.pt",
+        "sha256": "051dd83fd6d32c56bb93a803bfcc6ff3a03636e166c6fe3f7b9890e18f8a1791",
+        "status": "VERIFIED"
+      },
+      "ended": 1795708108.3551424
+    },
+    {
+      "method": "psd",
+      "status": "COMPLETE",
+      "started": 1795708108.3644812,
+      "evaluations": [
+        {
+          "nfe": 1,
+          "exit_code": 0,
+          "output": "runs/acceleration_methods/sweep_20261126b/psd_c8_nfe1",
+          "command": [
+            "/home/zyzhong/storage2/frpb_mip_env_20261126/bin/python",
+            "-u",
+            "-m",
+            "reproductions.acceleration_methods.evaluate_roster",
+            "--model",
+            "family",
+            "--upstream",
+            "third_party/mip_20261126",
+            "--checkpoint",
+            "runs/acceleration_methods/sweep_20261126b/psd/best.pt",
+            "--output",
+            "runs/acceleration_methods/sweep_20261126b/psd_c8_nfe1",
+            "--nfe",
+            "1",
+            "--chunk",
+            "8",
+            "--media"
+          ]
+        },
+        {
+          "nfe": 2,
+          "exit_code": 0,
+          "output": "runs/acceleration_methods/sweep_20261126b/psd_c8_nfe2",
+          "command": [
+            "/home/zyzhong/storage2/frpb_mip_env_20261126/bin/python",
+            "-u",
+            "-m",
+            "reproductions.acceleration_methods.evaluate_roster",
+            "--model",
+            "family",
+            "--upstream",
+            "third_party/mip_20261126",
+            "--checkpoint",
+            "runs/acceleration_methods/sweep_20261126b/psd/best.pt",
+            "--output",
+            "runs/acceleration_methods/sweep_20261126b/psd_c8_nfe2",
+            "--nfe",
+            "2",
+            "--chunk",
+            "8"
+          ]
+        }
+      ],
+      "train_command": [
+        "/home/zyzhong/storage2/frpb_mip_env_20261126/bin/python",
+        "-u",
+        "-m",
+        "reproductions.train.train_flow_family",
+        "--method",
+        "psd",
+        "--upstream",
+        "third_party/mip_20261126",
+        "--archive",
+        "datasets/cps_repro/pusht-official.zip",
+        "--teacher",
+        "checkpoints/cps_repro/pusht-train0-ema.ckpt",
+        "--output",
+        "runs/acceleration_methods/sweep_20261126b/psd",
+        "--steps",
+        "10000",
+        "--max-seconds",
+        "1800"
+      ],
+      "actual_updates": 10000,
+      "training_seconds": 1262.9829324070597,
+      "best_sha256": "238b18f30480e520d8ff8323013894eab3bd1003614d2a8f4b19188e3c6f1dec",
+      "backup": {
+        "path": "/home/zyzhong/storage/frpb_model_backups_20261126/sweep_20261126b/psd/best.pt",
+        "sha256": "238b18f30480e520d8ff8323013894eab3bd1003614d2a8f4b19188e3c6f1dec",
+        "status": "VERIFIED"
+      },
+      "ended": 1795709468.2540543
+    },
+    {
+      "method": "mf",
+      "status": "COMPLETE",
+      "started": 1795709468.2615502,
+      "evaluations": [
+        {
+          "nfe": 1,
+          "exit_code": 0,
+          "output": "runs/acceleration_methods/sweep_20261126b/mf_c8_nfe1",
+          "command": [
+            "/home/zyzhong/storage2/frpb_mip_env_20261126/bin/python",
+            "-u",
+            "-m",
+            "reproductions.acceleration_methods.evaluate_roster",
+            "--model",
+            "family",
+            "--upstream",
+            "third_party/mip_20261126",
+            "--checkpoint",
+            "runs/acceleration_methods/sweep_20261126b/mf/best.pt",
+            "--output",
+            "runs/acceleration_methods/sweep_20261126b/mf_c8_nfe1",
+            "--nfe",
+            "1",
+            "--chunk",
+            "8",
+            "--media"
+          ]
+        },
+        {
+          "nfe": 2,
+          "exit_code": 0,
+          "output": "runs/acceleration_methods/sweep_20261126b/mf_c8_nfe2",
+          "command": [
+            "/home/zyzhong/storage2/frpb_mip_env_20261126/bin/python",
+            "-u",
+            "-m",
+            "reproductions.acceleration_methods.evaluate_roster",
+            "--model",
+            "family",
+            "--upstream",
+            "third_party/mip_20261126",
+            "--checkpoint",
+            "runs/acceleration_methods/sweep_20261126b/mf/best.pt",
+            "--output",
+            "runs/acceleration_methods/sweep_20261126b/mf_c8_nfe2",
+            "--nfe",
+            "2",
+            "--chunk",
+            "8"
+          ]
+        }
+      ],
+      "train_command": [
+        "/home/zyzhong/storage2/frpb_mip_env_20261126/bin/python",
+        "-u",
+        "-m",
+        "reproductions.train.train_flow_family",
+        "--method",
+        "mf",
+        "--upstream",
+        "third_party/mip_20261126",
+        "--archive",
+        "datasets/cps_repro/pusht-official.zip",
+        "--teacher",
+        "checkpoints/cps_repro/pusht-train0-ema.ckpt",
+        "--output",
+        "runs/acceleration_methods/sweep_20261126b/mf",
+        "--steps",
+        "10000",
+        "--max-seconds",
+        "1800"
+      ],
+      "actual_updates": 5454,
+      "training_seconds": 1805.008106452995,
+      "best_sha256": "08ba707458b29fd7570236b02b62561115dfb05e7475660fd41ca20eb23f3c9f",
+      "backup": {
+        "path": "/home/zyzhong/storage/frpb_model_backups_20261126/sweep_20261126b/mf/best.pt",
+        "sha256": "08ba707458b29fd7570236b02b62561115dfb05e7475660fd41ca20eb23f3c9f",
+        "status": "VERIFIED"
+      },
+      "ended": 1795711372.6950157
+    }
+  ],
+  "budget": "four sequential models; each <=10000 updates or1800 training-loop seconds",
+  "source_sha256": "97e386526d349677c8ed68ef4c170863221a3728fe0d4def268910d345fe1fe1",
+  "ended": 1795711372.7315037
+}

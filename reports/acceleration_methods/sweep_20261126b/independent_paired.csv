@@ -1,0 +1,4 @@
+candidate,baseline,paired_scenes,success_difference,paired_wins,paired_losses,paired_ties,paired_bootstrap_95_low,paired_bootstrap_95_high,mean_score_difference,score_bootstrap_low,score_bootstrap_high,same_C
+flow10_c8,dp,50,-0.26,4,17,29,-0.42,-0.1,-0.11970211016872558,-0.2260259750380534,-0.015494027931855094,True
+flow10_c8,fast20_c8,50,-0.16,8,16,26,-0.34,0.02,-0.03599961694310902,-0.17069712583258945,0.09962724540419278,True
+flow10_c8,new12,50,-0.32,5,21,24,-0.5,-0.14,-0.13664667877014913,-0.25870135046686843,-0.014307604497181242,False

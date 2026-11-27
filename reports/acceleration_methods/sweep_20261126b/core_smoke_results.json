@@ -1,0 +1,52 @@
+[
+  {
+    "method": "mip",
+    "scope": "2 real windows, one gradient update; not trained policy",
+    "status": "VERIFIED",
+    "loss": 4.167293071746826,
+    "grad_norm": 172.33546447753906,
+    "checkpoint_reload": true,
+    "peak_cuda_allocated_bytes": 429389312,
+    "loss_components": {},
+    "seconds": 12.57542329095304
+  },
+  {
+    "method": "flow",
+    "scope": "2 real windows, one gradient update; not trained policy",
+    "status": "VERIFIED",
+    "loss": 0.22287015616893768,
+    "grad_norm": 3.197068214416504,
+    "checkpoint_reload": true,
+    "peak_cuda_allocated_bytes": 503901696,
+    "loss_components": {},
+    "seconds": 0.9134623180143535
+  },
+  {
+    "method": "psd",
+    "scope": "2 real windows, one gradient update; not trained policy",
+    "status": "VERIFIED",
+    "loss": 0.22287888824939728,
+    "grad_norm": 3.197021961212158,
+    "checkpoint_reload": true,
+    "peak_cuda_allocated_bytes": 509931008,
+    "loss_components": {
+      "flow_loss": 0.22287015616893768,
+      "psd_term": 8.729924957151525e-06
+    },
+    "seconds": 1.059802143019624
+  },
+  {
+    "method": "mf",
+    "scope": "2 real windows, one gradient update; not trained policy",
+    "status": "VERIFIED",
+    "loss": 0.4434564411640167,
+    "grad_norm": 6.385784149169922,
+    "checkpoint_reload": true,
+    "peak_cuda_allocated_bytes": 512290304,
+    "loss_components": {
+      "flow_loss": 0.22287015616893768,
+      "mf_term": 0.22058628499507904
+    },
+    "seconds": 2.086580115952529
+  }
+]

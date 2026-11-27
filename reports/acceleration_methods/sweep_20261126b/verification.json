@@ -1,0 +1,286 @@
+{
+  "status": "VERIFIED",
+  "independent_initial_observation_comparisons": [
+    {
+      "group": 0,
+      "method": "fast20_c8",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 0,
+      "method": "flow10_c8",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 0,
+      "method": "new12",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 1,
+      "method": "fast20_c8",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 1,
+      "method": "flow10_c8",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 1,
+      "method": "new12",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 2,
+      "method": "fast20_c8",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 2,
+      "method": "flow10_c8",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 2,
+      "method": "new12",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 3,
+      "method": "fast20_c8",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 3,
+      "method": "flow10_c8",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 3,
+      "method": "new12",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 4,
+      "method": "fast20_c8",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 4,
+      "method": "flow10_c8",
+      "initial_observations_exactly_equal": true
+    },
+    {
+      "group": 4,
+      "method": "new12",
+      "initial_observations_exactly_equal": true
+    }
+  ],
+  "registry_sha256": "2a3af41f719c5269991ff52ed2baba1c1810dc00380f57992ba81c5b373eac7b",
+  "source_checks": [
+    {
+      "method": "mip",
+      "path": "reproductions/train/train_flow_family.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "mip",
+      "path": "reproductions/adapters/mip_policy.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "mip",
+      "path": "reproductions/adapters/flow_family.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "mip",
+      "path": "reproductions/datasets/policy_windows.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "mip",
+      "path": "reproductions/datasets/step_windows.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "mip",
+      "path": "reproductions/datasets/episodes.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "flow",
+      "path": "reproductions/train/train_flow_family.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "flow",
+      "path": "reproductions/adapters/mip_policy.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "flow",
+      "path": "reproductions/adapters/flow_family.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "flow",
+      "path": "reproductions/datasets/policy_windows.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "flow",
+      "path": "reproductions/datasets/step_windows.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "flow",
+      "path": "reproductions/datasets/episodes.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "psd",
+      "path": "reproductions/train/train_flow_family.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "psd",
+      "path": "reproductions/adapters/mip_policy.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "psd",
+      "path": "reproductions/adapters/flow_family.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "psd",
+      "path": "reproductions/datasets/policy_windows.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "psd",
+      "path": "reproductions/datasets/step_windows.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "psd",
+      "path": "reproductions/datasets/episodes.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "mf",
+      "path": "reproductions/train/train_flow_family.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "mf",
+      "path": "reproductions/adapters/mip_policy.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "mf",
+      "path": "reproductions/adapters/flow_family.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "mf",
+      "path": "reproductions/datasets/policy_windows.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "mf",
+      "path": "reproductions/datasets/step_windows.py",
+      "content_matches_recorded_training_source": true
+    },
+    {
+      "method": "mf",
+      "path": "reproductions/datasets/episodes.py",
+      "content_matches_recorded_training_source": true
+    }
+  ],
+  "media_parities": [
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/flow_c8_nfe10/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/flow_c8_nfe10_gaussian_dev/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/mf_c8_nfe1/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/mip_c8_nfe2/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/psd_c8_nfe1/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/baselines/dp/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/baselines/fast20_c2/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/baselines/fast20_c8/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/baselines/mip3k/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/baselines/new12/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/baselines/rti/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/baselines/step4_3000/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/independent/dp/0/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/independent/fast20_c8/0/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/independent/flow10_c8/0/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    },
+    {
+      "path": "runs/acceleration_methods/sweep_20261126b/independent/new12/0/media_parity_numerical.json",
+      "status": "VERIFIED",
+      "bytewise_equal": false
+    }
+  ],
+  "caveat": "Exact initial observations, not a claim of serialized full physics-state replay; line-ending normalization accepted for source code only"
+}

@@ -1,0 +1,118 @@
+{
+  "status": "COMPLETE",
+  "jobs": [
+    {
+      "label": "baseline_dp",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/baseline_dp.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/baseline_dp",
+      "exit_code": 0
+    },
+    {
+      "label": "baseline_new12",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/baseline_new12.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/baseline_new12",
+      "exit_code": 0
+    },
+    {
+      "label": "baseline_fast20_c8",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/baseline_fast20_c8.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/baseline_fast20_c8",
+      "exit_code": 0
+    },
+    {
+      "label": "baseline_fast20_c2",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/baseline_fast20_c2.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/baseline_fast20_c2",
+      "exit_code": 0
+    },
+    {
+      "label": "baseline_step4_3000",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/baseline_step4_3000.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/baseline_step4_3000",
+      "exit_code": 0
+    },
+    {
+      "label": "baseline_rti",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/baseline_rti.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/baseline_rti",
+      "exit_code": 0
+    },
+    {
+      "label": "independent_dp_0",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/independent_dp_0.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/independent_dp_0",
+      "exit_code": 0
+    },
+    {
+      "label": "independent_dp_1",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/independent_dp_1.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/independent_dp_1",
+      "exit_code": 0
+    },
+    {
+      "label": "independent_dp_2",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/independent_dp_2.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/independent_dp_2",
+      "exit_code": 0
+    },
+    {
+      "label": "independent_dp_3",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/independent_dp_3.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/independent_dp_3",
+      "exit_code": 0
+    },
+    {
+      "label": "independent_dp_4",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/independent_dp_4.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/independent_dp_4",
+      "exit_code": 0
+    },
+    {
+      "label": "independent_fast20_c8_0",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/independent_fast20_c8_0.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/independent_fast20_c8_0",
+      "exit_code": 0
+    },
+    {
+      "label": "independent_fast20_c8_1",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/independent_fast20_c8_1.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/independent_fast20_c8_1",
+      "exit_code": 0
+    },
+    {
+      "label": "independent_fast20_c8_2",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/independent_fast20_c8_2.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/independent_fast20_c8_2",
+      "exit_code": 0
+    },
+    {
+      "label": "independent_fast20_c8_3",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/independent_fast20_c8_3.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/independent_fast20_c8_3",
+      "exit_code": 0
+    },
+    {
+      "label": "independent_fast20_c8_4",
+      "status": "COMPLETE",
+      "original_failure": "runs/acceleration_methods/sweep_20261126b/independent_fast20_c8_4.log",
+      "archived": "runs/acceleration_methods/sweep_20261126b/_failed_environment/independent_fast20_c8_4",
+      "exit_code": 0
+    }
+  ],
+  "ended": 1795744033.8040195
+}

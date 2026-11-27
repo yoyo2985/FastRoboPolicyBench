@@ -12,10 +12,33 @@ from reproductions.evaluation.pusht import make_env,TimedPolicy,evaluate,seed_in
 from reproductions.acceleration_methods.evaluate_mip import RecordedEnv,trace_digest,audit_media
 
 
+def network_parameters(policy):
+    modules=[getattr(policy,'flow',None),getattr(policy,'encoder',None)]
+    if hasattr(policy,'dp'):modules.append(policy.dp.model)
+    for name in ('net','adapter'):
+        modules.append(getattr(getattr(policy,'policy',None),name,None))
+    parameters={id(p):p for module in modules if module is not None for p in module.parameters()}
+    return sum(p.numel() for p in parameters.values())
+
+
+def evaluation_scope(output,seed):
+    for parent in Path(output).resolve().parents:
+        registry=parent/'independent_preregistration.json'
+        if registry.exists() and 'independent' in Path(output).resolve().relative_to(parent).parts:
+            registered=json.loads(registry.read_text())
+            if seed not in registered['group_seed_starts']:
+                raise ValueError('Independent seed not preregistered')
+            return 'independent_frozen_test',sha256(registry)
+    return 'observed_development_only',None
+
+
 def selected_policy(a,device):
     if a.model=='family':
         policy=load_family(a.checkpoint,a.upstream,device,a.chunk,a.nfe)
-        return policy,policy.config.loss_type+'-'+str(policy.config.num_steps)
+        if a.initialization=='gaussian':
+            if policy.config.loss_type=='mip':raise ValueError('MIP always uses zero initialization')
+            policy.config.sample_mode='stochastic'
+        return policy,policy.config.loss_type+'-'+str(policy.config.num_steps)+('-gaussian' if a.initialization=='gaussian' else '')
     if a.model=='mip3k':return load_mip(a.checkpoint,a.upstream,device,a.chunk),'mip3k'
     if a.model=='fast':
         from reproductions.adapters.fast_diffusion import load_fast_diffusion
@@ -25,20 +48,25 @@ def selected_policy(a,device):
         if not a.student:raise ValueError('STEP needs --student')
         return load_step(a.checkpoint,a.student,a.upstream,device,a.nfe or 4,a.chunk),'step'
     from reproductions.adapters.baselines import load_baseline
-    return load_baseline(a.checkpoint,device,'pusht',a.model,rollout_batch=10),a.model
+    policy=load_baseline(a.checkpoint,device,'pusht',a.model,rollout_batch=10)
+    # The frozen evaluate() expects the same metadata its original CLI adds.
+    policy.execution['parameter_count']=network_parameters(policy)
+    return policy,a.model
 
 
 def main():
     p = argparse.ArgumentParser(__doc__)
     for key in ('checkpoint', 'upstream', 'output'):
         p.add_argument('--'+key, type=Path, required=True)
-    p.add_argument('--chunk', type=int, choices=(2, 8), default=8)
+    p.add_argument('--chunk', type=int, choices=(1, 2, 8), default=8)
     p.add_argument('--media', action='store_true')
     p.add_argument('--model',choices=('family','mip3k','dp','fast','new12','step','rti'),default='family')
     p.add_argument('--nfe',type=int)
     p.add_argument('--student',type=Path)
+    p.add_argument('--initialization',choices=('zero','gaussian'),default='zero')
     p.add_argument('--seed-start',type=int,default=13600000)
     a = p.parse_args()
+    scope,registry_hash=evaluation_scope(a.output,a.seed_start)
     a.output.mkdir(parents=True, exist_ok=False)
     torch.set_num_threads(4)
     device = torch.device('cuda')
@@ -70,7 +98,7 @@ def main():
                     video = imageio.get_writer(path, format='FFMPEG', fps=10, codec='libx264')
                     media_index.append(dict(seed=a.seed_start+slot, slot=slot, batch=10,
                                             chunk=actual_chunk, nfe=a.nfe, fps=10, path=str(path), cover=str(cover),
-                                            checkpoint_sha256=sha256(a.checkpoint), scope='development_batch10'))
+                                            checkpoint_sha256=sha256(a.checkpoint), scope=scope+'_batch10'))
                 envs.append(RecordedEnv(make_env(), video, cover))
             args = SimpleNamespace(task='pusht', method=label, checkpoint=a.checkpoint,
                                    inference_seed=42, seed_start=a.seed_start, episodes=10,
@@ -96,9 +124,11 @@ def main():
                            nfe_per_decision=nfes[0] if len(set(nfes))==1 else None,
                            nfe_min=min(nfes),nfe_max=max(nfes),
                            encoder_forwards_per_decision=1 if independent else None,
-                           action_chunk=actual_chunk,scope='observed_development_only',
+                           action_chunk=actual_chunk,scope=scope,independent_registry_sha256=registry_hash,
                            video_enabled=phase=='media',trace_sha256=snapshots[-1],
                            policy_type=a.model,weight_sha256=sha256(weight_path))
+            summary['initialization']=a.initialization if a.model=='family' else 'frozen_original_protocol'
+            summary['parameter_count']=network_parameters(policy)
             (directory/'summary.json').write_text(json.dumps(summary, indent=2))
             summaries.append(summary)
             if phase == 'statistics':

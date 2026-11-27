@@ -2,7 +2,38 @@
 
 面向七个低维状态机器人仿真任务的策略复现与推理加速工程。Fast DP 使用少步 DDIM 生成动作计划，并按任务配置执行 4 或 8 步。仓库也保留 DP-100、原始 RTI、12 步计划复用控制器，以及锁定版本的 robomimic BC-RNN、LeRobot ACT 和 Streaming Diffusion Policy 的对照结果。原始实现见 [RTI-DP](https://github.com/RTI-DP/rti-dp) 与 [Diffusion Policy](https://github.com/real-stanford/diffusion_policy)。
 
-## 当前进展（2026-11-26）
+## 最新多模型结果（2026-11-27）
+
+**四种新模型已在实验室RTX3090完成真实训练、闭环评估并保存操作视频；尚未得到优于Fast DP的可靠质量—效率全面改进。** 本轮训练MIP、Flow Matching、PSD和Mean Flow，采用锁定作者框架的核心目标，部署时均不调用原DP教师；这些是新的动作生成机制，而非仅修改New12刷新周期。低维Flow Matching适配不等于完整复现点云版FlowPolicy。
+
+先在10个已观察开发场景比较15种配置，随后冻结Flow权重与NFE10/C8配置，在**50个新场景**与三个基线配对评估。统一RTX3090、eager、batch10，未修改成功标准。结果如下：
+
+| 方法 | 每轮执行C | 成功数 | 平均得分 | 决策P95 ms | 模型ms/控制步 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DP-100 | 8 | 27/50 | 0.8947 | 1029.94 | 15.651 |
+| Fast DP-20 | 8 | 22/50 | 0.8110 | 212.77 | 3.239 |
+| 新Flow-10 | 8 | 14/50 | 0.7750 | 112.15 | 1.576 |
+| New12 | 2 | 30/50 | 0.9116 | 1208.55 | 11.890 |
+
+Flow相对Fast DP成功率差为−16个百分点，配对bootstrap 95%区间为[−34,+2]个百分点；**不能宣称非劣或全面优化**。New12的C2反馈频率不同。决策延迟为整批同步计时，ms/控制步按实际执行动作摊分，均不是单环境延迟。模型更快不代表仿真整回合同倍加速。Fast DP在这组新场景也低于DP-100，不以历史结果替代本次结果。
+
+四个新模型分别训练10000、10000、10000、5454更新，合计约1.23训练循环GPU小时；MF因预定时间上限停止。部署选择各自验证最优checkpoint，而非假设最后一步最好。开发集MIP为4/10、Flow-10为5/10、PSD-1为0/10、MF-1为0/10；Flow开发优势没有在独立场景复现。独立测试后仅在旧开发集做一次随机初始化对照，为3/10，未追加独立测试或更换主评价指标。
+
+[完整训练、全部模型比较及决策](docs/acceleration_methods/20_multimodel_results_20261127.md) · [逐决策原始CSV](reports/acceleration_methods/sweep_20261126b/calls.csv) · [逐回合结果](reports/acceleration_methods/sweep_20261126b/episodes.csv) · [独立配对与置信区间](reports/acceleration_methods/sweep_20261126b/independent_paired.csv) · [训练成本](reports/acceleration_methods/sweep_20261126b/training_costs.csv) · [复现命令与权重位置](reports/acceleration_methods/sweep_20261126b/reproduce_commands.md)
+
+![50个新场景的速度—质量比较](reports/acceleration_methods/sweep_20261126b/independent_pareto.png)
+
+### 操作视频与素材
+
+[![11种主要配置同场景操作视频](docs/media/roster_13600000_20261127_final.png)](docs/media/roster_13600000_20261127_final.mp4)
+
+[下载/播放11配置对照视频](docs/media/roster_13600000_20261127_final.mp4) · [逐模型视频及来源索引](docs/media/individual_20261127/index.csv) · [历史BC-RNN、ACT、Streaming DP操作视频](docs/media/historical_bc_act_sdp_seed13000000.mp4)
+
+视频是机器人**仿真操作**，按控制时间10fps播放，不表示实际推理速度；主视频为已观察开发场景13600000、正式batch10中的同一场景，不能替代成功率统计。历史视频来自另一场景与旧协议，单独标注。原始轨迹、成功/失败视频及完整训练状态均保留；16组录制行为一致性核验通过。完整权重在实验室两块存储上校验备份，大型权重与数据不写入Git。
+
+下一步保留Fast DP作为现有实用参考，暂停继续盲目长训；如果进一步投入，应先针对可观测失败机制做单因素验证。CP、OneDP、点云FlowPolicy仍未完成可用策略复现，不用随机网络结果补表。以下保留早期审计和历史实验原始口径。
+
+## 前一阶段进展（2026-11-26，历史记录）
 
 **当前已验证的实用成果仍是 Fast DP；本轮没有新增方法证明相对 Fast DP 的稳健 Pareto 改进。** 当前分支 `opt/public-policy-acceleration` 保存四路线审计、官方模块功能测试及统一开发评估，承接 STEP 探索分支，未合并到 `main`。
 
