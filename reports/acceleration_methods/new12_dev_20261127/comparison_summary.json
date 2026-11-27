@@ -1,0 +1,126 @@
+{
+  "status": "VERIFIED",
+  "scope": "10 paired Push-T development scenes only; not an independent test",
+  "scene_seeds": [
+    28112700,
+    28112701,
+    28112702,
+    28112703,
+    28112704,
+    28112705,
+    28112706,
+    28112707,
+    28112708,
+    28112709
+  ],
+  "inference_seed": 42,
+  "device": "NVIDIA RTX 3090, eager, batch10",
+  "checkpoint_sha256": "8a8d19eda1185340d6f7983ff02eaba6e45a38222f82a34d53f0ab0e584459e2",
+  "methods": {
+    "dp100": {
+      "label": "DP-100/C8",
+      "success_count": 5,
+      "episodes": 10,
+      "success_wilson_95": [
+        0.236593090512564,
+        0.7634069094874361
+      ],
+      "mean_score": 0.949557477133574,
+      "decision_p50_ms": 1230.6860589887947,
+      "decision_p95_ms": 1262.6975932682399,
+      "decision_mean_ms": 1236.803058357174,
+      "model_ms_per_control": 19.230162118483065,
+      "batch_wall_seconds": 49.99908029194921,
+      "nfe_total": 3800,
+      "nfe_per_decision": 100,
+      "peak_gpu_memory_mib": 282.8486328125,
+      "trace_sha256": "6c0f579788f2736aa07724a187e7ca28bfade666f0c5cf6cc74d6142d79495fd"
+    },
+    "fast20_c2": {
+      "label": "Fast DP-20/C2",
+      "success_count": 1,
+      "episodes": 10,
+      "success_wilson_95": [
+        0.017876213095072896,
+        0.4041500267952385
+      ],
+      "mean_score": 0.9482097331833417,
+      "decision_p50_ms": 196.93939399439842,
+      "decision_p95_ms": 204.4658885570243,
+      "decision_mean_ms": 200.98076015788442,
+      "model_ms_per_control": 10.596525140134503,
+      "batch_wall_seconds": 33.032641862053424,
+      "nfe_total": 3000,
+      "nfe_per_decision": 20,
+      "peak_gpu_memory_mib": 282.8486328125,
+      "trace_sha256": "bffce8fe705b433c826330ea56198c6aa548335aef397df28967a87389d9c084"
+    },
+    "fast20_c8": {
+      "label": "Fast DP-20/C8",
+      "success_count": 6,
+      "episodes": 10,
+      "success_wilson_95": [
+        0.31267376973365824,
+        0.8318196702937638
+      ],
+      "mean_score": 0.9908335819178268,
+      "decision_p50_ms": 202.5681184604764,
+      "decision_p95_ms": 217.13102475041524,
+      "decision_mean_ms": 213.88449200343243,
+      "model_ms_per_control": 3.4279252197935186,
+      "batch_wall_seconds": 10.58403640508186,
+      "nfe_total": 760,
+      "nfe_per_decision": 20,
+      "peak_gpu_memory_mib": 282.8486328125,
+      "trace_sha256": "19bcb028843b1fbfa472f089187f427b4ced20959b6e40737fe86b2c4de14a15"
+    },
+    "new12": {
+      "label": "New12/C2",
+      "success_count": 7,
+      "episodes": 10,
+      "success_wilson_95": [
+        0.39677814746114537,
+        0.8922087325936989
+      ],
+      "mean_score": 0.9492248570557796,
+      "decision_p50_ms": 12.87676946958527,
+      "decision_p95_ms": 1013.673499802826,
+      "decision_mean_ms": 180.16317402245477,
+      "model_ms_per_control": 11.734466393125581,
+      "batch_wall_seconds": 29.38906830002088,
+      "nfe_total": 2625,
+      "nfe_per_decision": null,
+      "peak_gpu_memory_mib": 285.005859375,
+      "trace_sha256": "83f09fa0a25216203ad289a572615483f39057313d4a05db863883b741a818bd"
+    }
+  },
+  "paired_success_and_score_differences": {
+    "New12 vs DP-100/C8": {
+      "a_only_success": 4,
+      "b_only_success": 2,
+      "both_success": 3,
+      "neither_success": 1,
+      "mean_score_difference_a_minus_b": -0.00033262007779440996
+    },
+    "New12 vs Fast DP-20/C2": {
+      "a_only_success": 6,
+      "b_only_success": 0,
+      "both_success": 1,
+      "neither_success": 3,
+      "mean_score_difference_a_minus_b": 0.0010151238724379064
+    },
+    "New12 vs Fast DP-20/C8": {
+      "a_only_success": 4,
+      "b_only_success": 3,
+      "both_success": 3,
+      "neither_success": 0,
+      "mean_score_difference_a_minus_b": -0.041608724862047176
+    }
+  },
+  "interpretation_limits": [
+    "A 10-scene development cohort is too small for a non-inferiority claim.",
+    "C differs between C2 and C8; feedback frequency is a protocol factor.",
+    "Push-T success requires score exactly 1 under the unchanged evaluator threshold.",
+    "Decision latency is synchronized batch10 policy-call latency, not batch1 latency."
+  ]
+}

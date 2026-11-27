@@ -1,0 +1,113 @@
+{
+  "status": "VERIFIED",
+  "scope": "deterministic replay of recorded New12 development actions; no policy calls or independent test",
+  "source_trajectory_sha256": "0d3a086f4226af3ae4182fc3bf485e066bf0d3b1fdb96bfb21b5a0ae737614ca",
+  "seed_start": 28112700,
+  "seed_end": 28112709,
+  "episodes": 10,
+  "state_tolerance": 1e-09,
+  "reward_tolerance": 1e-12,
+  "numerically_matched_replay_count": 10,
+  "rows": [
+    {
+      "seed": 28112700,
+      "steps": 140,
+      "state_max_abs": 5.684341886080802e-14,
+      "state_bytewise_equal": false,
+      "reward_max_abs": 6.661338147750939e-16,
+      "done_equal": true,
+      "contact_count": 87,
+      "verified": true
+    },
+    {
+      "seed": 28112701,
+      "steps": 300,
+      "state_max_abs": 5.684341886080802e-14,
+      "state_bytewise_equal": false,
+      "reward_max_abs": 1.3322676295501878e-15,
+      "done_equal": true,
+      "contact_count": 86,
+      "verified": true
+    },
+    {
+      "seed": 28112702,
+      "steps": 207,
+      "state_max_abs": 5.684341886080802e-14,
+      "state_bytewise_equal": false,
+      "reward_max_abs": 6.661338147750939e-16,
+      "done_equal": true,
+      "contact_count": 84,
+      "verified": true
+    },
+    {
+      "seed": 28112703,
+      "steps": 213,
+      "state_max_abs": 5.684341886080802e-14,
+      "state_bytewise_equal": false,
+      "reward_max_abs": 1.4432899320127035e-15,
+      "done_equal": true,
+      "contact_count": 74,
+      "verified": true
+    },
+    {
+      "seed": 28112704,
+      "steps": 300,
+      "state_max_abs": 5.684341886080802e-14,
+      "state_bytewise_equal": false,
+      "reward_max_abs": 1.0547118733938987e-15,
+      "done_equal": true,
+      "contact_count": 298,
+      "verified": true
+    },
+    {
+      "seed": 28112705,
+      "steps": 254,
+      "state_max_abs": 5.684341886080802e-14,
+      "state_bytewise_equal": false,
+      "reward_max_abs": 1.3322676295501878e-15,
+      "done_equal": true,
+      "contact_count": 105,
+      "verified": true
+    },
+    {
+      "seed": 28112706,
+      "steps": 90,
+      "state_max_abs": 5.684341886080802e-14,
+      "state_bytewise_equal": false,
+      "reward_max_abs": 4.996003610813204e-16,
+      "done_equal": true,
+      "contact_count": 88,
+      "verified": true
+    },
+    {
+      "seed": 28112707,
+      "steps": 299,
+      "state_max_abs": 1.1368683772161603e-13,
+      "state_bytewise_equal": false,
+      "reward_max_abs": 1.7763568394002505e-15,
+      "done_equal": true,
+      "contact_count": 111,
+      "verified": true
+    },
+    {
+      "seed": 28112708,
+      "steps": 200,
+      "state_max_abs": 7.389644451905042e-13,
+      "state_bytewise_equal": false,
+      "reward_max_abs": 3.608224830031759e-15,
+      "done_equal": true,
+      "contact_count": 82,
+      "verified": true
+    },
+    {
+      "seed": 28112709,
+      "steps": 300,
+      "state_max_abs": 5.684341886080802e-14,
+      "state_bytewise_equal": false,
+      "reward_max_abs": 1.1102230246251565e-15,
+      "done_equal": true,
+      "contact_count": 76,
+      "verified": true
+    }
+  ]
+}

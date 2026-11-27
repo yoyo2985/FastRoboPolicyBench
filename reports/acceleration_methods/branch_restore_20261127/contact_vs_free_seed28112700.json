@@ -1,0 +1,51 @@
+{
+  "seed": 28112700,
+  "steps": 60,
+  "approach_steps": 3,
+  "contact_seen_during_approach": true,
+  "contact_seen_in_non_contact_branch_horizon": true,
+  "contact_count_at_snapshot": 0,
+  "settle_steps": 1,
+  "live_contact_branch": {
+    "snapshot_contact_points": 9,
+    "fresh_instance_replay": {
+      "obs_max_abs": 0.9110251328020809,
+      "reward_max_abs": 0.0,
+      "done_equal": true,
+      "contact_counts_equal": true,
+      "contact_max_abs": 0
+    },
+    "in_place_replay": {
+      "obs_max_abs": 2.1266652866825098,
+      "reward_max_abs": 0.0,
+      "done_equal": true,
+      "contact_counts_equal": true,
+      "contact_max_abs": 0
+    },
+    "status": "FAILED"
+  },
+  "contact_count_before": 0,
+  "branch_state_restore": {
+    "obs_max_abs": 0.0,
+    "reward_max_abs": 0.0,
+    "done_equal": true,
+    "contact_counts_equal": true,
+    "contact_max_abs": 0
+  },
+  "in_place_restore": {
+    "obs_max_abs": 0.33665479054491243,
+    "reward_max_abs": 0.0,
+    "done_equal": true,
+    "contact_counts_equal": true,
+    "contact_max_abs": 0
+  },
+  "pose_only_reset": {
+    "obs_max_abs": 44.05057172901655,
+    "reward_max_abs": 0.0,
+    "done_equal": true,
+    "contact_counts_equal": false,
+    "contact_max_abs": 1
+  },
+  "non_contact_snapshot_status": "VERIFIED",
+  "status": "PARTIAL"
+}

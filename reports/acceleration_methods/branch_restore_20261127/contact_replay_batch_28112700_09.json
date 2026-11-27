@@ -1,0 +1,514 @@
+{
+  "status": "FAILED",
+  "scope": "simulator branch replay only; previously observed development seeds; not a policy evaluation",
+  "seed_start": 28112700,
+  "seed_end": 28112709,
+  "episodes": 10,
+  "steps_per_branch": 60,
+  "free_snapshot_exact_count": 8,
+  "free_snapshot_contact_horizon_count": 10,
+  "live_contact_fresh_exact_count": 0,
+  "max_live_contact_observation_error": 28.680349373848628,
+  "episodes_detail": [
+    {
+      "seed": 28112700,
+      "steps": 60,
+      "approach_steps": 3,
+      "contact_seen_during_approach": true,
+      "contact_seen_in_non_contact_branch_horizon": true,
+      "contact_count_at_snapshot": 0,
+      "settle_steps": 1,
+      "live_contact_branch": {
+        "snapshot_contact_points": 9,
+        "fresh_instance_replay": {
+          "obs_max_abs": 0.9110251328020809,
+          "reward_max_abs": 0.0,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        },
+        "in_place_replay": {
+          "obs_max_abs": 2.1266652866825098,
+          "reward_max_abs": 0.0,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        }
+      },
+      "contact_count_before": 0,
+      "branch_state_restore": {
+        "obs_max_abs": 0.0,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "in_place_restore": {
+        "obs_max_abs": 0.33665479054491243,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "pose_only_reset": {
+        "obs_max_abs": 44.05057172901655,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "free_snapshot_exact": true,
+      "active_contact_fresh_exact": false
+    },
+    {
+      "seed": 28112701,
+      "steps": 60,
+      "approach_steps": 3,
+      "contact_seen_during_approach": true,
+      "contact_seen_in_non_contact_branch_horizon": true,
+      "contact_count_at_snapshot": 0,
+      "settle_steps": 2,
+      "live_contact_branch": {
+        "snapshot_contact_points": 12,
+        "fresh_instance_replay": {
+          "obs_max_abs": 0.05831146155639999,
+          "reward_max_abs": 0.0,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        },
+        "in_place_replay": {
+          "obs_max_abs": 13.237332240099363,
+          "reward_max_abs": 0.002757720151205398,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        }
+      },
+      "contact_count_before": 0,
+      "branch_state_restore": {
+        "obs_max_abs": 0.0,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "in_place_restore": {
+        "obs_max_abs": 20.386448075959393,
+        "reward_max_abs": 0.04447457124132416,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "pose_only_reset": {
+        "obs_max_abs": 116.85026224132332,
+        "reward_max_abs": 0.06164292777163442,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "free_snapshot_exact": true,
+      "active_contact_fresh_exact": false
+    },
+    {
+      "seed": 28112702,
+      "steps": 60,
+      "approach_steps": 2,
+      "contact_seen_during_approach": true,
+      "contact_seen_in_non_contact_branch_horizon": true,
+      "contact_count_at_snapshot": 0,
+      "settle_steps": 2,
+      "live_contact_branch": {
+        "snapshot_contact_points": 10,
+        "fresh_instance_replay": {
+          "obs_max_abs": 0.6205620436414563,
+          "reward_max_abs": 0.00021767442103737267,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        },
+        "in_place_replay": {
+          "obs_max_abs": 12.707026104351371,
+          "reward_max_abs": 0.09407384586751569,
+          "done_equal": true,
+          "contact_counts_equal": false,
+          "contact_max_abs": 1
+        }
+      },
+      "contact_count_before": 0,
+      "branch_state_restore": {
+        "obs_max_abs": 0.0,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "in_place_restore": {
+        "obs_max_abs": 17.562018393447772,
+        "reward_max_abs": 0.08383825500576993,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "pose_only_reset": {
+        "obs_max_abs": 115.72064546276391,
+        "reward_max_abs": 0.3217594461349701,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "free_snapshot_exact": true,
+      "active_contact_fresh_exact": false
+    },
+    {
+      "seed": 28112703,
+      "steps": 60,
+      "approach_steps": 3,
+      "contact_seen_during_approach": true,
+      "contact_seen_in_non_contact_branch_horizon": true,
+      "contact_count_at_snapshot": 0,
+      "settle_steps": 2,
+      "live_contact_branch": {
+        "snapshot_contact_points": 2,
+        "fresh_instance_replay": {
+          "obs_max_abs": 0.09735486845642072,
+          "reward_max_abs": 0.00010976960560873245,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        },
+        "in_place_replay": {
+          "obs_max_abs": 8.091605147667764,
+          "reward_max_abs": 0.03141124639993617,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        }
+      },
+      "contact_count_before": 0,
+      "branch_state_restore": {
+        "obs_max_abs": 0.0,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "in_place_restore": {
+        "obs_max_abs": 15.737470094508126,
+        "reward_max_abs": 0.047098342875357024,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "pose_only_reset": {
+        "obs_max_abs": 122.92016901534026,
+        "reward_max_abs": 0.05345425669617648,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "free_snapshot_exact": true,
+      "active_contact_fresh_exact": false
+    },
+    {
+      "seed": 28112704,
+      "steps": 60,
+      "approach_steps": 2,
+      "contact_seen_during_approach": true,
+      "contact_seen_in_non_contact_branch_horizon": true,
+      "contact_count_at_snapshot": 0,
+      "settle_steps": 2,
+      "live_contact_branch": {
+        "snapshot_contact_points": 6,
+        "fresh_instance_replay": {
+          "obs_max_abs": 0.13139042416369762,
+          "reward_max_abs": 0.0006560204882394283,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        },
+        "in_place_replay": {
+          "obs_max_abs": 9.334412280979222,
+          "reward_max_abs": 0.10306265955796168,
+          "done_equal": true,
+          "contact_counts_equal": false,
+          "contact_max_abs": 1
+        }
+      },
+      "contact_count_before": 0,
+      "branch_state_restore": {
+        "obs_max_abs": 0.0,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "in_place_restore": {
+        "obs_max_abs": 19.24731468402723,
+        "reward_max_abs": 0.082653454406025,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "pose_only_reset": {
+        "obs_max_abs": 126.61992717280646,
+        "reward_max_abs": 0.5333882387291895,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "free_snapshot_exact": true,
+      "active_contact_fresh_exact": false
+    },
+    {
+      "seed": 28112705,
+      "steps": 60,
+      "approach_steps": 3,
+      "contact_seen_during_approach": true,
+      "contact_seen_in_non_contact_branch_horizon": true,
+      "contact_count_at_snapshot": 0,
+      "settle_steps": 2,
+      "live_contact_branch": {
+        "snapshot_contact_points": 4,
+        "fresh_instance_replay": {
+          "obs_max_abs": 0.36588103607817857,
+          "reward_max_abs": 0.0,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        },
+        "in_place_replay": {
+          "obs_max_abs": 56.66521616673077,
+          "reward_max_abs": 0.0,
+          "done_equal": true,
+          "contact_counts_equal": false,
+          "contact_max_abs": 1
+        }
+      },
+      "contact_count_before": 0,
+      "branch_state_restore": {
+        "obs_max_abs": 0.0,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "in_place_restore": {
+        "obs_max_abs": 17.22790302276661,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "pose_only_reset": {
+        "obs_max_abs": 155.3487394382667,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "free_snapshot_exact": true,
+      "active_contact_fresh_exact": false
+    },
+    {
+      "seed": 28112706,
+      "steps": 60,
+      "approach_steps": 2,
+      "contact_seen_during_approach": true,
+      "contact_seen_in_non_contact_branch_horizon": true,
+      "contact_count_at_snapshot": 0,
+      "settle_steps": 3,
+      "live_contact_branch": {
+        "snapshot_contact_points": 7,
+        "fresh_instance_replay": {
+          "obs_max_abs": 1.637841019990418,
+          "reward_max_abs": 0.0011229496154390216,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        },
+        "in_place_replay": {
+          "obs_max_abs": 51.94636466444135,
+          "reward_max_abs": 0.20448529942092436,
+          "done_equal": true,
+          "contact_counts_equal": false,
+          "contact_max_abs": 1
+        }
+      },
+      "contact_count_before": 0,
+      "branch_state_restore": {
+        "obs_max_abs": 0.0,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "in_place_restore": {
+        "obs_max_abs": 5.540967242065278,
+        "reward_max_abs": 0.017084418678187427,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "pose_only_reset": {
+        "obs_max_abs": 13.1816822140498,
+        "reward_max_abs": 0.014885722161250045,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "free_snapshot_exact": true,
+      "active_contact_fresh_exact": false
+    },
+    {
+      "seed": 28112707,
+      "steps": 60,
+      "approach_steps": 2,
+      "contact_seen_during_approach": true,
+      "contact_seen_in_non_contact_branch_horizon": true,
+      "contact_count_at_snapshot": 0,
+      "settle_steps": 2,
+      "live_contact_branch": {
+        "snapshot_contact_points": 5,
+        "fresh_instance_replay": {
+          "obs_max_abs": 0.07780010948826543,
+          "reward_max_abs": 0.0,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        },
+        "in_place_replay": {
+          "obs_max_abs": 7.971865400998638,
+          "reward_max_abs": 0.0,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        }
+      },
+      "contact_count_before": 0,
+      "branch_state_restore": {
+        "obs_max_abs": 5.871148110083567,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "in_place_restore": {
+        "obs_max_abs": 18.449040780324836,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "pose_only_reset": {
+        "obs_max_abs": 82.70489410806505,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "free_snapshot_exact": false,
+      "active_contact_fresh_exact": false
+    },
+    {
+      "seed": 28112708,
+      "steps": 60,
+      "approach_steps": 3,
+      "contact_seen_during_approach": true,
+      "contact_seen_in_non_contact_branch_horizon": true,
+      "contact_count_at_snapshot": 0,
+      "settle_steps": 1,
+      "live_contact_branch": {
+        "snapshot_contact_points": 9,
+        "fresh_instance_replay": {
+          "obs_max_abs": 28.680349373848628,
+          "reward_max_abs": 0.0,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        },
+        "in_place_replay": {
+          "obs_max_abs": 34.3222777698366,
+          "reward_max_abs": 0.0,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        }
+      },
+      "contact_count_before": 0,
+      "branch_state_restore": {
+        "obs_max_abs": 0.0,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "in_place_restore": {
+        "obs_max_abs": 0.4444350866236846,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": true,
+        "contact_max_abs": 0
+      },
+      "pose_only_reset": {
+        "obs_max_abs": 36.54986559403585,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "free_snapshot_exact": true,
+      "active_contact_fresh_exact": false
+    },
+    {
+      "seed": 28112709,
+      "steps": 60,
+      "approach_steps": 2,
+      "contact_seen_during_approach": true,
+      "contact_seen_in_non_contact_branch_horizon": true,
+      "contact_count_at_snapshot": 10,
+      "settle_steps": 80,
+      "live_contact_branch": {
+        "snapshot_contact_points": 3,
+        "fresh_instance_replay": {
+          "obs_max_abs": 1.0681897903976676,
+          "reward_max_abs": 0.0,
+          "done_equal": true,
+          "contact_counts_equal": true,
+          "contact_max_abs": 0
+        },
+        "in_place_replay": {
+          "obs_max_abs": 8.288664631036397,
+          "reward_max_abs": 0.0,
+          "done_equal": true,
+          "contact_counts_equal": false,
+          "contact_max_abs": 1
+        }
+      },
+      "contact_count_before": 10,
+      "branch_state_restore": {
+        "obs_max_abs": 1.6373931801119852,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "in_place_restore": {
+        "obs_max_abs": 10.014432573668245,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 1
+      },
+      "pose_only_reset": {
+        "obs_max_abs": 86.10360416647696,
+        "reward_max_abs": 0.0,
+        "done_equal": true,
+        "contact_counts_equal": false,
+        "contact_max_abs": 3
+      },
+      "free_snapshot_exact": false,
+      "active_contact_fresh_exact": false
+    }
+  ]
+}
