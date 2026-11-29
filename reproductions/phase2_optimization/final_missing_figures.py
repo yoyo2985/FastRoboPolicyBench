@@ -67,7 +67,9 @@ def main():
   if 'independent' not in str(path).lower() and 'final' not in str(path).lower():continue
   rows=list(csv.DictReader(path.open(encoding='utf-8-sig')))
   if not rows or not all(k in rows[0] for k in ['candidate','success_difference','paired_ci_low','paired_ci_high']):continue
-  m=np.array([float(r['success_difference']) for r in rows]);lo=np.array([float(r['paired_ci_low']) for r in rows]);hi=np.array([float(r['paired_ci_high']) for r in rows]);fig,ax=plt.subplots(figsize=(9,5));ax.errorbar(range(len(rows)),m,yerr=[m-lo,hi-m],fmt='o');ax.axhline(-.05,color='red',ls='--');ax.set_xticks(range(len(rows)),[r['candidate'] for r in rows],rotation=20);ax.set(ylabel='Environment-cluster paired success difference (95% CI)',title='Frozen independent evidence only; noninferiority margin -5pp');save('independent_confidence',[path]);break
+  blocked=all(int(r.get('cluster_block_size',1))>1 and r.get('block_cluster_ci_low') is not None for r in rows)
+  lowkey,highkey=('block_cluster_ci_low','block_cluster_ci_high') if blocked else ('paired_ci_low','paired_ci_high')
+  m=np.array([float(r['success_difference']) for r in rows]);lo=np.array([float(r[lowkey]) for r in rows]);hi=np.array([float(r[highkey]) for r in rows]);fig,ax=plt.subplots(figsize=(9,5));ax.errorbar(range(len(rows)),m,yerr=[m-lo,hi-m],fmt='o');ax.axhline(-.05,color='red',ls='--');ax.set_xticks(range(len(rows)),[r['candidate'] for r in rows],rotation=20);ax.set(ylabel=('Batch-block' if blocked else 'Environment-cluster')+' paired success difference (95% CI)',title='Frozen independent evidence only; noninferiority margin -5pp');save('independent_confidence',[path]);break
  cross=[]
  for path in a.root.rglob('summary.json'):
   if not any('cross' in part.lower() for part in path.parts):continue

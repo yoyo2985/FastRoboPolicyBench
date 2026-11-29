@@ -69,7 +69,13 @@ def main():
   if any(count!=expected_counts.get(task,4 if task=='pusht' else 2) for task,count in counts.items()):raise ValueError('Final matrix candidate coverage differs from explicit/default budget')
   files=set(selection['source_files']+selection['asset_files'])
   if budget_path:files.add(budget_path)
+  protocol_path=selection.get('analysis_protocol_record')
+  if protocol_path:
+   if sha(protocol_path)!=selection.get('analysis_protocol_record_sha256'):raise ValueError('Analysis protocol record hash differs')
+   if read(protocol_path).get('status')!='PRETEST_ANALYSIS_AMENDMENT' or read(protocol_path).get('independent_test_opened') is not False:raise ValueError('Analysis protocol was not recorded before test')
+   files.add(protocol_path)
   result=dict(status='FROZEN',frozen_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),code_commit=a.code_commit,registry_path=str(a.registry),registry_sha256=sha(a.registry),selection_path=str(a.selection),selection_sha256=sha(a.selection),files={str(x):sha(x) for x in sorted(files)},jobs=jobs,expected_candidate_counts={task:expected_counts.get(task,4 if task=='pusht' else 2) for task in counts},budget_change_record=budget_path,noninferiority_margin=-.05,primary_metric='paired_success_rate_difference',bootstrap_unit='environment_cluster_retaining_inference_seeds')
+  if protocol_path:result.update(analysis_protocol_record=protocol_path,analysis_protocol_record_sha256=sha(protocol_path),analysis_protocol=read(protocol_path))
   write(a.output,result);print(sha(a.output));return
  if sha(a.manifest)!=a.manifest_sha256:raise ValueError('Frozen manifest changed')
  m=read(a.manifest)

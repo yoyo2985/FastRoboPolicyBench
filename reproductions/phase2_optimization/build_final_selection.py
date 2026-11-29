@@ -24,6 +24,8 @@ def main():
    jobs.append(dict(id=task+'_'+c['id']+'_infer'+str(inf),candidate_id=c['id'],task=task,inference_seed=inf,environment_seeds=seeds,argv=argv,candidate=c,precision='fp32',tf32_matmul=False if task=='pusht' else 'common_official_default',tf32_cudnn=False if task=='pusht' else 'common_official_default'))
  source=list(str(x) for x in Path('reproductions/phase2_optimization').glob('*.py'))+r['frozen_core_source_files']+r['upstream_source_files']
  value=dict(status='DEVELOPMENT_SELECTION_FINAL',review_path=str(a.review),source_files=sorted(set(source+[str(a.review)])),asset_files=sorted(set(assets)),jobs=jobs)
+ if r.get('analysis_protocol_record'):
+  value.update(analysis_protocol_record=r['analysis_protocol_record'],analysis_protocol_record_sha256=r['analysis_protocol_record_sha256'])
  if a.scope=='pusht' and len(candidates)==5:value.update(expected_candidate_counts=dict(pusht=5),budget_change_record=r['budget_change_record'],budget_change_record_sha256=r['budget_change_record_sha256'])
  with a.output.open('x',encoding='utf-8') as f:json.dump(value,f,indent=2)
  print(json.dumps(dict(jobs=len(jobs),episodes=sum(len(j['environment_seeds']) for j in jobs))))

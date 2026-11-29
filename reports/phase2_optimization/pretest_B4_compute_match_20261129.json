@@ -1,0 +1,30 @@
+{
+  "status": "PRETEST_COMPUTE_MATCHED_DEVELOPMENT_CONTROL",
+  "independent_test_opened": false,
+  "source_configuration": "AFDP state low6 high20 threshold.06 chunk-plan C2/8",
+  "source_batch_nfe": 4272.0,
+  "source_group_control_ticks": 1200,
+  "source_nfe_per_group_control_tick": 3.56,
+  "control": {
+    "policy": "fast",
+    "nfe": 14,
+    "chunk": 4,
+    "batch": 10,
+    "episodes": 40,
+    "seed_start": 28112800,
+    "inference_seed": 42,
+    "precision": "fp32",
+    "tf32_matmul": false,
+    "tf32_cudnn": false
+  },
+  "rounding": "nearest integer NFE at standard fixed C4; network evaluations matched approximately, actual wall time still measured",
+  "expected_fixed_calls": 300,
+  "expected_fixed_batch_nfe": 4200,
+  "expected_relative_nfe_budget_difference": -0.016853932584269704,
+  "source_sha256": {
+    "reports\\phase2_optimization\\live_snapshot_20261129d\\runs\\phase2_optimization\\b4_full_20261128a\\plan_.06\\summary.json": "65f6919c0088fa69ae38b4b56bbf101869fbd8600637c00a4cbf4e67167ff181",
+    "reports\\phase2_optimization\\live_snapshot_20261129d\\runs\\phase2_optimization\\b4_full_20261128a\\plan_.06\\calls.csv": "2535bbaff51f4084953707cffe39112d86a73e73b3a4e37779c07de9e27481d0",
+    "reports\\phase2_optimization\\live_snapshot_20261129d\\runs\\phase2_optimization\\b4_full_20261128a\\plan_.06\\episodes.json": "e061b1b41d1b47c10464f50cdbd829cdea287550c7e1e86f442d704183562b2d"
+  },
+  "scope": "DEVELOPMENT_ONLY; no independent test based selection"
+}

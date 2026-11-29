@@ -1,0 +1,23 @@
+{
+  "status": "PRETEST_ANALYSIS_AMENDMENT",
+  "independent_test_opened": false,
+  "reason": "AFDP state and plan gates use batch maxima, coupling the outcomes of the ten environments evaluated together. An environment-only bootstrap can understate uncertainty for this controller.",
+  "primary_metric_unchanged": "paired success-rate difference",
+  "noninferiority_margin_unchanged": -0.05,
+  "environment_bootstrap_retained": true,
+  "pushT_additional_mandatory_guard": {
+    "unit": "actual contiguous evaluation batch of ten environment seeds, retaining both inference seeds and all paired methods",
+    "environment_seeds_per_block": 10,
+    "registered_environment_count": 100,
+    "independent_blocks": 10,
+    "inference_seeds": [42, 123],
+    "bootstrap_repetitions": 20000,
+    "decision_rule": "Both environment-cluster and batch-block success-difference 95% lower bounds must be at least -0.05. Otherwise do not claim noninferiority."
+  },
+  "cross_task_guard": {
+    "environment_seeds_per_block": 1,
+    "reason": "Both frozen cross-task methods have fixed NFE and fixed chunk without batch-shared adaptive gates."
+  },
+  "boundary_limitation": "If every observed paired difference is zero, an empirical bootstrap interval degenerates. Report that fact explicitly; a zero-width empirical interval does not establish absence of rare population failures.",
+  "selection_changes": "No changes to candidates, weights, task scoring, test scenes or inference seeds. The excluded trained student remains excluded."
+}

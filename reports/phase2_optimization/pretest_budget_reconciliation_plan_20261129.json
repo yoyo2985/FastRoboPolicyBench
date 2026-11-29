@@ -1,0 +1,47 @@
+{
+  "status": "PRETEST_PLANNED_ALLOCATION_NOT_FINAL_ACTUAL_COUNT",
+  "original_phase2_plan_full_episodes": 5920,
+  "independent_test_opened": false,
+  "current_verified_snapshot_full_episodes": 3948,
+  "current_snapshot": "live_snapshot_20261129d",
+  "planned_full_episode_caps_if_remaining_jobs_complete": {
+    "Stage0": 20,
+    "B1": 660,
+    "B2": 320,
+    "B3": 600,
+    "B4": 760,
+    "C1": 340,
+    "C2": 180,
+    "C3": 80,
+    "D1": 320,
+    "D2": 420,
+    "D3": 368,
+    "E": 0,
+    "F": 1200
+  },
+  "planned_full_episode_total": 5268,
+  "uncommitted_full_episode_reserve": 652,
+  "pending_regular_development_episodes": {
+    "native_cross_task_failed_job_retries": 60,
+    "correct_actual_async_age_telemetry": 20,
+    "joint_controller_compute_matched_fixed_C4_NFE14": 40
+  },
+  "separate_non_episode_work": {
+    "E_initial_truncated_branches": 120,
+    "E_extended_full_tail_replay_branches_maximum": 480,
+    "C3_short_teacher_quality_branches": 80,
+    "D1_pure_inference_cases": 16,
+    "media_replays": "excluded from full episode counts"
+  },
+  "reasons": {
+    "B1": "Add dependency-matched solver screening and four-task development; retain numerical failures.",
+    "B3_B4": "Spend on fixed-budget, fixed-chunk and approximately total-compute-matched controls rather than interpreting adaptive point estimates alone.",
+    "C1": "Two real 10000-update training variants failed development improvement; stop multi-seed expansion.",
+    "C2": "Run real 20-to10-to5 training, qualified-stage seed replications and exact-grid common-backend controls. The ten-step student fails the pretest FP32 gate, so the conditional F1400 extension does not trigger.",
+    "C3": "All three student-state mixing ratios underperform their matched continuation baseline in the development success count; stop broad expansion and audit label quality.",
+    "D2": "Additional fair feedback-frequency and true-age telemetry checks.",
+    "D3": "Use actual32 episodes for batch32, adding48 over the nominal320.",
+    "E": "Do not count privileged replay branches as full episodes. Additional scoring work depends on the prespecified full-tail short-proxy gate; remaining budget stays reserved until that result is reviewed."
+  },
+  "final_count_rule": "Replace planned counts with a fresh unique-source DONE summary/episodes/calls census after all experiments. Never fill an unused budget with meaningless repetition or diagnostic branches."
+}
