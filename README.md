@@ -2,6 +2,16 @@
 
 面向七个低维状态机器人仿真任务的策略复现与推理加速工程。Fast DP 使用少步 DDIM 生成动作计划，并按任务配置执行 4 或 8 步。仓库也保留 DP-100、原始 RTI、12 步计划复用控制器，以及锁定版本的 robomimic BC-RNN、LeRobot ACT 和 Streaming Diffusion Policy 的对照结果。原始实现见 [RTI-DP](https://github.com/RTI-DP/rti-dp) 与 [Diffusion Policy](https://github.com/real-stanford/diffusion_policy)。
 
+## 第二阶段进展（2026-11-29，进行中）
+
+RTX3090原始快照已核对217个完成运行、3748个新增完整闭环回合，包含真实训练、采样/自适应消融、GPU与异步对照。另有特权仿真分支和录像，单独记录，不计完整回合。跨任务及最终开发补充仍在串行执行，独立测试尚未开始，尚不更改默认策略。方法、失败与版本边界见[进度与来源](docs/phase2_optimization/04_progress_tracker.md)和[复现入口](docs/phase2_optimization/08_reproduction_and_artifacts.md)。
+
+### 早期开发筛选记录（2026-11-28）
+
+**DEVELOPMENT_ONLY：已在RTX3090完成260个新增闭环回合，尚无独立测试或新优势结论。** 包括20回合基线核验与240回合采样器开发实验。原始DPM-Solver++适配六种NFE均0/10；有界投影消融改善均分，但未达到同场景DDIM成功数。20个开发环境×2个推理种子汇总，DDIM6/10/20分别17/40、26/40、19/40；DDIM10相对20的环境聚类配对bootstrap差为+17.5个百分点、95%区间[0,+35]个百分点，仅为开发观察，仍需独立场景验证。当前默认配置不变。
+
+[第二阶段进度](docs/phase2_optimization/04_progress_tracker.md) · [采样器实验与兼容性](docs/phase2_optimization/B1_high_order_solvers.md) · [原始结果](reports/phase2_optimization/)
+
 ## 最新多模型结果（2026-11-27）
 
 **四种新模型已在实验室RTX3090完成真实训练、闭环评估并保存操作视频；尚未得到优于Fast DP的可靠质量—效率全面改进。** 本轮训练MIP、Flow Matching、PSD和Mean Flow，采用锁定作者框架的核心目标，部署时均不调用原DP教师；这些是新的动作生成机制，而非仅修改New12刷新周期。低维Flow Matching适配不等于完整复现点云版FlowPolicy。

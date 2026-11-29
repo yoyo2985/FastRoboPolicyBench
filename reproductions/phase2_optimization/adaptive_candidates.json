@@ -1,0 +1,8 @@
+{
+  "status": "DEVELOPMENT_SELECTED_NOT_FROZEN",
+  "candidates": [
+    {"candidate_id":"adaptive_plan006", "policy":"fast", "mode":"state", "chunk_mode":"plan", "nfe":20,"low":6,"chunk":8,"threshold":0.06,"precision":"fp32","tf32_matmul":false,"tf32_cudnn":false,"graph":false,"compile":false},
+    {"candidate_id":"earlyexit010", "policy":"fast", "mode":"earlyexit", "chunk_mode":"fixed", "nfe":20,"low":6,"chunk":8,"threshold":0.10,"precision":"fp32","tf32_matmul":false,"tf32_cudnn":false,"graph":false,"compile":false}
+  ],
+  "source_provenance": "Freeze actual SHA256 of adaptive.py and runner.py plus checkpoint in final candidate manifest; this file alone is not a source freeze."
+}

@@ -1,0 +1,34 @@
+{
+  "status": "PRESERVED_DEPLOYED_VARIANTS",
+  "scope": "Four pre-existing differences; local original and remote runtime originals preserved",
+  "records": [
+    {
+      "runtime_path": "reproductions/acceleration_methods/run_family_queue.py",
+      "preserved_copy": "reproductions/phase2_optimization/deployed_core_20261129/reproductions/acceleration_methods/run_family_queue.py",
+      "deployed_sha256": "97e386526d349677c8ed68ef4c170863221a3728fe0d4def268910d345fe1fe1",
+      "local_original_sha256": "7f87809dbc55e0c10fc1d6234f3c9583d72a8f82f8c0ed4214488ade76ada9af",
+      "local_original_changed": false
+    },
+    {
+      "runtime_path": "reproductions/datasets/step_windows.py",
+      "preserved_copy": "reproductions/phase2_optimization/deployed_core_20261129/reproductions/datasets/step_windows.py",
+      "deployed_sha256": "6300ee6138f9db205b02f393a462f80b3cd36d7c657f8a9d12585b18bd4493e3",
+      "local_original_sha256": "b2e9a688d65a88883e8d22900d9b606dd08d8f3d817a8f8af0c56dd4c1ef1ec5",
+      "local_original_changed": false
+    },
+    {
+      "runtime_path": "reproductions/optimization/evaluate_student.py",
+      "preserved_copy": "reproductions/phase2_optimization/deployed_core_20261129/reproductions/optimization/evaluate_student.py",
+      "deployed_sha256": "b9cfe1e00a337773c62ed94d27363dd2fdc1b525d0eddd39cee082bbe5d2b564",
+      "local_original_sha256": "86a92158c336625adeef9d107a9db12eb98eaf41df75aba8323543e2e8e69d55",
+      "local_original_changed": false
+    },
+    {
+      "runtime_path": "reproductions/optimization/step_policy.py",
+      "preserved_copy": "reproductions/phase2_optimization/deployed_core_20261129/reproductions/optimization/step_policy.py",
+      "deployed_sha256": "b5f5d10bf4b67023a751472508ddcc4362671ea163d7e0416273475bf93137e7",
+      "local_original_sha256": "2d9b7e29aa4b2ce119881a2187372de9a4ae568406c2ef9f98460202730bd8eb",
+      "local_original_changed": false
+    }
+  ]
+}
