@@ -1,0 +1,17 @@
+policy,batch,episodes,executed_environment_steps,evaluation_wall_seconds,environment_steps_per_second,peak_allocated_MiB,batch_decision_p95_ms,source
+flow,1,20,5423,69.47697901702486,78.05463157330331,118.8896484375,95.96848152577877,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_flow_batch1_retry_20261128a\summary.json
+adaptive,1,20,4902,76.77412279788405,63.84963867193938,294.00244140625,125.63169398345053,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\adaptive_batch1\summary.json
+adaptive,10,20,4123,11.467748043127358,359.53004761653455,261.7021484375,94.58086075028405,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\adaptive_batch10\summary.json
+adaptive,32,32,7421,11.683467310853302,635.1710329266978,263.95849609375,94.06229625456035,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\adaptive_batch32\summary.json
+adaptive,4,20,5270,27.46274617011659,191.89632265306798,261.14599609375,116.47145537426695,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\adaptive_batch4\summary.json
+dp,1,20,4823,589.6859386749566,8.178929975568753,294.00244140625,980.9066230780445,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\dp_batch1\summary.json
+dp,10,20,4958,72.1191518609412,68.74734203141938,261.7021484375,900.7571947295219,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\dp_batch10\summary.json
+dp,32,32,7238,42.08625435899012,171.98014197844333,263.95849609375,928.8750086911023,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\dp_batch32\summary.json
+dp,4,20,4541,166.5290275788866,27.26851928471677,261.14599609375,912.8941048169509,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\dp_batch4\summary.json
+fast,1,20,4665,114.60839481791481,40.70382459689418,294.00244140625,192.6900457125157,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\fast_batch1\summary.json
+fast,10,20,5005,19.14579042396508,261.4151669463155,261.7021484375,189.93120471714064,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\fast_batch10\summary.json
+fast,32,32,7905,15.493257500929758,510.22194651612915,263.95849609375,200.4777547670528,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\fast_batch32\summary.json
+fast,4,20,4921,38.98988187382929,126.21223157136733,261.14599609375,183.4068323718384,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\fast_batch4\summary.json
+flow,10,20,5458,12.838587018894032,425.12466457310927,241.51904296875,94.75036629009992,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\flow_batch10\summary.json
+flow,32,32,8724,12.991810980020091,671.4999174030862,267.759765625,94.41541915293783,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\flow_batch32\summary.json
+flow,4,20,5458,23.22767795016989,234.97828804536528,234.81591796875,92.96586153795941,reports\phase2_optimization\live_snapshot_20261129d\runs\phase2_optimization\d3_full_20261128a\flow_batch4\summary.json

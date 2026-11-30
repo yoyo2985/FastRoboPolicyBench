@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "stage": 10,
+      "extra_training_loop_seconds": 0,
+      "p95_ms": 94.65672553051263,
+      "successes": 11,
+      "episodes": 20,
+      "p95_reduction_percent": 0.0
+    },
+    {
+      "stage": 10,
+      "extra_training_loop_seconds": 232.33993254508823,
+      "p95_ms": 99.97107711387798,
+      "successes": 6,
+      "episodes": 20,
+      "p95_reduction_percent": -5.614341245781063
+    },
+    {
+      "stage": 5,
+      "extra_training_loop_seconds": 0,
+      "p95_ms": 50.53858854807913,
+      "successes": 6,
+      "episodes": 20,
+      "p95_reduction_percent": 0.0
+    },
+    {
+      "stage": 5,
+      "extra_training_loop_seconds": 446.99353842507116,
+      "p95_ms": 47.53826267551631,
+      "successes": 4,
+      "episodes": 20,
+      "p95_reduction_percent": 5.936702940780614
+    }
+  ],
+  "scope": "development only; no frozen-test results mixed; no significance or deployment break-even claim",
+  "sources": {
+    "reports\\phase2_optimization\\c_training_20261128b\\training_costs.json": "44ae7b3194bb2c10fbb00391233abda89445a6d32677359341c05efb6709fba1",
+    "reports\\phase2_optimization\\C2_grid_ablation_20261129a\\original_grid_reference10\\summary.json": "248265bdfce1862c093f1b379b5bce8d61e8c02a68098958d57706c5ab3907f4",
+    "reports\\phase2_optimization\\C2_grid_ablation_20261129a\\student10\\summary.json": "f9d405233aa019d8ec46f94e98a9902d5af3e2b1b0e76fc7df51fe735395c7ef",
+    "reports\\phase2_optimization\\C2_grid_ablation_20261129a\\original_grid_reference5\\summary.json": "615f853a97aa8bfa95ff3d3b07c25a5831eaeb0adaf630539923a1e04c51059c",
+    "reports\\phase2_optimization\\C2_grid_ablation_20261129a\\student5\\summary.json": "80d653eb456b525f6b425f0659bf5a8edff0a97179eb88d9b4070f2eabacf338"
+  }
+}
