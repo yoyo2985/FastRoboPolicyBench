@@ -1,0 +1,9 @@
+# BlockPush初始状态修复诊断
+
+原F归档SHA256为7a3c31ce62e8a8f994199e76f32dd93a9df142035b9b48cf9bc07797b34dc8b0。四任务各50场景比较仅BlockPush seed39113012第5维和39113031第2维不同，绝对差均2.384185791015625e-7。原结果不改、不放宽容差。
+
+cpu_reset_probe.py包含原始6次reset复现与预注册39113000–39113049全50seed两组不同历史的fresh环境验证；不加载模型、GPU。fresh函数保存/恢复NumPy和Python RNG。当前探针不导入torch；生产wrapper如果已导入torch，应在构造/seed/reset周围额外保存并恢复torch CPU及所有已初始化CUDA设备RNG，避免构造环境污染策略推理流；不可为此额外初始化CUDA。关闭旧环境后才构造新对象，每seed独立，不能只重建整个batch后继续复用。控制执行、权重、NFE、C、后端不变；构造、关闭及reset计入评估墙钟。
+
+定位到官方reset使用restoreState后重置物体并step_simulation_to_stabilize，单纯重复reset已可漂移，非必须执行不同策略动作才触发。底层具体接触/浮点机制尚未证明，不将warmstart假设写为既定事实。
+
+授权修复重跑严格为BlockPush inference42，两候选各50回合共100，不新增推理种子、不调参；冻结源码不改，使用新reports包装与新输出目录，保留原F结果。其他三个任务50seed逐元素一致。

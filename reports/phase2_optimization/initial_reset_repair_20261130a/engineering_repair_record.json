@@ -1,0 +1,32 @@
+{
+  "status": "ENGINEERING_RESET_REPAIR_BEFORE_REEVALUATION",
+  "recorded_utc": "2026-11-30T08:41:16.713019+00:00",
+  "original_cross_manifest_sha256": "2b3ae96582abb79e6e2e801e4d1f446217021aca83372f0c6f21d6935c1d049b",
+  "original_failed_result_archive_sha256": "7a3c31ce62e8a8f994199e76f32dd93a9df142035b9b48cf9bc07797b34dc8b0",
+  "reason": "BlockPush reused native environment reset does not preserve exact initial observations; repeated idle reset reproduces actual float32 difference",
+  "affected_task": "blockpush",
+  "affected_original_jobs": [
+    "blockpush_fast_baseline_infer42",
+    "blockpush_candidate_fixed_ddim_infer42"
+  ],
+  "original_result_preserved": true,
+  "original_pair_not_accepted": true,
+  "repair": "Fresh environment on every scene reset, preserve Python/NumPy/Torch CPU and already initialized CUDA RNG streams, reconstruction included in wall cost",
+  "unchanged": [
+    "two preselected candidate configurations",
+    "checkpoint",
+    "NFE",
+    "C",
+    "backend",
+    "50 preregistered environment seeds",
+    "inference seed42",
+    "success metric",
+    "noninferiority margin",
+    "analysis rules"
+  ],
+  "reevaluation_episodes": 100,
+  "independent_environments_added": 0,
+  "other_tasks_initial_arrays_exact": true,
+  "regression_tests": "3 CPU unittest tests passed; original repeated reset reproduces mismatch and fresh 50 seeds across2 prior histories all exact",
+  "selection_uses_test_outcomes": false
+}

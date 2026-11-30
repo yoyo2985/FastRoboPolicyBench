@@ -1,0 +1,37 @@
+[
+  {
+    "task": "blockpush",
+    "seeds": 50,
+    "differences": [
+      {
+        "seed": 39113012,
+        "dimension": 5,
+        "candidate": 1.679350733757019,
+        "baseline": 1.6793509721755981,
+        "abs_difference": 2.384185791015625e-07
+      },
+      {
+        "seed": 39113031,
+        "dimension": 2,
+        "candidate": 2.5547051429748535,
+        "baseline": 2.5547049045562744,
+        "abs_difference": 2.384185791015625e-07
+      }
+    ]
+  },
+  {
+    "task": "lift",
+    "seeds": 50,
+    "differences": []
+  },
+  {
+    "task": "tool_hang",
+    "seeds": 50,
+    "differences": []
+  },
+  {
+    "task": "transport",
+    "seeds": 50,
+    "differences": []
+  }
+]
