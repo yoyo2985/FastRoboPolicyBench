@@ -1,7 +1,7 @@
 # 第二阶段研究总结（2026-11-30）
 
-**科学结果状态：VERIFIED合法1200回合；附件验收状态：PENDING_ATTACHMENTS。**
-本阶段没有新增全任务通用Pareto改进。Push-T DDIM10显著降低观测计算成本，但未通过预注册质量非劣；Transport固定DDIM10在本轮单权重50环境通过非劣，端到端墙钟减少约7.46%；Lift经验bootstrap退化须限定，其他跨任务未通过。
+**科学结果状态：VERIFIED合法1200回合；附件验收状态：VERIFIED_ATTACHMENTS。**
+本阶段没有新增全任务通用Pareto改进。Push-T DDIM10大幅降低实测计算成本，但未通过预注册质量非劣；Transport固定DDIM10在本轮单权重50环境通过非劣，端到端墙钟减少约7.46%；Lift经验bootstrap退化须限定，其他跨任务未通过。
 原F1200加100工程修复共实际1300测试回合，其中旧Block100保留但排除严格配对；合法接受集合为原1100加修复100，不增加独立场景。
 图表、视频、九CSV和最终二进制快照仍需主协调代理完成附件验收；不以绘图兼容问题否定已通过的冻结统计，也不提前声称附件完整。
 
@@ -251,7 +251,7 @@ DP100保留高预算质量参照；学生共同gate失败，不推荐以训练�
 核验收据：[final_collection_verification](../../reports/phase2_optimization/final_collection_verification_20261130b.json)。
 最终配对统计：[F_analysis_20261130b](../../reports/phase2_optimization/F_analysis_20261130b/)；统一指标：[frozen_metrics](../../reports/phase2_optimization/final_metrics_20261130b/frozen_metrics.csv)、[推理种子指标](../../reports/phase2_optimization/final_metrics_20261130b/inference_seed_metrics.csv)。
 
-附件状态PENDING_ATTACHMENTS：下列为主协调代理计划最终验收位置，不代表本文已核查全部文件存在或内容完整。
+附件状态VERIFIED_ATTACHMENTS：下列为主协调代理计划最终验收位置，不代表本文已核查全部文件存在或内容完整。
 - final_figures_20261130b：20语义类别图及PNG/SVG/PDF，可读性、scope、来源SHA待验收。
 - figure_catalogue_FINAL_20261130：最终20类目录；草稿仍见[图目录DRAFT](../../reports/phase2_optimization/figure_catalogue_DRAFT_20261130.md)。
 - final_consolidated_20261130b：episodes、decision_calls、benchmark_metrics、training_logs、training_costs、paired_results、statistical_analysis、ablation_results、methods_matrix九CSV，范围与pairing_status待核对。
@@ -259,3 +259,7 @@ DP100保留高预算质量参照；学生共同gate失败，不推荐以训练�
 - final_snapshot_20261130b：所有权重/数据/视频/原始轨迹二进制SHA和复现清单待全核查。
 
 纯绘图因新版Matplotlib移除labels参数需要报告侧兼容shim恢复附件；不改冻结运行源码、统计点估计或预注册门槛。科学结论已由原始统计支持，附件是否完成由独立最终核查决定。
+
+## 最终附件验收
+
+20类图、六条C版标注视频、九CSV和final_snapshot_20261130c均已本地核验通过；5388实际完整回合中1200为合法独立测试，100旧Block回合保留并拒绝配对。视频完整解码、10fps和无裁切字幕已核查。此前附件待核说明由本节和final_delivery_verification_20261130.json取代。MP4、PDF及大型权重按.gitignore保留本地/服务器；GitHub提供PNG/SVG、报告、CSV和核验索引。

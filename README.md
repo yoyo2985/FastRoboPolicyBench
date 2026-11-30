@@ -2,7 +2,15 @@
 
 面向七个低维状态机器人仿真任务的策略复现与推理加速工程。Fast DP 使用少步 DDIM 生成动作计划，并按任务配置执行 4 或 8 步。仓库也保留 DP-100、原始 RTI、12 步计划复用控制器，以及锁定版本的 robomimic BC-RNN、LeRobot ACT 和 Streaming Diffusion Policy 的对照结果。原始实现见 [RTI-DP](https://github.com/RTI-DP/rti-dp) 与 [Diffusion Policy](https://github.com/real-stanford/diffusion_policy)。
 
-## 第二阶段进展（2026-11-29，进行中）
+## 第二阶段最终验收（2026-11-30）
+
+已完成5388个实际闭环回合，含1200个合法独立测试及100个保留的配对失败回合。10项训练共64000更新、1.307844训练循环GPU小时。Transport固定20→10步在50新场景成功42→44，配对区间[-4,+12]个百分点，通过预设非劣；P95降低约49%，墙钟减少7.46%。Push-T少步候选未通过质量非劣。结论限定本轮权重、种子和批量。
+
+[最终报告](docs/phase2_optimization/FINAL_PHASE2_REPORT.md) · [全过程技术文档](docs/PROJECT_FULL_TECHNICAL_HISTORY_20261130.md) · [20类图](reports/phase2_optimization/figure_catalogue_FINAL_20261130.md) · [最终核验](reports/phase2_optimization/final_delivery_verification_20261130.json)
+
+下方保留历史评估口径。
+
+## 第二阶段早期进展（2026-11-29，历史记录）
 
 RTX3090原始快照已核对217个完成运行、3748个新增完整闭环回合，包含真实训练、采样/自适应消融、GPU与异步对照。另有特权仿真分支和录像，单独记录，不计完整回合。跨任务及最终开发补充仍在串行执行，独立测试尚未开始，尚不更改默认策略。方法、失败与版本边界见[进度与来源](docs/phase2_optimization/04_progress_tracker.md)和[复现入口](docs/phase2_optimization/08_reproduction_and_artifacts.md)。
 
