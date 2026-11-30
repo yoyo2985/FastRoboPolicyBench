@@ -1,2 +1,6 @@
 * text=auto eol=lf
 /scripts/archive/** -text
+# Preserve final scientific CSV bytes so recorded SHA256 values survive checkout.
+/reports/phase2_optimization/final*/**/*.csv -text
+/reports/phase2_optimization/F_analysis_20261130b/**/*.csv -text
+/reports/phase2_optimization/training_cost_overview_20261130a/**/*.csv -text

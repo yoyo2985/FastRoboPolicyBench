@@ -1,0 +1,356 @@
+{
+  "status": "VERIFIED_SCOPED_TRAINING_COST_AUDIT",
+  "canonical_source_root": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization",
+  "completed_training_runs": 10,
+  "actual_updates": 64000,
+  "main_eight_jobs_seconds": 4135.30349611165,
+  "additional_seed123_2027_seconds": 572.9343028240837,
+  "total_recorded_training_loop_seconds": 4708.237798935734,
+  "total_training_loop_gpu_hours": 1.3078438330377038,
+  "by_direction": {
+    "C1": {
+      "training_runs": 2,
+      "actual_updates": 20000,
+      "recorded_loop_seconds": 1241.760223440826,
+      "training_loop_gpu_hours": 0.34493339540022944
+    },
+    "C2": {
+      "training_runs": 4,
+      "actual_updates": 4000,
+      "recorded_loop_seconds": 1019.9278412491549,
+      "training_loop_gpu_hours": 0.28331328923587634
+    },
+    "C3": {
+      "training_runs": 4,
+      "actual_updates": 40000,
+      "recorded_loop_seconds": 2446.549734245753,
+      "training_loop_gpu_hours": 0.679597148401598
+    }
+  },
+  "rows": [
+    {
+      "canonical_run_id": "C2_seeds_20261129a/seed123_distill10",
+      "direction": "C2",
+      "training_seed": 123,
+      "actual_updates": 1000,
+      "recorded_training_loop_seconds": 303.22022227197886,
+      "training_loop_gpu_hours": 0.08422783951999413,
+      "authoritative_source": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\C2_seeds_20261129a\\seed123_distill10\\completion.json",
+      "completion_status": "TRAINED_NOT_CLOSED_LOOP_VALIDATED",
+      "resume": null,
+      "main_eight_job_queue": false,
+      "training_process_wall_seconds": null,
+      "gpu_hardware": "NVIDIA GeForce RTX 3090",
+      "source_sha256": [
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\C2_seeds_20261129a\\seed123_distill10\\manifest.json",
+          "sha256": "748fd7a7515edc728b515c1da1c1743c502a7b63ca6bada971d45131801e75e4"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\C2_seeds_20261129a\\seed123_distill10\\completion.json",
+          "sha256": "f6669dfca6e92b99d27c00a7fa06f40c14432c2b76ba42c6899a7be2f4162238"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\C2_seeds_20261129a\\seed123_distill10\\train.jsonl",
+          "sha256": "f04ed9c7b60ea9b23404817d95b53a34c8ac54077433c69f85b71a51f46cd137"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\C2_seeds_20261129a\\seed123_distill10\\validation.jsonl",
+          "sha256": "76491222283c1a9325bec4f0b1a8364e1d53f6b40a089c7dc13bc50d1ec00bb0"
+        }
+      ],
+      "cost_scope": "Recorded training routine elapsed wall time on one RTX3090; not CUDA kernel time, not full campaign GPU resource accounting"
+    },
+    {
+      "canonical_run_id": "C2_seeds_20261129a/seed2027_distill10",
+      "direction": "C2",
+      "training_seed": 2027,
+      "actual_updates": 1000,
+      "recorded_training_loop_seconds": 269.71408055210486,
+      "training_loop_gpu_hours": 0.07492057793114024,
+      "authoritative_source": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\C2_seeds_20261129a\\seed2027_distill10\\completion.json",
+      "completion_status": "TRAINED_NOT_CLOSED_LOOP_VALIDATED",
+      "resume": null,
+      "main_eight_job_queue": false,
+      "training_process_wall_seconds": null,
+      "gpu_hardware": "NVIDIA GeForce RTX 3090",
+      "source_sha256": [
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\C2_seeds_20261129a\\seed2027_distill10\\manifest.json",
+          "sha256": "55d9c2fbbce320c3581d123c7d43e73231bd89f1ae1c5d491369521e59486905"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\C2_seeds_20261129a\\seed2027_distill10\\completion.json",
+          "sha256": "ee15500861f38ea6884b3a94699bbcfafb76b3412466ca3ce2ce5107bfdc13ca"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\C2_seeds_20261129a\\seed2027_distill10\\train.jsonl",
+          "sha256": "76c8ea5ce8beafeaf6e86de7c5042ef6f34ead5eec2f465d405b77ce932eb95d"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\C2_seeds_20261129a\\seed2027_distill10\\validation.jsonl",
+          "sha256": "3e6556e6286401232f117d6931377ea0b7733f4aa34885e74b40caa6ebaf116c"
+        }
+      ],
+      "cost_scope": "Recorded training routine elapsed wall time on one RTX3090; not CUDA kernel time, not full campaign GPU resource accounting"
+    },
+    {
+      "canonical_run_id": "c_training_20261128b/aggregate_0.1",
+      "direction": "C3",
+      "training_seed": 42,
+      "actual_updates": 10000,
+      "recorded_training_loop_seconds": 613.3751292789821,
+      "training_loop_gpu_hours": 0.1703819803552728,
+      "authoritative_source": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_0.1\\manifest.json",
+      "completion_status": "SHORT_TRAINING_COMPLETE",
+      "resume": null,
+      "main_eight_job_queue": true,
+      "training_process_wall_seconds": 630.7115366768558,
+      "gpu_hardware": "NVIDIA GeForce RTX 3090",
+      "source_sha256": [
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_0.1\\manifest.json",
+          "sha256": "df925cc2cf0dcbe176487b082c5a82818f19cec6536db8e1f591a60d6b9be612"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_0.1\\train.jsonl",
+          "sha256": "091bd2e2b8c56c2baf1b4811f269db815c87a4a8e28db76f153c1392b353008c"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_0.1\\validation.jsonl",
+          "sha256": "6d7ad0cc1d4ad5c60fb797894b365f08c3c1db33c3f208b88adc24524bfa1639"
+        }
+      ],
+      "cost_scope": "Recorded training routine elapsed wall time on one RTX3090; not CUDA kernel time, not full campaign GPU resource accounting"
+    },
+    {
+      "canonical_run_id": "c_training_20261128b/aggregate_0.25",
+      "direction": "C3",
+      "training_seed": 42,
+      "actual_updates": 10000,
+      "recorded_training_loop_seconds": 609.5230516339652,
+      "training_loop_gpu_hours": 0.16931195878721256,
+      "authoritative_source": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_0.25\\manifest.json",
+      "completion_status": "SHORT_TRAINING_COMPLETE",
+      "resume": null,
+      "main_eight_job_queue": true,
+      "training_process_wall_seconds": 631.9585719332099,
+      "gpu_hardware": "NVIDIA GeForce RTX 3090",
+      "source_sha256": [
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_0.25\\manifest.json",
+          "sha256": "be25300bddae0b0a7b33f338902ded04eb01af95c1c16e2dd20d5ecb9b6f9c67"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_0.25\\train.jsonl",
+          "sha256": "d7bb5ead50b739fb2066d5dc50fc3f7047c99cc223cf346c8a76aac06e524628"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_0.25\\validation.jsonl",
+          "sha256": "889f1f1fd84e832da4ff0e8ab57762aa6124136f00d1b01292e3f9f953051f72"
+        }
+      ],
+      "cost_scope": "Recorded training routine elapsed wall time on one RTX3090; not CUDA kernel time, not full campaign GPU resource accounting"
+    },
+    {
+      "canonical_run_id": "c_training_20261128b/aggregate_0.5",
+      "direction": "C3",
+      "training_seed": 42,
+      "actual_updates": 10000,
+      "recorded_training_loop_seconds": 617.8724502548575,
+      "training_loop_gpu_hours": 0.17163123618190487,
+      "authoritative_source": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_0.5\\manifest.json",
+      "completion_status": "SHORT_TRAINING_COMPLETE",
+      "resume": null,
+      "main_eight_job_queue": true,
+      "training_process_wall_seconds": 665.2576092190575,
+      "gpu_hardware": "NVIDIA GeForce RTX 3090",
+      "source_sha256": [
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_0.5\\manifest.json",
+          "sha256": "c7f38a73e7d50ca4f767c4a41624fc8e5dd946e7fc53352cf7c2cd30c1b42120"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_0.5\\train.jsonl",
+          "sha256": "230751e11f825da00d1a1c408717e4d9b82c07cd985799978b6bf60b01b4676d"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_0.5\\validation.jsonl",
+          "sha256": "9fbb8bdac9c1b375a5c3f6e2a281d68bf99cbc52d014fa664508e73bbbe828bb"
+        }
+      ],
+      "cost_scope": "Recorded training routine elapsed wall time on one RTX3090; not CUDA kernel time, not full campaign GPU resource accounting"
+    },
+    {
+      "canonical_run_id": "c_training_20261128b/aggregate_matched_baseline",
+      "direction": "C3",
+      "training_seed": 42,
+      "actual_updates": 10000,
+      "recorded_training_loop_seconds": 605.7791030779481,
+      "training_loop_gpu_hours": 0.16827197307720781,
+      "authoritative_source": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_matched_baseline\\manifest.json",
+      "completion_status": "SHORT_TRAINING_COMPLETE",
+      "resume": null,
+      "main_eight_job_queue": true,
+      "training_process_wall_seconds": 620.0378934070468,
+      "gpu_hardware": "NVIDIA GeForce RTX 3090",
+      "source_sha256": [
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_matched_baseline\\manifest.json",
+          "sha256": "eda8cc4afc64457f8ad8ec28bb2b011b53b254da9448b524a2c7b025184975cb"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_matched_baseline\\train.jsonl",
+          "sha256": "0a5d599791180bebbe4e6b11124106b3e8ea4f77127c38cd96e3b36522db696f"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\aggregate_matched_baseline\\validation.jsonl",
+          "sha256": "5e72c6437ff49a8cfeb99cf9d911636468bc8d978371e2e8a2a090f1203c3046"
+        }
+      ],
+      "cost_scope": "Recorded training routine elapsed wall time on one RTX3090; not CUDA kernel time, not full campaign GPU resource accounting"
+    },
+    {
+      "canonical_run_id": "c_training_20261128b/distill5_pilot",
+      "direction": "C2",
+      "training_seed": 42,
+      "actual_updates": 1000,
+      "recorded_training_loop_seconds": 214.65360587998293,
+      "training_loop_gpu_hours": 0.059626001633328596,
+      "authoritative_source": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\distill5_pilot\\completion.json",
+      "completion_status": "TRAINED_NOT_CLOSED_LOOP_VALIDATED",
+      "resume": null,
+      "main_eight_job_queue": true,
+      "training_process_wall_seconds": 226.46004272298887,
+      "gpu_hardware": "NVIDIA GeForce RTX 3090",
+      "source_sha256": [
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\distill5_pilot\\manifest.json",
+          "sha256": "c3fe3dfad96d3849ce61d9dae0c35ea259d66b19a87fdb83a7f1632672366008"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\distill5_pilot\\completion.json",
+          "sha256": "dc1b0b3a022b357b8b8aace772bec5a94f2e9ac3be4edeb4021a52e21281ba60"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\distill5_pilot\\train.jsonl",
+          "sha256": "e30fdf3a89c5bc93e9d08e3ccfe020a4079589b100a347e25458e64e257bed39"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\distill5_pilot\\validation.jsonl",
+          "sha256": "988999aba3f95576e9c7e1181133ea10b853b70257e3d22ce4dd8b180b851d26"
+        }
+      ],
+      "cost_scope": "Recorded training routine elapsed wall time on one RTX3090; not CUDA kernel time, not full campaign GPU resource accounting"
+    },
+    {
+      "canonical_run_id": "c_training_20261128b/distill_pilot",
+      "direction": "C2",
+      "training_seed": 42,
+      "actual_updates": 1000,
+      "recorded_training_loop_seconds": 232.33993254508823,
+      "training_loop_gpu_hours": 0.0645388701514134,
+      "authoritative_source": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\distill_pilot\\completion.json",
+      "completion_status": "TRAINED_NOT_CLOSED_LOOP_VALIDATED",
+      "resume": null,
+      "main_eight_job_queue": true,
+      "training_process_wall_seconds": 247.80615046806633,
+      "gpu_hardware": "NVIDIA GeForce RTX 3090",
+      "source_sha256": [
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\distill_pilot\\manifest.json",
+          "sha256": "17528a145c601a830de74255957e42a036e710c7260577f727a648e9b03cebea"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\distill_pilot\\completion.json",
+          "sha256": "756fb94428309c52909bb1cbf4367c3bc47b7f4ea837415c0760965423cb929a"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\distill_pilot\\train.jsonl",
+          "sha256": "f6465bf9c34dc1ac004eab64f7977db94b54b298a97b0cd231c3b203f23f050d"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\distill_pilot\\validation.jsonl",
+          "sha256": "706fff28420ea309c1147c6db8cd9dd8d1b4bf4eb4a3c2f9d9203a527b669f66"
+        }
+      ],
+      "cost_scope": "Recorded training routine elapsed wall time on one RTX3090; not CUDA kernel time, not full campaign GPU resource accounting"
+    },
+    {
+      "canonical_run_id": "c_training_20261128b/flow_prefix4",
+      "direction": "C1",
+      "training_seed": 42,
+      "actual_updates": 10000,
+      "recorded_training_loop_seconds": 633.0344354598783,
+      "training_loop_gpu_hours": 0.17584289873885509,
+      "authoritative_source": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\flow_prefix4\\manifest.json",
+      "completion_status": "SHORT_TRAINING_COMPLETE",
+      "resume": null,
+      "main_eight_job_queue": true,
+      "training_process_wall_seconds": 645.3486630390398,
+      "gpu_hardware": "NVIDIA GeForce RTX 3090",
+      "source_sha256": [
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\flow_prefix4\\manifest.json",
+          "sha256": "4e0e39b0065964f6911ae71632930c781c8b35dd6673bc95986328b83cb0e478"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\flow_prefix4\\train.jsonl",
+          "sha256": "26d445a0b4d754d1978096ca0b493dea0dfb9a7919dab7f84af330d0537f5f92"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\flow_prefix4\\validation.jsonl",
+          "sha256": "e94ff24bfbaac7edbec1f9b3820f604365467f945a2faf7d2ea03bd81cfd4a01"
+        }
+      ],
+      "cost_scope": "Recorded training routine elapsed wall time on one RTX3090; not CUDA kernel time, not full campaign GPU resource accounting"
+    },
+    {
+      "canonical_run_id": "c_training_20261128b/flow_unweighted",
+      "direction": "C1",
+      "training_seed": 42,
+      "actual_updates": 10000,
+      "recorded_training_loop_seconds": 608.7257879809476,
+      "training_loop_gpu_hours": 0.16909049666137435,
+      "authoritative_source": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\flow_unweighted\\manifest.json",
+      "completion_status": "SHORT_TRAINING_COMPLETE",
+      "resume": null,
+      "main_eight_job_queue": true,
+      "training_process_wall_seconds": 635.5134094089735,
+      "gpu_hardware": "NVIDIA GeForce RTX 3090",
+      "source_sha256": [
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\flow_unweighted\\manifest.json",
+          "sha256": "70d8bdfd0ed050a76fe66209263738e9190a063fd8c5f703bc290d7259fea802"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\flow_unweighted\\train.jsonl",
+          "sha256": "96e4a925d73621131cb912b37c3faea74d1f0bb8c0326a76bbc01fed8cfc0bf6"
+        },
+        {
+          "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\flow_unweighted\\validation.jsonl",
+          "sha256": "d616e9e4bfea9f1f12f062c9d985659330f51121e70f073fba3dfaa3970bdf10"
+        }
+      ],
+      "cost_scope": "Recorded training routine elapsed wall time on one RTX3090; not CUDA kernel time, not full campaign GPU resource accounting"
+    }
+  ],
+  "queue_crosscheck": {
+    "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\c_training_20261128b\\training_costs.json",
+    "sha256": "44ae7b3194bb2c10fbb00391233abda89445a6d32677359341c05efb6709fba1",
+    "reported_main_seconds": 4135.30349611165,
+    "matches_eight_item_sum": true,
+    "not_added_again": true
+  },
+  "excluded_scopes": [
+    "All repeated local synchronization snapshots",
+    "Old pre-phase2 MIP/Flow/Reflow/STEP training",
+    "Inference evaluations and16 inference microbench configs",
+    "Teacher label generation and student-state rollout sampling",
+    "Queue startup, dependency installation, source/asset transfer, video, final tests",
+    "Early c_training_20261128a queue failed at mkdir before training; no recorded training duration",
+    "Unknown hardware idle, driver work and other users GPU activity"
+  ],
+  "missing_scope": "This is an accounted training-loop wall-clock total, not total GPU utilization-hours for the entire project. Annotation GPU work and full process wall for seed123/2027 not independently timed here; do not replace missing durations with zero.",
+  "deduplication": "One authoritative completed cost per canonical training directory; completion overrides manifest; queue total is crosscheck only; resume None validated, no cumulative resume double sum"
+}

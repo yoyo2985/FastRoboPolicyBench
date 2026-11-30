@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED_FINAL_DELIVERY",
+  "actual_executed_episodes": 5388,
+  "accepted_independent_episodes": 1200,
+  "rejected_pairing_episodes": 100,
+  "figure_categories": 20,
+  "videos": 6,
+  "video_visual_review": "All six metadata banners fully visible; source image retained",
+  "snapshot_receipt": {
+    "status": "FULL_HASH_SNAPSHOT",
+    "captured_utc": "2026-11-30T09:04:37.049277+00:00",
+    "source_root": "/mnt/storage2/users/zyzhong_data/projects/FastRoboPolicyBench_20261123/runs/phase2_optimization",
+    "archive_sha256": "4410632b4df82a09766b4b282659cfcb8cbc8afead004ad641b5913a5c6df214",
+    "inventory_sha256": "43c82e7e3a973ad5073a75c0f29ec5996018a65cfc2fa770b00dde6f578b09bd",
+    "files": 3503,
+    "archived_files": 2204,
+    "skipped_symlinks": [],
+    "changed_during_capture": [],
+    "source_mutated": false,
+    "binary_source_preserved": true,
+    "final_usable": true,
+    "scope": "Per-file best-effort capture, not filesystem atomic snapshot. Stop writers before final verification."
+  }
+}

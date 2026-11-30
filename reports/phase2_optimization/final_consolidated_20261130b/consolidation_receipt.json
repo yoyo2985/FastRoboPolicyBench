@@ -1,0 +1,40 @@
+{
+  "status": "DERIVED_WITH_PAIRING_VALIDITY",
+  "raw_receipt": {
+    "completed_full_episodes": 5388,
+    "completed_runs": 252,
+    "decisions": 45407,
+    "training_cost_rows": 10,
+    "missing_metrics": "blank, never imputed0",
+    "source_root": "runs/phase2_optimization",
+    "training_cost_rule": "one row per training directory; resumed cumulative costs require explicit final human reconciliation"
+  },
+  "row_counts": {
+    "benchmark_metrics": 252,
+    "training_costs": 10,
+    "methods_matrix": 252,
+    "episodes": 5388,
+    "training_logs": 6506,
+    "paired_results": 2148,
+    "decision_calls": 45407,
+    "ablation_results": 252,
+    "statistical_analysis": 16
+  },
+  "actual_executed_full_episodes": 5388,
+  "development_episodes": 4088,
+  "accepted_frozen_episodes": 1200,
+  "rejected_original_pair_episodes": 100,
+  "source_files": {
+    "reports/phase2_optimization/final_consolidated_raw_20261130b/benchmark_metrics.csv": "3294657b468b42c0a1ed5c78ddc983106929aad669bed86cbe93c8a548cbb84a",
+    "reports/phase2_optimization/final_consolidated_raw_20261130b/training_costs.csv": "9d0d426c370226ac84d0a607d5ddd6fc90b14841fa9a52e2959828c410da7e90",
+    "reports/phase2_optimization/final_consolidated_raw_20261130b/methods_matrix.csv": "cb6afaa19ae5150336fd7f54d176ae01cadda0c09fea4261f4a523c67cc73376",
+    "reports/phase2_optimization/final_consolidated_raw_20261130b/consolidation_receipt.json": "ab0504be135ea99ee4b9ad24395e185795c2b60bb2c921464072d55c3041ed81",
+    "reports/phase2_optimization/final_consolidated_raw_20261130b/episodes.csv": "f30ac30ba078113e89eed81bed63bb945eae8d5eeea7d462151847502312127c",
+    "reports/phase2_optimization/final_consolidated_raw_20261130b/training_logs.csv": "489b68ee2084ebbaf5c85de45c3efa508906d78244e7a66933dd6194bfb37895",
+    "reports/phase2_optimization/final_consolidated_raw_20261130b/paired_results.csv": "1f8e458db6a37ba55af7a4a6ff1c0b96d0bd891e1ad2dfb7319b92bd90e118ff",
+    "reports/phase2_optimization/final_consolidated_raw_20261130b/decision_calls.csv": "987be06896f338a75d24e9d3aded0e6b2789b59727b26540a24fc3b0d48e8937",
+    "reports/phase2_optimization/final_consolidated_raw_20261130b/ablation_results.csv": "cc410f393fc62abff39856a3060f7b5b338d72b6a6790314f8f1ee8332b6ba0f",
+    "reports/phase2_optimization/final_consolidated_raw_20261130b/statistical_analysis.csv": "399810de7c7664cc7a5ffcd0e7fc26ee43bd215d9f96b8f43b6a585dcc046746"
+  },
+  "training_cost_rule": "Normalize literal None resume marker; recorded loop time, no kernel or total-project claim"
+}

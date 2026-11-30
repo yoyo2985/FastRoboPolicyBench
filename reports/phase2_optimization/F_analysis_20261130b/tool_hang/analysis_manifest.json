@@ -1,0 +1,20 @@
+{
+  "task": "tool_hang",
+  "reference": "fast_baseline",
+  "input_root": "reports/phase2_optimization/final_verified_collection_20261130b/cross",
+  "source_sha256": {
+    "reports/phase2_optimization/final_verified_collection_20261130b/cross/tool_hang_fast_baseline_infer42/summary.json": "7e98fc78b514717754a972d23c51a27a214a74809249fd32a728aa9e62e41d71",
+    "reports/phase2_optimization/final_verified_collection_20261130b/cross/tool_hang_fast_baseline_infer42/episodes.json": "35ed515e71a0523a9ed1cfdb9e9c182a30787bf8e3d3e7ef40ae7c6daa9237cf",
+    "reports/phase2_optimization/final_verified_collection_20261130b/cross/tool_hang_fast_baseline_infer42/calls.csv": "5c840a8f1b11139304779389f4169391c30ef012c20646d03fc90a97ddcdeb54",
+    "reports/phase2_optimization/final_verified_collection_20261130b/cross/tool_hang_candidate_fixed_ddim_infer42/summary.json": "537be99a9868f7c8b57b8f7dfd0a7805ad3ea5e6abe23cee5d48d419bc85f667",
+    "reports/phase2_optimization/final_verified_collection_20261130b/cross/tool_hang_candidate_fixed_ddim_infer42/episodes.json": "65cbe93a072881c8061ee5a586321b2b0516449b775f0bc05c6304b235cdc28e",
+    "reports/phase2_optimization/final_verified_collection_20261130b/cross/tool_hang_candidate_fixed_ddim_infer42/calls.csv": "4ae95f1f0d1ebc9ca4930adf9c534e6593bccdd3c755d340acb235c327c414ab"
+  },
+  "bootstrap_unit": "environment retaining inference seeds; consecutive batch block retaining environments and inference seeds",
+  "cluster_block_size": 1,
+  "independent_blocks": 50,
+  "decision_rule": "noninferior iff environment CI lower and block CI lower both >= -0.05",
+  "bootstrap_repetitions": 20000,
+  "noninferiority_margin": -0.05,
+  "latency_scope": "pooled raw synchronized batch adapter calls; not single robot latency"
+}

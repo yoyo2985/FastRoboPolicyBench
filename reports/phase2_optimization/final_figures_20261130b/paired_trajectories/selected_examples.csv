@@ -1,0 +1,5 @@
+category,status,seed,inference_seed,selection_rule
+BothSuccess,OBSERVED_EXAMPLE,39112805,42,minimum seed in outcome category
+BothFail,OBSERVED_EXAMPLE,39112802,42,minimum seed in outcome category
+CandidateOnlySuccess,OBSERVED_EXAMPLE,39112801,42,minimum seed in outcome category
+ReferenceOnlySuccess,OBSERVED_EXAMPLE,39112800,42,minimum seed in outcome category

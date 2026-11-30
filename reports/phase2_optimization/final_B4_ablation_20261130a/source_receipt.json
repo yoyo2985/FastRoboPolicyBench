@@ -1,0 +1,149 @@
+{
+  "status": "MEASURED_DEVELOPMENT_FIGURE",
+  "sources": [
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_fixed_c2\\summary.json",
+      "sha256": "a7e87aa99bec84fb55202cffeddfcb66b3affa62e898434cef21ec19a9eadd2d"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_fixed_c2\\episodes.json",
+      "sha256": "cf3a7171bad36f5efafb78614999c55cf5d8dfb08fa778e51344ea25afdfeb43"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_fixed_c2\\calls.csv",
+      "sha256": "9f7583f57e47228222e02a05309706081d79fa3ffe679714774d278c303497d5"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_fixed_c2\\request.json",
+      "sha256": "7c4459e1b030a1192c5955bfb38f36797092c3421ce968e2fa35597115d71347"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_fixed_c4\\summary.json",
+      "sha256": "83b3259608f8ab758c36e6cc19e7987c63bc3b27b568757e9f0a4465fe9c6a2d"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_fixed_c4\\episodes.json",
+      "sha256": "554bd2702323aa4b1ab2b5bd9aa41b8513b29b74d2db372c18f88a5b8462ba17"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_fixed_c4\\calls.csv",
+      "sha256": "ba9699ac434dfd50d937b1e2896c4008e8ea48104299803b69f827c8aadafa68"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_fixed_c4\\request.json",
+      "sha256": "a9f6222f898372596e53ab3404cc91e0d92ac58db8f0116e9c1a11d922892b7b"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_fixed_c8\\summary.json",
+      "sha256": "cbbb2ad862f4eb335ae6a39a68fc2c195a6062aba6a7fce2a2b7a1176b6a2081"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_fixed_c8\\episodes.json",
+      "sha256": "57f549b8bb9ce20c58ff782ca55cb89f50f81cad4a700ffb87ceb2622a0c4aa1"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_fixed_c8\\calls.csv",
+      "sha256": "5cceaff0e29fe1bca677b166a8318097e54b191ef7c4fccc5cd1a9d8934b0f44"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_fixed_c8\\request.json",
+      "sha256": "f29ac67e128d9dabbcdcefb9c7f620ee30635ba60c0a0f1bba629f23a307e43b"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_only_chunk_plan\\summary.json",
+      "sha256": "7d257aac73ee1b6734e688ef15b3fa8026b3af68b51bfe3caa6df6414a7eea7d"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_only_chunk_plan\\episodes.json",
+      "sha256": "a6f1832704b43ccece27e7b007ec4b1f0c6465c9afaaf9fc1aa8f7bdc714bc32"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_only_chunk_plan\\calls.csv",
+      "sha256": "453f6acf674e17a31f49c8c713ed4f6ac41884073a18ac03adfbe36a58efa273"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_only_chunk_plan\\request.json",
+      "sha256": "6d6e618b5c95a13b910674d7f919466543f2c5ca2cadbdfc6fa04a2613d7ade3"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\b4_full_20261128a\\plan_.06\\summary.json",
+      "sha256": "65f6919c0088fa69ae38b4b56bbf101869fbd8600637c00a4cbf4e67167ff181"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\b4_full_20261128a\\plan_.06\\episodes.json",
+      "sha256": "e061b1b41d1b47c10464f50cdbd829cdea287550c7e1e86f442d704183562b2d"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\b4_full_20261128a\\plan_.06\\calls.csv",
+      "sha256": "2535bbaff51f4084953707cffe39112d86a73e73b3a4e37779c07de9e27481d0"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\b4_full_20261128a\\plan_.06\\request.json",
+      "sha256": "82fbd3ad711566c17853696b527b692459d2d56c1f9cacd8504724a58bf6b339"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_compute_matched_nfe14_c4\\summary.json",
+      "sha256": "98e6a8fbd6f5079783e2880e2db6fd93c37140a11cfe163b6bea1dbf3896c488"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_compute_matched_nfe14_c4\\episodes.json",
+      "sha256": "f7b3f60cad1859faf33fb7b88d91262003e1d3fab2ab4ec27bce503c820b4160"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_compute_matched_nfe14_c4\\calls.csv",
+      "sha256": "6ec51354d3d39d5f2a70b55ba5ef1b4d83bb5e245b50d5de3bc8c13e533301b7"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\fairness_20261129a\\B4_compute_matched_nfe14_c4\\request.json",
+      "sha256": "e3b0f1086eb9a7eecba7817843a2866c1587021525c8fa93bc72f569577c74b3"
+    }
+  ],
+  "explicit_labels": true,
+  "environment_seeds": [
+    28112800,
+    28112801,
+    28112802,
+    28112803,
+    28112804,
+    28112805,
+    28112806,
+    28112807,
+    28112808,
+    28112809,
+    28112810,
+    28112811,
+    28112812,
+    28112813,
+    28112814,
+    28112815,
+    28112816,
+    28112817,
+    28112818,
+    28112819,
+    28112820,
+    28112821,
+    28112822,
+    28112823,
+    28112824,
+    28112825,
+    28112826,
+    28112827,
+    28112828,
+    28112829,
+    28112830,
+    28112831,
+    28112832,
+    28112833,
+    28112834,
+    28112835,
+    28112836,
+    28112837,
+    28112838,
+    28112839
+  ],
+  "inference_seed": 42,
+  "scope": "DEVELOPMENT_ONLY",
+  "ci_scope": "Wilson descriptive intervals only, not paired significance or noninferiority. Paired estimates reside in B4 report.",
+  "runtime_source_mutated": false,
+  "scientific_evaluation_episodes_added": 0
+}

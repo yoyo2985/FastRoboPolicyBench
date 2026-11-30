@@ -1,0 +1,13 @@
+{
+  "status": "VERIFIED_FROZEN_DESCRIPTIVE_DISTRIBUTIONS",
+  "sources": {
+    "reports\\phase2_optimization\\final_figures_20261130b\\afdp_actual\\derived_batch_calls.csv": "e4f17adf2b604090ed7042ad3a48b50e9351f95bbf846a9ffdd9a5d9ece1dd37",
+    "reports\\phase2_optimization\\final_figures_20261130b\\afdp_actual\\derived_active_environment_deliveries.csv": "77e8ed921ce87853a91f6ba6706e76418f6a1d96db96fdbf8f293116ccd7511c",
+    "reports\\phase2_optimization\\final_figures_20261130b\\afdp_actual\\source_receipt.json": "e88fa67e1c058c67af036c3f8424996d0cc7f935eaadb8af94884b80945d3405"
+  },
+  "batch_calls": 1212,
+  "active_environment_deliveries": 9670,
+  "actual_environment_steps": 47827,
+  "nfe_accounting": "Per-call counter delta; not differenced twice or divided by batch",
+  "scientific_evaluation_episodes_added": 0
+}

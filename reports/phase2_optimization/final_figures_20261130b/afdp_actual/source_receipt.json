@@ -1,0 +1,40 @@
+{
+  "status": "VERIFIED_DERIVATION",
+  "sources": [
+    {
+      "path": "reports/phase2_optimization/final_verified_collection_20261130b/pusht/pusht_afdp_joint_infer123/summary.json",
+      "sha256": "4a7130bbed79d78511d4281babb5863e195682ab4e332c8ae3fc0bc1b5778bd9"
+    },
+    {
+      "path": "reports/phase2_optimization/final_verified_collection_20261130b/pusht/pusht_afdp_joint_infer123/episodes.json",
+      "sha256": "1c39a68c9194419a51caaf45a918f78fcb68a09c0c0002f194197efd10adf397"
+    },
+    {
+      "path": "reports/phase2_optimization/final_verified_collection_20261130b/pusht/pusht_afdp_joint_infer123/calls.csv",
+      "sha256": "9358658c50915146388013ed000771dc80421d288472b492d317c6a4c54d1b53"
+    },
+    {
+      "path": "reports/phase2_optimization/final_verified_collection_20261130b/pusht/pusht_afdp_joint_infer42/summary.json",
+      "sha256": "b7514bdf501c637816e9a37dfa9ed15f357bf1b065f48ae6d5174d3d101cf5ec"
+    },
+    {
+      "path": "reports/phase2_optimization/final_verified_collection_20261130b/pusht/pusht_afdp_joint_infer42/episodes.json",
+      "sha256": "11d140918bdfd18acbee9a12ac182730663bfa27c6caf5e397bba2c764ca96eb"
+    },
+    {
+      "path": "reports/phase2_optimization/final_verified_collection_20261130b/pusht/pusht_afdp_joint_infer42/calls.csv",
+      "sha256": "ba17a7e8f51f8a04d073552033c6d4ea2aa70661dff978e56e27e27bd9a36fae"
+    }
+  ],
+  "batch_decisions": 1212,
+  "active_environment_delivery_records": 9670,
+  "total_executed_actions": 47827,
+  "definitions": {
+    "provided_C": "actions offered by policy",
+    "actual_group_C": "min(provided C, longest remaining episode steps in this batch group)",
+    "active_environment_delivery_C": "positive min(actual group C, own remaining steps); zero/inactive environments excluded",
+    "nfe": "Actual network calls for one whole batch decision, already delta; not divided by batch"
+  },
+  "invariants": "Every call execution sum and every final group tick verified against episode lengths",
+  "scientific_evaluation_episodes_added": 0
+}

@@ -1,0 +1,9 @@
+cohort,name,incremental_training_seconds,cumulative_stage_training_seconds,episodes,successes,success_rate,p95_ms,scope
+C1,flow_unweighted,608.7257879809476,608.7257879809476,20,4,0.2,106.59762093564495,development original evaluation backend; not interchangeable with common FP32 C2
+C1,flow_prefix4,633.0344354598783,633.0344354598783,20,3,0.15,102.89610660402104,development original evaluation backend; not interchangeable with common FP32 C2
+C3,aggregate_matched_baseline,605.7791030779481,605.7791030779481,20,8,0.4,106.1933051678352,development original evaluation backend; not interchangeable with common FP32 C2
+C3,aggregate_0.1,613.3751292789821,613.3751292789821,20,5,0.25,105.62674398534,development original evaluation backend; not interchangeable with common FP32 C2
+C3,aggregate_0.25,609.5230516339652,609.5230516339652,20,5,0.25,106.97660961886868,development original evaluation backend; not interchangeable with common FP32 C2
+C3,aggregate_0.5,617.8724502548575,617.8724502548575,20,4,0.2,102.90037869708613,development original evaluation backend; not interchangeable with common FP32 C2
+C2,student10,232.33993254508823,232.33993254508823,20,6,0.3,99.97107711387798,"common FP32 B10 C8; cumulative5 includes stage10, do not sum cumulative rows"
+C2,student5,214.65360587998293,446.99353842507116,20,4,0.2,47.53826267551631,"common FP32 B10 C8; cumulative5 includes stage10, do not sum cumulative rows"

@@ -1,0 +1,3 @@
+task,reference,candidate,inference_seed,wins,losses,exact_two_sided_p
+blockpush,fast_baseline,fast_baseline,42,0,0,1.0
+blockpush,fast_baseline,candidate_fixed_ddim,42,7,4,0.548828125

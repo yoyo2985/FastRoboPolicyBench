@@ -1,0 +1,9 @@
+task,reference,candidate,inference_seed,wins,losses,exact_two_sided_p
+pusht,dp100,ddim10,42,18,19,1.0
+pusht,dp100,ddim10,123,19,30,0.15240777196147803
+pusht,dp100,afdp_joint,42,17,30,0.07894069368148848
+pusht,dp100,afdp_joint,123,22,23,1.0
+pusht,dp100,fast20,42,17,26,0.2220528201560228
+pusht,dp100,fast20,123,20,27,0.38169339766321286
+pusht,dp100,dp100,42,0,0,1.0
+pusht,dp100,dp100,123,0,0,1.0

@@ -1,13 +1,13 @@
 {
   "markdown": "docs\\PROJECT_FULL_TECHNICAL_HISTORY_20261130.md",
-  "markdown_sha256": "c13c505ba48be07a23585f1bed8c88c2ba522e0789d887a986fdb0e9d888a2e7",
+  "markdown_sha256": "cf2d1e96d6ad93e40bc7a2846613bd14732000e43eb741a9fec986e130e9c5c9",
   "html": "docs\\PROJECT_FULL_TECHNICAL_HISTORY_20261130.html",
-  "html_sha256": "465e4c933cfbf3d15d88e12738bcaba4b6b53dac517498a1b78bec346bf9a2ab",
-  "characters": 20316,
+  "html_sha256": "0e0d053d4b22ca3ae9526043f4935bf3ce95d83781754af3f8b338a46b090f2e",
+  "characters": 23175,
   "headings": 20,
-  "embedded_figures": 5,
+  "embedded_figures": 7,
   "missing_images": [],
-  "scope": "Recovered 4088 development episodes; F running, no final test claims",
+  "scope": "Historical technical process plus reviewed final1200, actual5388 including100 pairing-rejected originals;20 sections7 figures",
   "html_h2_sections": 20,
   "html_complete": true
 }

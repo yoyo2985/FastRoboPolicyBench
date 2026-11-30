@@ -1,0 +1,38 @@
+{
+  "scope": "PRIVILEGED_REPLAY_DIAGNOSTIC; zero full evaluation episodes",
+  "sources": [
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\e_fulltail_fast_20261129a\\summary.json",
+      "sha256": "c8f4023f53fd58b835283cfab8ec8336e746e454bacb677cc28956c5ee720670"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\e_fulltail_fast_20261129a\\ranking.csv",
+      "sha256": "4bb6a3efb75debbde072c6dc13bb3f06b47e2c797f1ffa772ab72f97e0ef3ea5"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\e_fulltail_fast_20261129a\\clustered_gain_intervals.csv",
+      "sha256": "1943f6bd17a1b3707a39f556eb3796be01cf485ad99fd7fdbc72dbe22da2bb1d"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\e_fulltail_fast_20261129a\\replay_parity.csv",
+      "sha256": "476c2c597bf925265e2eb2db0c0e4aec71f4bfa3a2ec723cbfb13ae800b767e4"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\e_fulltail_flow_20261129a\\summary.json",
+      "sha256": "80df78240666690191134c7c15c5c869c0c5737a7f5d175ba3ae3efa890275f8"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\e_fulltail_flow_20261129a\\ranking.csv",
+      "sha256": "0629f3ccea731e632c79f325d2c95954839c20926a5c363d9dd9d96ecef07166"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\e_fulltail_flow_20261129a\\clustered_gain_intervals.csv",
+      "sha256": "233cd3339ff045db18c8ce14fd0d46f00ed7daad5b0f9c663a8b836254181b20"
+    },
+    {
+      "path": "reports\\phase2_optimization\\recovered_snapshot_20261130a\\runs\\phase2_optimization\\e_fulltail_flow_20261129a\\replay_parity.csv",
+      "sha256": "5e37d179e0cef5aae68c6069954599159a37dc3c308f7a1286a0e481d70b7d90"
+    }
+  ],
+  "aggregation": "means across thirty related decision states; intervals resample ten environments retaining three states"
+}

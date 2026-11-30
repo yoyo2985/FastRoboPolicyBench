@@ -1,0 +1,29 @@
+{
+  "flow_training_closedloop": {
+    "status": "OBSERVED_DEVELOPMENT",
+    "sources": [
+      "reports\\phase2_optimization\\c_training_20261128b\\results.json",
+      "reports\\phase2_optimization\\c_training_20261128b\\flow_unweighted\\train.jsonl",
+      "reports\\phase2_optimization\\c_training_20261128b\\flow_prefix4\\train.jsonl"
+    ]
+  },
+  "distillation_stages": {
+    "status": "OBSERVED_DEVELOPMENT",
+    "sources": [
+      "reports\\phase2_optimization\\c_training_20261128b\\results.json"
+    ]
+  },
+  "student_retraining": {
+    "status": "OBSERVED_DEVELOPMENT",
+    "sources": [
+      "reports\\phase2_optimization\\c_training_20261128b\\results.json"
+    ]
+  },
+  "training_cost_benefit": {
+    "status": "OBSERVED_DEVELOPMENT",
+    "sources": [
+      "reports\\phase2_optimization\\c_training_20261128b\\results.json",
+      "reports\\phase2_optimization\\c_training_20261128b\\training_costs.json"
+    ]
+  }
+}
