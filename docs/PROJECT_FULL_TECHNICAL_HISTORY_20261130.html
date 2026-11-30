@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FastRoboPolicyBench 训练与优化全过程技术报告</title><style>body{max-width:1120px;margin:40px auto;padding:0 28px;font:17px/1.85 "Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#20323b;background:#fff}h1,h2,h3{line-height:1.4;color:#126c70}h2{margin-top:2.3em;border-bottom:2px solid #d4e7e5;padding-bottom:10px}table{border-collapse:collapse;width:100%;font-size:14px;margin:22px 0}th,td{border:1px solid #d5dfdf;padding:8px 10px;text-align:left}th{background:#e9f3f2}tr:nth-child(even){background:#f8fbfb}code{background:#eff3f4;padding:2px 5px;overflow-wrap:anywhere}img{max-width:100%;height:auto}a{color:#126c70}.toc{background:#f1f7f7;padding:18px 26px;border-radius:8px;font-size:14px}@media print{body{font-size:10pt;margin:0;max-width:none;padding:0}.toc{break-after:page}h2,h3{break-after:avoid}tr,img{break-inside:avoid}table{font-size:8pt}a{color:inherit}} </style><body><div class="toc">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FastRoboPolicyBench 训练与优化全过程技术报告</title><style>body{max-width:1120px;margin:40px auto;padding:0 28px;font:17px/1.85 "Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#20323b;background:#fff}h1,h2,h3{line-height:1.4;color:#126c70}h2{margin-top:2.3em;border-bottom:2px solid #d4e7e5;padding-bottom:10px}table{border-collapse:collapse;width:100%;font-size:14px;margin:22px 0}th,td{border:1px solid #d5dfdf;padding:8px 10px;text-align:left}th{background:#e9f3f2}tr:nth-child(even){background:#f8fbfb}code{background:#eff3f4;padding:2px 5px;overflow-wrap:anywhere}img{max-width:100%;height:auto}a{color:#126c70}.toc{background:#f1f7f7;padding:18px 26px;border-radius:8px;font-size:14px}@media print{body{font-size:10pt;margin:0;max-width:none;padding:0}.toc{break-after:page}h2,h3{break-after:avoid}tr,img{break-inside:avoid}table{font-size:8pt}a{color:inherit}} </style><body><div class="toc"><div class="toc">
 <ul>
 <li><a href="#fastrobopolicybench">FastRoboPolicyBench 训练与优化全过程技术报告</a><ul>
 <li><a href="#1">1 项目在解决什么问题</a></li>
@@ -15,11 +15,13 @@
 <li><a href="#62-blockpush">6.2 BlockPush短预测分支</a></li>
 <li><a href="#63">6.3 训练与数据改进</a></li>
 <li><a href="#64">6.4 历史七任务开发结果</a></li>
+<li><a href="#65-bc-rnnactsdp">6.5 课程复现还比较了BC-RNN、ACT与SDP</a></li>
 </ul>
 </li>
 <li><a href="#7-fast-dp">7 七任务Fast DP把优化重点转向少步采样</a><ul>
 <li><a href="#71">7.1 筛选到冻结再到新场景</a></li>
 <li><a href="#72-transport">7.2 为什么Transport再省模型时间也有限</a></li>
+<li><a href="#721-cpu">7.2.1 后续确实完成过CPU并行执行测量</a></li>
 <li><a href="#73-12">7.3 新12开发优势没有稳定泛化</a></li>
 </ul>
 </li>
@@ -54,7 +56,7 @@
 </ul>
 </li>
 <li><a href="#15">15 候选排序从状态恢复诊断开始</a></li>
-<li><a href="#16">16 新独立测试为什么还不能宣称完成</a></li>
+<li><a href="#16">16 最终独立测试的冻结与运行</a></li>
 <li><a href="#17">17 当前可以下什么结论</a></li>
 <li><a href="#18">18 数据持久化和当前保存范围</a></li>
 <li><a href="#19">19 后续最值得做的工作</a></li>
@@ -67,11 +69,11 @@
 </li>
 </ul>
 </div>
-<h1 id="fastrobopolicybench">FastRoboPolicyBench 训练与优化全过程技术报告</h1>
-<p>资料核对日期：2026年11月30日。第二阶段已下载结果的最新截点：2026年11月29日12:28，北京时间。</p>
+</div><h1 id="fastrobopolicybench">FastRoboPolicyBench 训练与优化全过程技术报告</h1>
+<p>资料核对日期：2026年11月30日。第二阶段开发证据已于2026年11月30日恢复连接后取回；最终独立测试正在运行，完成情况以冻结队列验收记录为准。</p>
 <p>本文把交接资料、七任务少步采样工程、STEP与多模型训练，以及第二阶段深度优化串成一条完整技术路线。项目由既有工作接手，历史成果不据此归属于某个个人。所有主要实验均为机器人低维状态仿真，不能解释为实体机器人或视觉策略的验证。</p>
 <p>最主要的结论是：<strong>少步DDIM构成了目前证据较完整的实用加速路线；新12步控制器有特定开发组的质量优势，但存在初始化和周期刷新延迟；新训练的快速模型已经实际跑通，却尚未证明可靠优于Fast DP。CUDA Graph获得了明确的工程延迟收益，但训练、采样、反馈频率和系统加速必须分开评价。</strong></p>
-<p>第二阶段不是已经完成的最终验收。截至本地可核查快照，有226个完成运行、3948个完整闭环回合；后续后台任务的最终结果尚未取回，新的1200回合独立测试尚未启动。本文不会把计划或启动日志写成实验成绩，也不将各阶段回合数简单相加成不重复总数。</p>
+<p>第二阶段不是已经完成的最终验收。截至恢复后本地可核查开发快照，有234个完成运行、4088个完整闭环回合；新的1200回合独立测试已经启动，尚未完成最终验收。本文不会把计划或启动日志写成实验成绩，也不将各阶段回合数简单相加成不重复总数。</p>
 <h2 id="1">1 项目在解决什么问题</h2>
 <p>机器人每次读取观察，策略产生一段未来动作，再执行其中一部分并读取新观察。例如Push-T需要控制一个圆形推动器，把T形物体推到目标位姿；机械臂任务包括抓取、放置、插装、挂工具及双臂搬运。</p>
 <p>项目覆盖Push-T、BlockPush、Lift、Can、Square、ToolHang、Transport七个state任务。Push-T策略输入是20维关键点状态，不是摄像头图像；一部分轨迹原始记录为40维，后20维是可见性标志，不能误认为40个独立运动状态变量。动作、预测长度和机械臂维度按各任务配置确定。</p>
@@ -330,6 +332,89 @@
 </table>
 <p>相对DP100，新12六项成功数持平或更高，但Transport少3次，低6个百分点；相对旧12，ToolHang少2次。不能说七任务全面胜出。</p>
 <p>统一10场景batch10整组墙钟，新12相对DP的减少量为：Push-T27.9%、BlockPush23.1%、Lift22.8%、Can17.1%、Square15.5%、ToolHang16.0%、Transport14.5%。这不是50回合的实际总时间，也不是新12相对旧12的同轮计时。</p>
+<h3 id="65-bc-rnnactsdp">6.5 课程复现还比较了BC-RNN、ACT与SDP</h3>
+<p>除了复用控制器，项目此前已完成七任务×三模型的21组训练，以及六方法×七任务×50场景的2100个正式对照回合。这是历史课程阶段，不能与第二阶段开发4088回合混作同一批结果。BC-RNN采用robomimic 0.3.0确定性LSTM；ACT采用LeRobot 0.4.3的CVAE、推理零潜变量；SDP采用官方TEDi动作缓冲与较窄U-Net。三者是保留主要模型与目标的适配复现。</p>
+<p>Push-T共同使用185/21整回合划分，验证选择BC-RNN第79、ACT第32、SDP第48轮。不同模型的选择指标分别是动作MSE、有效动作L1和EMA噪声MSE，不能跨模型直接比较损失大小。七任务独立场景成功数如下，每格分母50：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th style="text-align: right;">BC-RNN</th>
+<th style="text-align: right;">ACT</th>
+<th style="text-align: right;">SDP C8</th>
+<th style="text-align: right;">DP100</th>
+<th style="text-align: right;">RTI</th>
+<th style="text-align: right;">新12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Push-T</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>BlockPush</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>Lift</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>Can</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">49</td>
+</tr>
+<tr>
+<td>Square</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>ToolHang</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">42</td>
+</tr>
+</tbody>
+</table>
+<p>BC-RNN的低动作验证误差并未保证Push-T闭环成功；Lift的50/50也不能推广到其他任务。另训SDP C2后，Push-T独立成功16/50，相比C8的9/50提高7次，但均分由0.9160降至0.8977；由于两者分别训练，不能把差异仅归因于执行块长度。</p>
+<p>在历史本机RTX 5060 Laptop的固定观察计时中，BC-RNN C1/C2、ACT、SDP C8/C2的单次决策P95分别1.775、2.132、9.566、153.642、23.237ms，十场景墙钟分别3.210、2.433、3.536、7.132、5.123秒。这是该课程阶段的设备与协议，不能和后续3090结果直接算加速比。质量和延迟必须共同看待。依据见<a href="05_course_report.md">课程报告</a>、<a href="01_reproduction_protocol.md">复现协议</a>。</p>
 <h2 id="7-fast-dp">7 七任务Fast DP把优化重点转向少步采样</h2>
 <p>Fast DP保留原公开EMA网络和归一化器，主要将DDPM100步换为少步DDIM，并按任务设置C。它不需要额外训练，直接减少每次完整生成动作计划的网络调用。</p>
 <p>确定性DDIM的基本更新为：</p>
@@ -405,6 +490,71 @@
 <h3 id="72-transport">7.2 为什么Transport再省模型时间也有限</h3>
 <p>剖析显示Transport仿真占快速方案整组墙钟九成以上，模型只约6.9%。线程并行步进仅实测约1.27倍；要实现整批再省30%，需要协议级环境并行，而不是继续在模型上挤少量毫秒。</p>
 <p>这形成了重要工程决策：把模型成本、仿真成本和控制响应拆开，不把网络前向加速比直接当成系统加速比。</p>
+<h3 id="721-cpu">7.2.1 后续确实完成过CPU并行执行测量</h3>
+<p>后续工程保留GPU主进程按固定场景顺序生成动作，CPU工作进程分别推进环境，再按原顺序汇总。完整阶段14组、140个实际回合、98000个控制步；每组10场景×700步，所有并行运行与对应串行状态、动作及奖励一致。这些是执行效率测量，不能当作新增独立成功率验证。</p>
+<table>
+<thead>
+<tr>
+<th>任务/轮次</th>
+<th style="text-align: right;">CPU工作进程</th>
+<th style="text-align: right;">DP100秒</th>
+<th style="text-align: right;">Fast DP秒</th>
+<th style="text-align: right;">同轮同进程数省时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transport首轮</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">267.88</td>
+<td style="text-align: right;">205.46</td>
+<td style="text-align: right;">23.3%</td>
+</tr>
+<tr>
+<td>Transport首轮</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">162.43</td>
+<td style="text-align: right;">126.89</td>
+<td style="text-align: right;">21.9%</td>
+</tr>
+<tr>
+<td>Transport首轮</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">111.34</td>
+<td style="text-align: right;">151.18</td>
+<td style="text-align: right;">−35.8%</td>
+</tr>
+<tr>
+<td>Transport反序复测</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">161.62</td>
+<td style="text-align: right;">109.89</td>
+<td style="text-align: right;">32.0%</td>
+</tr>
+<tr>
+<td>ToolHang</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">155.88</td>
+<td style="text-align: right;">112.48</td>
+<td style="text-align: right;">27.8%</td>
+</tr>
+<tr>
+<td>ToolHang</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">150.66</td>
+<td style="text-align: right;">111.53</td>
+<td style="text-align: right;">26.0%</td>
+</tr>
+<tr>
+<td>ToolHang</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">113.39</td>
+<td style="text-align: right;">49.35</td>
+<td style="text-align: right;">56.5%</td>
+</tr>
+</tbody>
+</table>
+<p>墙钟包括reset、推理、IPC与仿真，环境创建另列。ToolHang四进程计入创建为117.28/53.07秒，仍省54.7%。但Transport首轮四进程反而变慢，反序后才出现32.0%省时；没有足够温度、频率和调度证据解释差异，不能删掉坏结果或称四进程稳定最优。ToolHang并行Fast相对串行DP的68.3%属于并行与采样组合收益，不能全部归因于DDIM。依据见<a href="optimization/09_parallel_runtime.md">并行协议与完整结果</a>。</p>
 <h3 id="73-12">7.3 新12开发优势没有稳定泛化</h3>
 <p>新的三任务场景中，新12成功数相对开发组回落：Push-T34→22、BlockPush13→4、Transport44→41。它没有被直接废弃，但也不能用早期开发优势替代独立结果。后面2026年11月27日另一组50新场景New12取得30/50，是不同场景组的真实记录，不是对前一个失败组的改写。</p>
 <h2 id="8-step">8 STEP尝试用学习预测器减少去噪调用</h2>
@@ -560,7 +710,7 @@
 <li>模型训练：Flow目标、渐进蒸馏、学生状态再训练。</li>
 <li>系统执行：精度、Graph、compile、异步控制、batch吞吐与候选排序。</li>
 </ul>
-<p>GPU正式作业串行调度，独立依赖隔离。源码、权重、场景种子、推理种子、训练种子分别记录。当前本地完整结果是3948回合，不是原计划5920，也不是后台队列最终总数。</p>
+<p>GPU正式作业串行调度，独立依赖隔离。源码、权重、场景种子、推理种子、训练种子分别记录。恢复后开发快照为4088回合；F完成后的目标合计5288回合，不能提前当作实数，也不要求为了凑原计划5920回合继续已失败的路线。</p>
 <table>
 <thead>
 <tr>
@@ -574,8 +724,8 @@
 <td style="text-align: right;">20</td>
 </tr>
 <tr>
-<td>B1求解器及已取回跨任务开发</td>
-<td style="text-align: right;">600</td>
+<td>B1求解器及跨任务开发</td>
+<td style="text-align: right;">660</td>
 </tr>
 <tr>
 <td>B2时间网格</td>
@@ -587,7 +737,7 @@
 </tr>
 <tr>
 <td>B4自适应Chunk及消融</td>
-<td style="text-align: right;">720</td>
+<td style="text-align: right;">760</td>
 </tr>
 <tr>
 <td>C1 Flow求解器与训练</td>
@@ -607,7 +757,7 @@
 </tr>
 <tr>
 <td>D2异步控制</td>
-<td style="text-align: right;">400</td>
+<td style="text-align: right;">440</td>
 </tr>
 <tr>
 <td>D3 Batch</td>
@@ -619,11 +769,11 @@
 </tr>
 <tr>
 <td>F新独立测试</td>
-<td style="text-align: right;">0，尚未启动</td>
+<td style="text-align: right;">运行中，计划1200；不计入本开发快照</td>
 </tr>
 <tr>
-<td>合计</td>
-<td style="text-align: right;">3948</td>
+<td>开发快照合计</td>
+<td style="text-align: right;">4088</td>
 </tr>
 </tbody>
 </table>
@@ -668,7 +818,7 @@
 <h3 id="114-af-dp">11.4 联合AF-DP有质量候选，但没有免费收益</h3>
 <p>联合方法把状态预算6/20与动作计划变化门控结合，执行C2或C8。plan阈值0.06在40开发场景成功25次、均分0.9261、平均NFE17.580、平均提供C4.99、P95183.45ms。</p>
 <p>对固定NFE10/C8的21/40，成功差+10pp，区间[−7.5,+27.5]pp；该固定对照P95约96.15ms。联合方法计算更多，不能说同预算免费改善。相对仅Chunk方案的19/40，差+15pp，区间[−5,+35]pp，也仍未构成独立优势。</p>
-<p>后来安排了固定C4/NFE14的40回合近似总网络计算对照：联合源轨迹4272次batchNFE，固定配置预计4200，差约−1.69%。该对照最终结果尚未取回，不纳入当前720回合。</p>
+<p>固定C4/NFE14的40回合近似计算匹配对照现已取回：固定20/40，联合25/40，成功差+12.5pp，配对95%区间[−7.5,+32.5]pp，McNemar p=0.3323。联合/固定分别4272/4200次batchNFE，均1200个批组控制tick；每tick为3.56/3.50，联合多1.71%。模型累计38.407/38.419秒、墙钟48.731/48.873秒、P95为183.45/131.51ms。该开发组显示质量趋势，但没有证明独立优势。</p>
 <h2 id="12">12 第二阶段新训练模型的实际结论</h2>
 <h3 id="121-flow">12.1 Flow训练目标优化</h3>
 <p>普通目标与前缀加权各训练10000更新，开发成功分别4/20、3/20。前缀加权提高局部动作权重，没有带来成功数改善，因此没有继续扩大训练随机种子。</p>
@@ -866,7 +1016,7 @@
 <h2 id="14-batch">14 异步控制与Batch分析</h2>
 <p>异步原型让工作线程生成计划，主线程执行缓存动作；根据观察时间戳丢弃过期前缀，缓存耗尽或计划过旧时明确阻塞。工作线程独占策略推理，并在该线程内部设置autocast和inference_mode。</p>
 <p>原比较360回合中，Fast aligned为23/40、unaligned为6/40、sync为21/40。但原sync C8与async每次交付2步不同，因此不能全部解释为线程收益。同反馈频率补充40回合：Fast sync C2为3/10、17.48秒，aligned为5/10、10.62秒；Flow为0/10、17.00秒，对1/10、12.19秒。样本小且有场景重叠，不作独立优势证明。</p>
-<p>异步总预算必须包括丢弃和末尾排空任务：一项补充中后台76个任务共760NFE，已发布调用仅750。旧观察年龄字段在缓存调用时会误报0，已建立复现并修复，CPU对照动作数组不变；新20回合真实年龄及100ms间隔20回合最终数据尚未取回。每观察后睡眠100ms也不是硬实时固定周期调度，需检查实际间隔和阻塞。</p>
+<p>异步总预算必须包括丢弃和末尾排空任务：一项补充中后台76个任务共760NFE，已发布调用仅750。旧观察年龄字段在缓存调用时会误报0，已建立复现并修复，CPU对照动作数组不变；新增两模型各10回合的真实年龄记录和各10回合的100ms睡眠记录已取回。无睡眠Fast/Flow观察年龄均值2.973步、P95和最大均6步，均38/150次交付阻塞，完整76任务/760NFE；100ms睡眠两者年龄均值1.987步、P95和最大2步，均1/150次阻塞，但完整预算增至151任务/1510NFE。Fast/Flow实际观察间隔P95分别135.36/132.83ms，墙钟38.83/38.80秒。每观察后睡眠100ms也不是硬实时固定周期调度，需检查实际间隔和阻塞。</p>
 <h3 id="141-batch1batch32">14.1 Batch1到Batch32</h3>
 <table>
 <thead>
@@ -908,12 +1058,12 @@
 <h2 id="15">15 候选排序从状态恢复诊断开始</h2>
 <p>直接刚体快照在活跃接触状态0/10严格通过，无活动接触8/10；按历史动作从起点重播则10/10在严格容差内通过。因此后续采用重播，而不是把不可靠克隆当相同状态。</p>
 <p>首轮10个环境×3个状态×4候选，共120个截断分支。短8步排序相对随机候选的长64步进展差为+0.022166，环境聚类95%区间[−0.006512,+0.057252]，未通过继续训练门槛。真正64步事后Oracle进展0.288408，高于随机0.244330，说明不能把短时代理失败写成所有Oracle没有价值。</p>
-<p>后来已启动Fast10与Flow6、K=1/2/4/8的完整剩余回合诊断，每策略最多240个相关重播分支。Flow显式高斯初始化以产生候选多样性，与零初始化基线不同。这批最终数据尚未下载，不报告其门槛结果，也不声称评分器已经训练成功。所有特权分支均与常规正式回合分开统计。</p>
-<h2 id="16">16 新独立测试为什么还不能宣称完成</h2>
+<p>后来已启动Fast10与Flow6、K=1/2/4/8的完整剩余回合诊断，每策略最多240个相关重播分支。Flow显式高斯初始化以产生候选多样性，与零初始化基线不同。完整分支数据已取回，每策略240个分支，共480。短8步选出的K=8候选在完整剩余回合中：Fast成功率43.33%，随机候选期望45.83%，事后Oracle83.33%；Flow为30.00%、33.75%、83.33%。环境聚类成功增益区间分别[−16.67,+11.25]pp和[−13.75,+5.42]pp，两条路线均触发STOP_SHORT_PROXY_NOT_ESTABLISHED，因此不继续训练评分器。这里的Oracle是相关状态分支的事后上界，不是可部署策略在全新完整场景上达到83.33%。所有特权分支均与常规正式回合分开统计。</p>
+<h2 id="16">16 最终独立测试的冻结与运行</h2>
 <p>原计划约5920完整回合，允许根据负结果作合理调整。当前计划保留四个Push-T代表：DP100、Fast20、DDIM10、AF-DP联合；100场景×2推理种子×4方法为800回合，四个跨任务各50×2方法为400，总1200。学生未通过共同后端门槛，条件式五候选扩展不触发。</p>
 <p>测试前冻结权重、参数、源码、注册种子和分析规则；检查完整候选矩阵、实际FP32/TF32设置、初始可观测数组、逐场景轨迹边界。初始观察一致不等于已证明完整物理状态一致。</p>
 <p>AF-DP使用批内最大值门控，十个环境的结果存在策略耦合。因此预先增加批次块bootstrap：保留环境聚类区间，同时按实际10场景批次重采样，保留两个推理种子。100场景只有10个批次块。两种成功率差区间下界都不低于−5pp才满足本阶段非劣规则；退化零宽区间也不解释为总体零风险。</p>
-<p><strong>这组测试尚未启动。</strong> 服务器此前的后台队列、源码提交和种子登记不能替代最终测试成绩。网络中断发生在工位跳板访问链路上，不能因此判断实验服务器损坏；目前也不能保证未取回任务全部完成。</p>
+<p><strong>这组测试已启动，尚未完成最终验收。</strong> 恢复连接后已核验先前开发队列全部完成，并以新的源码、权重、种子和分析规则哈希冻结F清单。Push-T清单SHA256为<code>e5febbd20847e71eac0cb3340f4e058587cc200ed176fa22ea9072ad244a69df</code>，跨任务清单为<code>2b3ae96582abb79e6e2e801e4d1f446217021aca83372f0c6f21d6935c1d049b</code>。队列输出<code>F_frozen_20261130a</code>，仅在1200回合覆盖与初始观察配对均通过后生成完成凭证；统计后仍需科学审查。网络中断发生在工位跳板访问链路上，不能据此判断计算服务器损坏。</p>
 <h2 id="17">17 当前可以下什么结论</h2>
 <table>
 <thead>
@@ -979,8 +1129,8 @@
 <h2 id="18">18 数据持久化和当前保存范围</h2>
 <p>主队列用nohup、日志重定向、空输入及部分disown启动，没有用tmux或screen。此前一次断网后重连，队列仍推进到Transport，证明当时后台脱离SSH有效；不能据此保证最后一次断网后的当前进程状态。nohup不保证服务器重启后自动恢复。</p>
 <p>训练保存best/last、优化器和部分RNG等状态；不同训练器恢复能力不同，尤其STEP早期没有完整数据迭代位置。评估不一定支持中途续跑，失败保留并用新目录补跑。</p>
-<p>本地有3948回合文字/CSV证据、训练日志、部分图表、代码与分析工具。第二阶段新权重、原始大型NPZ和视频未完整下载；历史阶段已有部分视频和轨迹副本。不能把SHA清单当成二进制文件已经备份。</p>
-<p>实际运行代码用Git archive部署，主要实现提交fa787b7；服务器历史Git HEAD仍为10cb2d3，不冒称相同。四份历史核心差异以映射副本保存，未覆盖本地原件。最终恢复连接后，应先检查队列、结果、磁盘和权重，再继续或补跑，不直接重跑一切。</p>
+<p>本地有4088回合开发文字/CSV证据、训练日志、部分图表、代码与分析工具。第二阶段新权重、原始大型NPZ和视频未完整下载；历史阶段已有部分视频和轨迹副本。不能把SHA清单当成二进制文件已经备份。</p>
+<p>实际运行代码用Git archive部署，主要实现提交fa787b7；服务器历史Git HEAD仍为10cb2d3，不冒称相同。四份历史核心差异以映射副本保存，未覆盖本地原件。本次恢复后已检查队列、结果、磁盘和权重，延续已有运行，不重复已完成实验。</p>
 <h2 id="19">19 后续最值得做的工作</h2>
 <p>首先恢复跳板链路，取回后台最终数据及权重，完成预算匹配和真实年龄审查，再冻结并执行1200回合独立测试。已排除学生，不因希望得到正结果而改变门槛。</p>
 <p>模型研究应优先解决离线误差与闭环成功脱节：更可靠的教师标签、学生访问状态覆盖、少步轨迹分布、精度敏感性，以及短期进展对长期成功的预测能力。单纯增加训练更新不是已被证据支持的方案。</p>

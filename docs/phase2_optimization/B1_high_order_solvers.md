@@ -88,3 +88,15 @@ robustness_20261128a新增60回合完成。当前26个DONE统计目录，共260�
 到这一步B1累计500完整回合，另加Stage0的20。随后跨任务开发使用预先选定的低步数DDIM而不是失败的高阶配置：BlockPush10→6（C4），Lift10→6、ToolHang20→10、Transport20→10（C8）。目前快照仅有其中60完整回合；原生仿真重置失败及新目录补跑见专门诊断报告，未完成作业不能算策略失败。最终跨任务及Push-T独立测试尚未完成，本报告不预先作迁移或非劣结论。
 
 现代方法来源与适配边界见`06_primary_sources.md`；执行入口为`modern_sweep.sh`与`cross_dev_queue.py`。完整request、episodes、calls、失败日志和轨迹均保留在服务器新增目录，最新文字副本来自`live_snapshot_20261129c`。
+
+## 2026-11-30原生任务失败重跑补充
+
+`recovered_snapshot_20261130a/runs/phase2_optimization/B1_cross_retry_20261129a` 三项均完整20回合，未把先前不完整失败结果并入。B1当前正式完成总数660回合；重跑保留新目录，原错误日志不覆盖。此前原生MuJoCo FD软上限导致的资源错误不能解释为策略失败。
+
+|运行|完成回合|成功|平均分|评估墙钟/s|
+|---|---:|---:|---:|---:|
+|lift_candidate|20|20|1.0000|157.45|
+|lift_fast|20|20|1.0000|160.69|
+|tool_hang_fast|20|14|0.7000|544.45|
+
+这些是开发场景的完成证据，不替代共同F协议。lift_candidate/fast均20/20，tool_hang_fast14/20；不可将进程容量修复本身报告为策略质量提升。

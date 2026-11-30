@@ -93,3 +93,25 @@ environment_freeze已远端在两PYTHONPATH下CPU捕获并下载：pusht80包/cr
 reports/phase2_optimization/analysis_tools新增纯分析脚本（不改707runtime）：report代理已生成C2_cost_20261129b两阶段成本-延迟图，10步232.34sec后延迟反升5.61%、成功6vs11；5步累计446.99sec延迟降5.94%但成功4vs6。E_full_tail_figures.py待真E目录后绘图，不把64截断当full。b2代理正在写merge_microbench_metrics.py，将16条micro包括失败/timeout/first/warm/steady/memory/error追加final benchmark_metrics新文件，不改原CSV。final cost_inference_benefit可作F算法训练free0补充，C2图才展示真实训练成本。
 
 最终剩余：审查preflight全部补跑、E新完整尾部gate（positive则heldout进一步，negative可停并不否认真Oracle潜力）、新D2年龄；code环境最终重新捕获并核对Gitarchive/corediff映射；FOURreview改REVIEWED并freeze两个manifest；F四策略800+cross400，源码/种子/后端/initialobs验证；按任务stats(已有新paired_results原始逐配对CSV/任务字段/sourceSHA)；final fullhash快照、9CSV含micro、20类图/录像标注、12方向报告F及最终20问、README；最终提交数据/文档。不能在F或交付前停留仅报告进度。
+
+## fa787b7 与最终统计依赖守卫
+
+F尚未打开。发现AFDP批内MAX门控耦合10环境，新增pretest_dependence_guard_20261129.json并通过CPU样例：100环境10独立批次块CI明显比环境bootstrap宽。final_statistics新增--cluster-block-size，PushT必须10，cross1；保留envCI，同时noninferior要求env和batchblock两个下界均>=-5pp；全部inferseed保留。退化区间有标志，不解读零风险。build_final_selection/final_evaluate绑定分析规则文件SHA；篡改规则dryrun被拒CPU夹具已过。新本地提交fa787b78c32151c4130b02b9ddd69414db73d020，phase2 Gitarchive SHA59a02594e9fb001b44338a56a8d9610e4bb6aadef71d03f01fe4c003056f7e40，已校验并部署；707部署先另存source_before_fa787b7_20261129.tar.gz。模型/控制实现不变，仅统计和冻结工具变化。
+
+preflight所有子进程rc0，已进入final_tail的E完整诊断；最后检查Fast240目标已64branches/30states进度，非完成，不报告earlygate。
+
+再补两项预先登记对照：B4总网络计算匹配固定C4/NFE14（40回合），来源AFDP plan.06总4272batchNFE/1200groupcontrolticks，预计固定4200NFE差-1.685%；不是把NFE/每决策当总预算相同。根已写analysis_tools/b4_after_tail.py并远端reports/b4_after_tail_20261129.py后台等待final_tail finished，写B4_compute_match_20261129a.receipt.json；输出fairness_20261129a/B4_compute_matched_nfe14_c4。其后analysis_tools/d2_period_after_b4.py远端等待B4receipt运行Fast/Flow period.1各10，D2_period100_20261129a.receipt.json。这是最终F前新增最后两个regularcontrols，全部GPU0串行。F须等这一最后D2receipt并审查。计划总数更新5288（含F1200），实数必须census；原planned5268和addendum20都保留。
+
+新纯分析工具仅reports/phase2_optimization/analysis_tools，不改fa运行源码：merge_microbench_metrics、plot_c2_cost_ablation、E_full_tail_figures、plot_b1_solver_curves、plot_final_afdp_budgets（真正区分提供C/批组实际C/活跃环境执行C，逐行sum==actions_executed及episode总steps）、plot_final_paired_trajectories（四类成功/失败/双向翻转取最小seed，需真实raw NPZ）、plot_batch_curves。这些sourceSHA单独留存，不用生成数据补真实结果。B1新版两条线图见newfinal_readable_B1_20261129a，D3曲线batch_curves_20261129a；C2cost图C2_cost_20261129b。最后AFDP预算图、配对轨迹、CI/cross图待F。
+
+snapshot_d已本地解包/census：226完成run/3948回合，B1 600/B2 320/B3 600/B4 720/C1 340/C2 180/C3 80/D1 320/D2 400/D3 368/Stage020。B3matched8实际earlyexit20vsfixed22/40，diff-5pp CI[-25,+15]pp，P95128.43vs78.91，不增益；B3doc已更新。D1micro16全VERIFIED_INFERENCE_ONLY，新增csv附录；FlowGraph正式40与eager20完整轨迹parity验证已写D1doc。C3教师40状态shortaudit老师better2/worse7/tie31，完整0正式回合；C3doc已更新，不宣称教师完美。
+
+## 2026-11-30 恢复连接后：开发完成，F已冻结运行
+
+已取回recovered_snapshot_20261130a，234个DONE运行、4088个完整开发回合，invalid/unassigned均0；B1 660/B2 320/B3 600/B4 760/C1 340/C2 180/C3 80/D1 320/D2 440/D3 368/Stage0 20。E为600个特权分支诊断，不加入正式回合，完整尾段两策略均STOP，评分器不扩训。
+
+F在GPU0串行运行，输出runs/phase2_optimization/F_frozen_20261130a，16任务共1200回合。实际源码fa787b7 Git archive部署已验证，严禁改动任何冻结reproductions源码/权重/门控/评价规则。Push清单SHA e5febbd20847e71eac0cb3340f4e058587cc200ed176fa22ea9072ad244a69df；cross清单SHA 2b3ae96582abb79e6e2e801e4d1f446217021aca83372f0c6f21d6935c1d049b；二者和selection已下载本地。当前前两项DP100各100回合已退出0，Fast20开始；尚未完成F全量核验。不要把目标5288写成实数。
+
+后台纯分析reports/phase2_optimization/post_frozen_tests_20261130.py等待F finished，再运行统计（Push环境聚类+10场景batchblock双CI，cross环境聚类）、census、九表、全二进制SHA证据快照。最终仍须人工科学审查。主F PID3222930，后处理PID3233670；nohup/disown持久化，不依赖SSH会话。CPU辅助脚本放reports/phase2_optimization/analysis_tools，不能修改冻结源码。
+
+学生部署权重261043002字节已完整下载至local/phase2_recovered_models_20261130/student10/student10.pt，SHA daf665d0c25eb83f6c6b1f43a318786cdf01a86c20f6b607a38a44ec9b15b624，与导出receipt一致；这不代表所有权重和NPZ均已备份。Flow unweighted下载进行中。最终视频应在F计时结束后CPU标注，避免争用；20类图仍有F预算/CI/cross/轨迹待生成。主历史报告已补入BC-RNN/ACT/SDP与CPU并行历史实测，更新4088开发证据与F运行状态。GitHub此前已推b6b9897；新修改尚未推送。

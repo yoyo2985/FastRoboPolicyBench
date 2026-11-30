@@ -1,0 +1,12 @@
+{
+  "status": "VERIFIED",
+  "completed_development_episodes": 4088,
+  "unique_environment_seeds": 80,
+  "collisions": [],
+  "registry_sha256": "19f37c6fd3ca2c9c3f15451b3e25a1bf1ac1ea3b2e9f16f19e13eed0dd2bc1d9",
+  "prior_history_audits": [
+    "local_historical_seed_audit_20261129.json",
+    "remote_historical_seed_audit_20261129.json"
+  ],
+  "scope": "Completed phase2 episodes plus separately retained prior historical audit; does not interpret arbitrary binary files"
+}

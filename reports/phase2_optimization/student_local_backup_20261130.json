@@ -1,0 +1,7 @@
+{
+  "status": "LOCAL_BACKUP_SHA_VERIFIED",
+  "path": "local\\phase2_recovered_models_20261130\\student10\\student10.pt",
+  "bytes": 261043002,
+  "sha256": "daf665d0c25eb83f6c6b1f43a318786cdf01a86c20f6b607a38a44ec9b15b624",
+  "scope": "Exact deployment tensors and grid, not optimizer or all project binary files"
+}

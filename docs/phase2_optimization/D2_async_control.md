@@ -1,6 +1,6 @@
 # D2：异步控制开发报告
 
-状态：**DEVELOPMENT_ONLY / PARTIAL**。完成原比较360回合及墙钟轨迹补充40回合，共400；未获得实体机器人硬实时保证。
+状态：**DEVELOPMENT_ONLY / PARTIAL**。完成原比较360回合、墙钟轨迹补充40回合、真实年龄20回合及100ms睡眠20回合，共440；未获得实体机器人硬实时保证。
 
 证据冻结于 `reports/phase2_optimization/live_snapshot_20261129c/runs/phase2_optimization/`。硬件为 NVIDIA GeForce RTX 3090，PyTorch 2.5.1+cu121。所有质量指标为 PushT state 仿真的开发场景结果；共同协议 F 尚未完成，本文不能作为最终五方法同协议胜负结论。历史快照不改写，失败记录保留。
 
@@ -51,3 +51,27 @@ Fast aligned的23/40相对sync21/40、unaligned6/40说明前缀对齐在本开�
 ## 复现入口与待完成
 
 原比较入口 `d2_queue.sh`，同C2反馈频率、真实时间戳补充入口 `d2_timeline_queue.sh`；实现为 `async_runner.py` 与 `async_control.py`。设置固定PY/检查点和全新OUTPUT运行对应脚本，并保留request/source_provenance、async_jobs、calls与episodes。剩余工作是共同F协议以及对动作持续期间实际观察年龄/时限违约的明确统计；不得把开发收益写成最终质量保证。
+
+## 2026-11-30恢复证据：真实年龄与100ms睡眠补充40回合
+
+证据根为 `reports/phase2_optimization/recovered_snapshot_20261130a/runs/phase2_optimization/`。`D2_actual_age_20261129a` 与 `D2_period100_20261129a` 每项10回合，共40；当前正式完成回合440。场景重复用于开发诊断，不是440个独立场景。修复前400回合的零年龄不能追溯改写。
+
+真实年龄是每次交付时control_tick−cache_observation_tick；plan_action_offset为当前交付在原计划中的位置，alignment_offset为接收计划时丢弃前缀长度，temporal_misalignment_steps=年龄−动作偏移。CPU确定性夹具证明遥测修复前后动作数组不变；新增实际GPU运行仍受异步时序影响。
+
+|运行|成功/10|平均分|墙钟/s|年龄mean/P95/max步|blocking/交付|完整任务/NFE|发布NFE|observe间隔P50/P95/max ms|
+|---|---:|---:|---:|---|---:|---:|---:|---|
+|D2_actual_age_20261129a/fast_aligned|5|0.8790|10.29|2.973/6/6|38/150|76/760|750|14.40/165.88/187.26|
+|D2_actual_age_20261129a/flow_aligned|1|0.8096|11.09|2.973/6/6|38/150|76/760|750|15.07/168.16/208.71|
+|D2_period100_20261129a/fast|3|0.6528|38.83|1.987/2/2|1/150|151/1510|1500|129.11/135.36/152.44|
+|D2_period100_20261129a/flow|2|0.3922|38.80|1.987/2/2|1/150|151/1510|1500|127.40/132.83/135.47|
+
+
+按表中运行顺序的偏移记录：
+- 该运行alignment_offset取值[0]，plan_action_offset取值[0, 2, 4, 6]，temporal_misalignment_steps取值[0]。
+- 该运行alignment_offset取值[0]，plan_action_offset取值[0, 2, 4, 6]，temporal_misalignment_steps取值[0]。
+- 该运行alignment_offset取值[0, 2]，plan_action_offset取值[0, 2]，temporal_misalignment_steps取值[0]。
+- 该运行alignment_offset取值[0, 2]，plan_action_offset取值[0, 2]，temporal_misalignment_steps取值[0]。
+
+所有完整预算均在close等待末尾任务后累计，包含未用于交付/丢弃计划；保留原summary nfe与calls发布语义，不以小计替代后台实际工作量。100ms版本后台151任务/NFE1510，远高于无睡眠76/760，说明执行节奏改变了调度与预算，不能只把等待减少视为免费提速。
+
+observe时间戳位于sleep之前，间隔包含100ms睡眠、仿真推进及调度开销；它不是严格100ms周期调度器。predict_start/end反映主线程等待，submit/start/gpu_done/after_delay对应后台生命周期；真实observe间隔和blocking表明不能以100ms sleep宣称硬周期或硬实时。新补充仍是FP32、batch10、NFE10、规划8/交付2的仿真开发证据。复现使用async_runner，两个模型各 `--episodes 10 --batch 10 --seed-start 28112800 --nfe 10 --chunk 8 --precision fp32`；period实验额外 `--period 0.1`，各输出写全新目录。

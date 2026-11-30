@@ -1,13 +1,13 @@
 {
   "markdown": "docs\\PROJECT_FULL_TECHNICAL_HISTORY_20261130.md",
-  "markdown_sha256": "bc0da3fb33722cf1b2a62a9b32efc1e11dae9d2706530368d9aca975c0ed2b9c",
+  "markdown_sha256": "c13c505ba48be07a23585f1bed8c88c2ba522e0789d887a986fdb0e9d888a2e7",
   "html": "docs\\PROJECT_FULL_TECHNICAL_HISTORY_20261130.html",
-  "html_sha256": "000fcdb26629481c132181dd77fefc0e0ab8fa22ad8cadebcb3088a95e5b8f9c",
-  "characters": 17791,
+  "html_sha256": "465e4c933cfbf3d15d88e12738bcaba4b6b53dac517498a1b78bec346bf9a2ab",
+  "characters": 20316,
   "headings": 20,
   "embedded_figures": 5,
   "missing_images": [],
-  "scope": "Local-source historical report; no new experiments; F not started",
+  "scope": "Recovered 4088 development episodes; F running, no final test claims",
   "html_h2_sections": 20,
   "html_complete": true
 }
